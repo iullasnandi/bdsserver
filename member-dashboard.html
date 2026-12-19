@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -183,6 +182,93 @@ header{
     line-height:1.6;
 }
 
+/* DONATION CHOICE */
+
+.donation-card{
+    background:white;
+    padding:28px;
+    border-radius:15px;
+    border:1px solid #eee;
+    box-shadow:0 5px 20px #00000006;
+}
+
+.donation-card h2{
+    font-size:22px;
+    color:#d71920;
+    margin-bottom:12px;
+}
+
+.donation-card p{
+    color:#666;
+    line-height:1.7;
+}
+
+.donation-buttons{
+    display:flex;
+    gap:15px;
+    margin-top:22px;
+}
+
+.donation-buttons button{
+    flex:1;
+    padding:15px;
+    border:0;
+    border-radius:9px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.yes-btn{
+    background:#168444;
+    color:white;
+}
+
+.no-btn{
+    background:#d71920;
+    color:white;
+}
+
+.donation-buttons button:hover{
+    opacity:.85;
+    transform:translateY(-2px);
+}
+
+.donation-buttons button:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+    transform:none;
+}
+
+.donation-buttons button.selected{
+    outline:3px solid #252535;
+    outline-offset:3px;
+}
+
+.donation-status{
+    margin-top:20px;
+    padding:14px;
+    border-radius:8px;
+    font-weight:bold;
+    line-height:1.6;
+}
+
+.donation-status.yes{
+    background:#e5f8ec;
+    color:#168444;
+}
+
+.donation-status.no{
+    background:#fff0f0;
+    color:#d71920;
+}
+
+.donation-status.error{
+    background:#fff4e5;
+    color:#795018;
+}
+
 .loading{
     text-align:center;
     padding:100px 20px;
@@ -218,7 +304,8 @@ footer{
     .stats{grid-template-columns:1fr}
     .profile-grid{grid-template-columns:1fr}
     .container{margin:22px auto}
-    .profile-card{padding:20px}
+    .profile-card,.donation-card{padding:20px}
+    .donation-buttons{flex-direction:column}
 }
 </style>
 </head>
@@ -271,6 +358,37 @@ footer{
                 <h3>Your District</h3>
                 <strong id="district">—</strong>
             </div>
+
+        </section>
+
+        <!-- BLOOD DONATION WILLINGNESS -->
+
+        <h2 class="section-title">Blood Donation Preference</h2>
+
+        <section class="donation-card">
+
+            <h2>আপনি কি রক্ত দিতে ইচ্ছুক?</h2>
+
+            <p>
+                আপনি যদি রক্ত দিতে ইচ্ছুক হন তাহলে Yes নির্বাচন করুন।
+                এতে Blood Recipient আপনার Blood Group ও এলাকার তথ্য দিয়ে
+                আপনাকে খুঁজে পেতে পারবে। আপনি চাইলে যেকোনো সময় No নির্বাচন
+                করে এই তালিকা থেকে নিজেকে সরিয়ে নিতে পারবেন।
+            </p>
+
+            <div class="donation-buttons">
+
+                <button class="yes-btn" id="yesButton">
+                    ❤️ Yes, আমি রক্ত দিতে ইচ্ছুক
+                </button>
+
+                <button class="no-btn" id="noButton">
+                    No, আমি রক্ত দিতে ইচ্ছুক নই
+                </button>
+
+            </div>
+
+            <div id="donationStatus" class="donation-status hidden"></div>
 
         </section>
 
@@ -337,7 +455,6 @@ footer{
         <div class="notice">
             ❤️ <strong>Thank you for joining LifeDrop!</strong><br>
             Your willingness to donate blood can help save someone's life.
-            More member features will be added soon.
         </div>
 
     </div>
@@ -368,6 +485,9 @@ const loading = document.getElementById("loading");
 const dashboard = document.getElementById("dashboard");
 const errorBox = document.getElementById("errorBox");
 
+let currentUser = null;
+let currentWillingness = false;
+
 function showError(message){
     loading.classList.add("hidden");
     dashboard.classList.add("hidden");
@@ -397,6 +517,85 @@ function formatDateTime(value){
     });
 }
 
+// DONATION STATUS DISPLAY
+
+function renderDonationStatus(value){
+
+    currentWillingness = value === true;
+
+    const statusBox = document.getElementById("donationStatus");
+    const yesButton = document.getElementById("yesButton");
+    const noButton = document.getElementById("noButton");
+
+    yesButton.classList.toggle("selected", currentWillingness);
+    noButton.classList.toggle("selected", !currentWillingness);
+
+    statusBox.classList.remove("hidden","yes","no","error");
+
+    if(currentWillingness){
+        statusBox.classList.add("yes");
+        statusBox.textContent =
+            "✅ আপনার বর্তমান অবস্থা: YES — আপনি রক্ত দিতে ইচ্ছুক। Blood Recipient আপনাকে খুঁজে পেতে পারবে।";
+    }else{
+        statusBox.classList.add("no");
+        statusBox.textContent =
+            "ℹ️ আপনার বর্তমান অবস্থা: NO — আপনি রক্ত দিতে ইচ্ছুক নন। আপনার Profile Blood Recipient Search-এ দেখানো হবে না।";
+    }
+}
+
+// UPDATE DONATION STATUS
+
+async function updateDonationStatus(value){
+
+    if(!currentUser) return;
+
+    const yesButton = document.getElementById("yesButton");
+    const noButton = document.getElementById("noButton");
+    const statusBox = document.getElementById("donationStatus");
+
+    if(value === currentWillingness){
+        return;
+    }
+
+    yesButton.disabled = true;
+    noButton.disabled = true;
+
+    statusBox.classList.remove("hidden","yes","no","error");
+    statusBox.textContent = "Updating your preference...";
+
+    try{
+
+        const {data,error} = await supabaseClient
+            .from("profiles")
+            .update({
+                is_willing_to_donate: value
+            })
+            .eq("id",currentUser.id)
+            .select("is_willing_to_donate")
+            .single();
+
+        if(error) throw error;
+
+        renderDonationStatus(data.is_willing_to_donate);
+
+    }catch(error){
+
+        console.error("Donation preference update error:",error);
+
+        statusBox.classList.remove("yes","no");
+        statusBox.classList.add("error");
+        statusBox.classList.remove("hidden");
+        statusBox.textContent =
+            "আপডেট করা যায়নি: " + error.message;
+
+    }finally{
+
+        yesButton.disabled = false;
+        noButton.disabled = false;
+
+    }
+}
+
 // LOAD MEMBER PROFILE
 
 async function loadDashboard(){
@@ -413,13 +612,13 @@ async function loadDashboard(){
             return;
         }
 
-        const user = session.user;
+        currentUser = session.user;
 
         const {data:profile,error:profileError} =
             await supabaseClient
                 .from("profiles")
                 .select("*")
-                .eq("id",user.id)
+                .eq("id",currentUser.id)
                 .single();
 
         if(profileError){
@@ -445,7 +644,7 @@ async function loadDashboard(){
         document.getElementById("fullName").textContent = name;
 
         document.getElementById("email").textContent =
-            user.email || "Not available";
+            currentUser.email || "Not available";
 
         document.getElementById("dob").textContent =
             formatDate(profile.date_of_birth);
@@ -483,6 +682,10 @@ async function loadDashboard(){
         document.getElementById("createdAt").textContent =
             formatDateTime(profile.created_at);
 
+        // LOAD SAVED DONATION PREFERENCE
+
+        renderDonationStatus(profile.is_willing_to_donate === true);
+
         loading.classList.add("hidden");
         dashboard.classList.remove("hidden");
 
@@ -496,6 +699,18 @@ async function loadDashboard(){
 
     }
 }
+
+// YES / NO BUTTON EVENTS
+
+document.getElementById("yesButton")
+.addEventListener("click",function(){
+    updateDonationStatus(true);
+});
+
+document.getElementById("noButton")
+.addEventListener("click",function(){
+    updateDonationStatus(false);
+});
 
 // LOGOUT
 
