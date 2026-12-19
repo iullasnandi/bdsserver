@@ -1,250 +1,421 @@
 
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blood Donation Bangladesh</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blood Donation Bangladesh</title>
 
-  <!-- Supabase -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <!-- CSS: সব ডিজাইন এই ফাইলের ভেতরে -->
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
 
-    body {
-      background: #f5f7fa;
-      color: #222;
-    }
+body {
+  background: #fff;
+  color: #222;
+}
 
-    header {
-      background: #d71920;
-      color: white;
-      padding: 18px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+header {
+  width: 100%;
+  padding: 20px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  box-shadow: 0 2px 12px rgba(0,0,0,.08);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
 
-    header h2 {
-      font-size: 24px;
-    }
+.logo {
+  color: #d71920;
+  font-size: 25px;
+  font-weight: bold;
+}
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 18px;
-      font-weight: bold;
-    }
+nav a {
+  text-decoration: none;
+  color: #333;
+  margin-left: 25px;
+  font-weight: bold;
+  cursor: pointer;
+}
 
-    .hero {
-      text-align: center;
-      padding: 65px 20px;
-      background: linear-gradient(135deg, #d71920, #a90008);
-      color: white;
-    }
+nav a:hover {
+  color: #d71920;
+}
 
-    .hero h1 {
-      font-size: 38px;
-      margin-bottom: 15px;
-    }
+button {
+  border: none;
+  cursor: pointer;
+  border-radius: 7px;
+  font-weight: bold;
+}
 
-    .hero p {
-      font-size: 17px;
-      line-height: 1.7;
-    }
+.primary-btn {
+  background: #d71920;
+  color: white;
+  padding: 15px 30px;
+  font-size: 17px;
+  transition: .2s;
+}
 
-    .container {
-      max-width: 900px;
-      margin: 35px auto;
-      padding: 20px;
-    }
+.primary-btn:hover {
+  background: #a90008;
+  transform: translateY(-2px);
+}
 
-    .card {
-      background: white;
-      padding: 28px;
-      border-radius: 12px;
-      box-shadow: 0 4px 18px rgba(0,0,0,.08);
-      margin-bottom: 25px;
-    }
+/* LANDING PAGE */
 
-    .card h2 {
-      color: #d71920;
-      margin-bottom: 22px;
-      text-align: center;
-    }
+#landingPage {
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg,#fff0f0,#ffe1e1);
+}
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-    }
+.hero-content {
+  max-width: 750px;
+}
 
-    .field {
-      margin-bottom: 5px;
-    }
+.hero-content .icon {
+  font-size: 75px;
+  margin-bottom: 20px;
+}
 
-    .field.full {
-      grid-column: 1 / -1;
-    }
+.hero-content h1 {
+  font-size: 48px;
+  color: #c81019;
+  margin-bottom: 20px;
+}
 
-    label {
-      display: block;
-      margin-bottom: 7px;
-      font-weight: bold;
-      font-size: 14px;
-    }
+.hero-content p {
+  font-size: 18px;
+  color: #555;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
 
-    input, select {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #ddd;
-      border-radius: 7px;
-      font-size: 15px;
-      outline: none;
-      background: white;
-    }
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
 
-    input:focus, select:focus {
-      border-color: #d71920;
-    }
+.secondary-btn {
+  background: white;
+  color: #d71920;
+  border: 2px solid #d71920;
+  padding: 13px 28px;
+  font-size: 17px;
+}
 
-    button {
-      width: 100%;
-      padding: 13px;
-      background: #d71920;
-      border: none;
-      border-radius: 7px;
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-top: 12px;
-    }
+.secondary-btn:hover {
+  background: #d71920;
+  color: white;
+}
 
-    button:hover {
-      background: #a90008;
-    }
+/* INFO SECTION */
 
-    .switch {
-      text-align: center;
-      margin-top: 18px;
-      font-size: 14px;
-    }
+.info-section {
+  padding: 55px 8%;
+  text-align: center;
+}
 
-    .switch a {
-      color: #d71920;
-      font-weight: bold;
-      cursor: pointer;
-    }
+.info-section h2 {
+  color: #d71920;
+  font-size: 30px;
+  margin-bottom: 30px;
+}
 
-    .message {
-      text-align: center;
-      margin-top: 12px;
-      font-size: 14px;
-      line-height: 1.5;
-    }
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
 
-    .hidden {
-      display: none;
-    }
+.info-card {
+  padding: 30px 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0,0,0,.08);
+}
 
-    footer {
-      background: #222;
-      color: white;
-      text-align: center;
-      padding: 22px;
-      margin-top: 40px;
-    }
+.info-card h3 {
+  margin: 15px 0;
+  color: #c81019;
+}
 
-    @media(max-width: 600px) {
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
+.info-card p {
+  color: #666;
+  line-height: 1.6;
+}
 
-      .field.full {
-        grid-column: auto;
-      }
+.info-card .emoji {
+  font-size: 40px;
+}
 
-      .hero h1 {
-        font-size: 28px;
-      }
+/* AUTH PAGES */
 
-      header {
-        justify-content: center;
-      }
+.page {
+  display: none;
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+}
 
-      nav a {
-        margin: 0 7px;
-      }
+.page.active {
+  display: block;
+}
 
-      .card {
-        padding: 20px 15px;
-      }
-    }
-  </style>
+.form-card {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.09);
+}
+
+.form-card h2 {
+  color: #d71920;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  font-size: 15px;
+  outline: none;
+  background: white;
+}
+
+input:focus, select:focus {
+  border-color: #d71920;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 15px;
+  background: #d71920;
+  color: white;
+  font-size: 16px;
+  margin-top: 20px;
+}
+
+.submit-btn:hover {
+  background: #a90008;
+}
+
+.form-link {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.form-link a {
+  color: #d71920;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.message {
+  text-align: center;
+  margin-top: 15px;
+  line-height: 1.5;
+}
+
+.back-btn {
+  background: #eee;
+  color: #333;
+  padding: 10px 18px;
+  margin-bottom: 18px;
+}
+
+footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  margin-top: 40px;
+}
+
+@media(max-width:650px) {
+  header {
+    padding: 17px 5%;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  nav a {
+    margin-left: 10px;
+    font-size: 13px;
+  }
+
+  .hero-content h1 {
+    font-size: 34px;
+  }
+
+  .hero-content p {
+    font-size: 16px;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+
+  .form-card {
+    padding: 20px 15px;
+  }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <h2>🩸 Blood Donation</h2>
+  <div class="logo">🩸 Blood Donation</div>
+
   <nav>
-    <a href="#home">হোম</a>
-    <a href="#register">রেজিস্ট্রেশন</a>
-    <a href="#login">লগইন</a>
+    <a onclick="showPage('landingPage')">Home</a>
+    <a onclick="showPage('loginPage')">Login</a>
   </nav>
 </header>
 
-<section class="hero" id="home">
-  <h1>রক্ত দিন, জীবন বাঁচান ❤️</h1>
-  <p>
-    আপনার এক ব্যাগ রক্ত বাঁচাতে পারে একজন মানুষের জীবন।<br>
-    আজই আমাদের রক্তদাতা কমিউনিটিতে যোগ দিন।
-  </p>
+<!-- LANDING PAGE -->
+
+<section id="landingPage" class="active">
+  <div class="hero-content">
+
+    <div class="icon">🩸</div>
+
+    <h1>Donate Blood, Save Life</h1>
+
+    <p>
+      Your one donation can save someone's life.
+      Join our blood donation community and become
+      a hero for someone in need.
+    </p>
+
+    <div class="hero-buttons">
+      <button class="primary-btn"
+        onclick="showPage('registerPage')">
+        Be a Donor ❤️
+      </button>
+
+      <button class="secondary-btn"
+        onclick="showPage('loginPage')">
+        Member Login
+      </button>
+    </div>
+
+  </div>
 </section>
 
-<div class="container">
+<!-- INFORMATION SECTION -->
 
-  <!-- Registration -->
-  <section class="card" id="register">
-    <h2>নতুন সদস্য রেজিস্ট্রেশন</h2>
+<section class="info-section" id="infoSection">
+  <h2>Why Donate Blood?</h2>
+
+  <div class="info-grid">
+
+    <div class="info-card">
+      <div class="emoji">❤️</div>
+      <h3>Save Lives</h3>
+      <p>Your blood donation can help save lives during emergencies.</p>
+    </div>
+
+    <div class="info-card">
+      <div class="emoji">🤝</div>
+      <h3>Help People</h3>
+      <p>Become part of a community that helps people in need.</p>
+    </div>
+
+    <div class="info-card">
+      <div class="emoji">🩸</div>
+      <h3>Be a Donor</h3>
+      <p>Register today and make a difference in someone's life.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- REGISTRATION PAGE -->
+
+<section id="registerPage" class="page">
+
+  <button class="back-btn" onclick="showPage('landingPage')">
+    ← Back to Home
+  </button>
+
+  <div class="form-card">
+
+    <h2>Become a Blood Donor</h2>
 
     <form id="registerForm">
+
       <div class="form-grid">
 
         <div class="field">
-          <label>আপনার নাম *</label>
-          <input type="text" id="name" required placeholder="সম্পূর্ণ নাম">
+          <label>Full Name *</label>
+          <input type="text" id="name" required>
         </div>
 
         <div class="field">
-          <label>জন্ম তারিখ *</label>
+          <label>Date of Birth *</label>
           <input type="date" id="dob" required>
         </div>
 
         <div class="field">
-          <label>লিঙ্গ *</label>
+          <label>Gender *</label>
           <select id="gender" required>
-            <option value="">নির্বাচন করুন</option>
-            <option value="পুরুষ">পুরুষ</option>
-            <option value="নারী">নারী</option>
-            <option value="অন্যান্য">অন্যান্য</option>
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
           </select>
         </div>
 
         <div class="field">
-          <label>রক্তের গ্রুপ *</label>
+          <label>Blood Group *</label>
           <select id="bloodGroup" required>
-            <option value="">নির্বাচন করুন</option>
+            <option value="">Select Blood Group</option>
             <option>A+</option>
             <option>A-</option>
             <option>B+</option>
@@ -257,294 +428,319 @@
         </div>
 
         <div class="field">
-          <label>বিভাগ *</label>
+          <label>Division *</label>
           <select id="division" required>
-            <option value="">বিভাগ নির্বাচন করুন</option>
+            <option value="">Select Division</option>
           </select>
         </div>
 
         <div class="field">
-          <label>জেলা *</label>
+          <label>District *</label>
           <select id="district" required disabled>
-            <option value="">আগে বিভাগ নির্বাচন করুন</option>
+            <option value="">Select Division First</option>
           </select>
         </div>
 
         <div class="field">
-          <label>উপজেলা *</label>
-          <input type="text" id="upazila" required placeholder="আপনার উপজেলা">
+          <label>Upazila *</label>
+          <input type="text" id="upazila" required>
         </div>
 
         <div class="field">
-          <label>মোবাইল নম্বর *</label>
+          <label>Phone Number *</label>
           <input type="tel" id="phone" required placeholder="01XXXXXXXXX">
         </div>
 
         <div class="field full">
-          <label>ইমেইল *</label>
-          <input type="email" id="email" required placeholder="example@gmail.com">
+          <label>Email Address *</label>
+          <input type="email" id="email" required>
         </div>
 
         <div class="field">
-          <label>পাসওয়ার্ড *</label>
-          <input type="password" id="password" required minlength="6" placeholder="কমপক্ষে ৬ অক্ষর">
+          <label>Password *</label>
+          <input type="password" id="password" required minlength="6">
         </div>
 
         <div class="field">
-          <label>পাসওয়ার্ড নিশ্চিত করুন *</label>
-          <input type="password" id="confirmPassword" required minlength="6" placeholder="আবার পাসওয়ার্ড দিন">
+          <label>Confirm Password *</label>
+          <input type="password" id="confirmPassword" required minlength="6">
         </div>
 
       </div>
 
-      <button type="submit" id="registerButton">রেজিস্ট্রেশন করুন</button>
+      <button class="submit-btn" type="submit" id="registerButton">
+        Register Now
+      </button>
+
       <div class="message" id="registerMessage"></div>
+
     </form>
 
-    <div class="switch">
-      আগে থেকেই সদস্য?
-      <a href="#login">লগইন করুন</a>
+    <div class="form-link">
+      Already have an account?
+      <a onclick="showPage('loginPage')">Login</a>
     </div>
-  </section>
 
-  <!-- Login -->
-  <section class="card" id="login">
-    <h2>সদস্য লগইন</h2>
+  </div>
+</section>
+
+<!-- LOGIN PAGE -->
+
+<section id="loginPage" class="page">
+
+  <button class="back-btn" onclick="showPage('landingPage')">
+    ← Back to Home
+  </button>
+
+  <div class="form-card">
+
+    <h2>Member Login</h2>
 
     <form id="loginForm">
-      <div class="field">
-        <label>ইমেইল</label>
-        <input type="email" id="loginEmail" required placeholder="আপনার ইমেইল">
-      </div>
 
       <div class="field">
-        <label>পাসওয়ার্ড</label>
-        <input type="password" id="loginPassword" required placeholder="আপনার পাসওয়ার্ড">
+        <label>Email Address</label>
+        <input type="email" id="loginEmail" required>
       </div>
 
-      <button type="submit" id="loginButton">লগইন করুন</button>
+      <div class="field" style="margin-top:15px">
+        <label>Password</label>
+        <input type="password" id="loginPassword" required>
+      </div>
+
+      <button class="submit-btn" type="submit" id="loginButton">
+        Login
+      </button>
+
       <div class="message" id="loginMessage"></div>
+
     </form>
 
-    <div class="switch">
-      নতুন সদস্য?
-      <a href="#register">রেজিস্ট্রেশন করুন</a>
+    <div class="form-link">
+      Don't have an account?
+      <a onclick="showPage('registerPage')">Register Now</a>
     </div>
-  </section>
 
-</div>
+  </div>
+</section>
 
 <footer>
-  <p>© 2026 Blood Donation Bangladesh | রক্ত দিন, জীবন বাঁচান ❤️</p>
+  <p>© 2026 Blood Donation Bangladesh</p>
+  <p style="margin-top:8px">Donate Blood ❤️ Save Life</p>
 </footer>
 
 <script>
-  // ======================================
-  // SUPABASE CONFIGURATION
-  // ======================================
 
-  const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-  const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+// ======================================
+// PAGE NAVIGATION
+// ======================================
 
-  const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
+function showPage(pageId) {
 
-  // ======================================
-  // BANGLADESH DIVISION AND DISTRICTS
-  // ======================================
+  document.querySelectorAll('#landingPage, .page')
+    .forEach(page => page.style.display = 'none');
 
-  const districts = {
-    "ঢাকা": [
-      "ঢাকা","গাজীপুর","নারায়ণগঞ্জ","নরসিংদী","মানিকগঞ্জ",
-      "মুন্সীগঞ্জ","টাঙ্গাইল","কিশোরগঞ্জ","ফরিদপুর",
-      "গোপালগঞ্জ","মাদারীপুর","রাজবাড়ী","শরীয়তপুর"
-    ],
-    "চট্টগ্রাম": [
-      "চট্টগ্রাম","কক্সবাজার","কুমিল্লা","ব্রাহ্মণবাড়িয়া",
-      "চাঁদপুর","ফেনী","লক্ষ্মীপুর","নোয়াখালী",
-      "রাঙ্গামাটি","বান্দরবান","খাগড়াছড়ি"
-    ],
-    "রাজশাহী": [
-      "রাজশাহী","বগুড়া","পাবনা","সিরাজগঞ্জ","নাটোর",
-      "জয়পুরহাট","নওগাঁ","চাঁপাইনবাবগঞ্জ"
-    ],
-    "খুলনা": [
-      "খুলনা","যশোর","সাতক্ষীরা","বাগেরহাট","নড়াইল",
-      "মাগুরা","ঝিনাইদহ","কুষ্টিয়া","চুয়াডাঙ্গা","মেহেরপুর"
-    ],
-    "বরিশাল": [
-      "বরিশাল","পটুয়াখালী","ভোলা","পিরোজপুর",
-      "বরগুনা","ঝালকাঠি"
-    ],
-    "সিলেট": [
-      "সিলেট","মৌলভীবাজার","হবিগঞ্জ","সুনামগঞ্জ"
-    ],
-    "রংপুর": [
-      "রংপুর","দিনাজপুর","গাইবান্ধা","কুড়িগ্রাম",
-      "লালমনিরহাট","নীলফামারী","পঞ্চগড়","ঠাকুরগাঁও"
-    ],
-    "ময়মনসিংহ": [
-      "ময়মনসিংহ","জামালপুর","শেরপুর","নেত্রকোণা"
-    ]
-  };
+  document.getElementById('infoSection').style.display = 'none';
 
-  const divisionSelect = document.getElementById("division");
-  const districtSelect = document.getElementById("district");
+  const selectedPage = document.getElementById(pageId);
+  selectedPage.style.display = pageId === 'landingPage' ? 'flex' : 'block';
 
-  Object.keys(districts).forEach(division => {
-    const option = document.createElement("option");
-    option.value = division;
-    option.textContent = division;
-    divisionSelect.appendChild(option);
+  if (pageId === 'landingPage') {
+    document.getElementById('infoSection').style.display = 'block';
+  }
+
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ======================================
+// SUPABASE CONFIG
+// ======================================
+
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// ======================================
+// BANGLADESH DISTRICTS
+// ======================================
+
+const districts = {
+  "Dhaka": ["Dhaka","Gazipur","Narayanganj","Narsingdi","Manikganj","Munshiganj","Tangail","Kishoreganj","Faridpur","Gopalganj","Madaripur","Rajbari","Shariatpur"],
+
+  "Chattogram": ["Chattogram","Cox's Bazar","Cumilla","Brahmanbaria","Chandpur","Feni","Lakshmipur","Noakhali","Rangamati","Bandarban","Khagrachhari"],
+
+  "Rajshahi": ["Rajshahi","Bogura","Pabna","Sirajganj","Natore","Joypurhat","Naogaon","Chapainawabganj"],
+
+  "Khulna": ["Khulna","Jashore","Satkhira","Bagerhat","Narail","Magura","Jhenaidah","Kushtia","Chuadanga","Meherpur"],
+
+  "Barishal": ["Barishal","Patuakhali","Bhola","Pirojpur","Barguna","Jhalokathi"],
+
+  "Sylhet": ["Sylhet","Moulvibazar","Habiganj","Sunamganj"],
+
+  "Rangpur": ["Rangpur","Dinajpur","Gaibandha","Kurigram","Lalmonirhat","Nilphamari","Panchagarh","Thakurgaon"],
+
+  "Mymensingh": ["Mymensingh","Jamalpur","Sherpur","Netrokona"]
+};
+
+const divisionSelect = document.getElementById('division');
+const districtSelect = document.getElementById('district');
+
+Object.keys(districts).forEach(division => {
+  const option = document.createElement('option');
+  option.value = division;
+  option.textContent = division;
+  divisionSelect.appendChild(option);
+});
+
+divisionSelect.addEventListener('change', function() {
+
+  districtSelect.innerHTML = '<option value="">Select District</option>';
+
+  if (!this.value) {
+    districtSelect.disabled = true;
+    return;
+  }
+
+  districts[this.value].forEach(district => {
+    const option = document.createElement('option');
+    option.value = district;
+    option.textContent = district;
+    districtSelect.appendChild(option);
   });
 
-  divisionSelect.addEventListener("change", function() {
-    const selectedDivision = this.value;
+  districtSelect.disabled = false;
+});
 
-    districtSelect.innerHTML =
-      '<option value="">জেলা নির্বাচন করুন</option>';
+// ======================================
+// REGISTRATION
+// ======================================
 
-    if (!selectedDivision) {
-      districtSelect.disabled = true;
-      return;
-    }
+document.getElementById('registerForm')
+.addEventListener('submit', async function(e) {
 
-    districts[selectedDivision].forEach(district => {
-      const option = document.createElement("option");
-      option.value = district;
-      option.textContent = district;
-      districtSelect.appendChild(option);
+  e.preventDefault();
+
+  const message = document.getElementById('registerMessage');
+  const button = document.getElementById('registerButton');
+
+  const name = document.getElementById('name').value.trim();
+  const dob = document.getElementById('dob').value;
+  const gender = document.getElementById('gender').value;
+  const bloodGroup = document.getElementById('bloodGroup').value;
+  const division = divisionSelect.value;
+  const district = districtSelect.value;
+  const upazila = document.getElementById('upazila').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const confirmPassword = document.getElementById('confirmPassword').value;
+
+  if (password !== confirmPassword) {
+    message.style.color = 'red';
+    message.textContent = 'Passwords do not match!';
+    return;
+  }
+
+  if (!/^01[3-9]\d{8}$/.test(phone)) {
+    message.style.color = 'red';
+    message.textContent = 'Enter a valid Bangladesh mobile number.';
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = 'Please wait...';
+
+  try {
+
+    const {data, error} = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          name,
+          date_of_birth: dob,
+          gender,
+          blood_group: bloodGroup,
+          division,
+          district,
+          upazila,
+          phone
+        }
+      }
     });
 
-    districtSelect.disabled = false;
-  });
+    if (error) throw error;
 
-  // ======================================
-  // REGISTRATION
-  // ======================================
+    message.style.color = 'green';
 
-  document.getElementById("registerForm")
-    .addEventListener("submit", async function(event) {
+    message.textContent = data.session
+      ? 'Registration successful! You can now login.'
+      : 'Registration successful! Please verify your email.';
 
-    event.preventDefault();
+    this.reset();
+    districtSelect.disabled = true;
+    districtSelect.innerHTML = '<option value="">Select Division First</option>';
 
-    const message = document.getElementById("registerMessage");
-    const button = document.getElementById("registerButton");
+  } catch(error) {
 
-    const name = document.getElementById("name").value.trim();
-    const dob = document.getElementById("dob").value;
-    const gender = document.getElementById("gender").value;
-    const bloodGroup = document.getElementById("bloodGroup").value;
-    const division = divisionSelect.value;
-    const district = districtSelect.value;
-    const upazila = document.getElementById("upazila").value.trim();
-    const phone = document.getElementById("phone").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-    const confirmPassword = document.getElementById("confirmPassword").value;
+    message.style.color = 'red';
+    message.textContent = error.message;
 
-    if (password !== confirmPassword) {
-      message.style.color = "red";
-      message.textContent = "দুটি পাসওয়ার্ড মিলছে না!";
-      return;
-    }
+  }
 
-    if (!/^01[3-9]\d{8}$/.test(phone)) {
-      message.style.color = "red";
-      message.textContent = "সঠিক বাংলাদেশি মোবাইল নম্বর দিন।";
-      return;
-    }
+  button.disabled = false;
+  button.textContent = 'Register Now';
 
-    button.disabled = true;
-    button.textContent = "অপেক্ষা করুন...";
-    message.textContent = "";
+});
 
-    try {
-      const { data, error } = await supabaseClient.auth.signUp({
-        email: email,
-        password: password,
-        options: {
-          data: {
-            name: name,
-            date_of_birth: dob,
-            gender: gender,
-            blood_group: bloodGroup,
-            division: division,
-            district: district,
-            upazila: upazila,
-            phone: phone
-          }
-        }
-      });
+// ======================================
+// LOGIN
+// ======================================
 
-      if (error) throw error;
+document.getElementById('loginForm')
+.addEventListener('submit', async function(e) {
 
-      message.style.color = "green";
+  e.preventDefault();
 
-      if (data.session) {
-        message.textContent =
-          "রেজিস্ট্রেশন সফল হয়েছে! এখন লগইন করতে পারবেন।";
-      } else {
-        message.textContent =
-          "রেজিস্ট্রেশন হয়েছে! আপনার ইমেইলে পাঠানো verification link দিয়ে অ্যাকাউন্ট নিশ্চিত করুন।";
-      }
+  const message = document.getElementById('loginMessage');
+  const button = document.getElementById('loginButton');
 
-      this.reset();
-      districtSelect.disabled = true;
-      districtSelect.innerHTML =
-        '<option value="">আগে বিভাগ নির্বাচন করুন</option>';
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
 
-    } catch(error) {
-      message.style.color = "red";
-      message.textContent = error.message;
-    }
+  button.disabled = true;
+  button.textContent = 'Please wait...';
 
-    button.disabled = false;
-    button.textContent = "রেজিস্ট্রেশন করুন";
-  });
+  try {
 
-  // ======================================
-  // LOGIN
-  // ======================================
+    const {data, error} = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
 
-  document.getElementById("loginForm")
-    .addEventListener("submit", async function(event) {
+    if (error) throw error;
 
-    event.preventDefault();
+    message.style.color = 'green';
+    message.textContent = 'Login successful!';
 
-    const message = document.getElementById("loginMessage");
-    const button = document.getElementById("loginButton");
+  } catch(error) {
 
-    const email = document.getElementById("loginEmail").value.trim();
-    const password = document.getElementById("loginPassword").value;
+    message.style.color = 'red';
+    message.textContent = error.message;
 
-    button.disabled = true;
-    button.textContent = "অপেক্ষা করুন...";
+  }
 
-    try {
-      const { data, error } =
-        await supabaseClient.auth.signInWithPassword({
-          email: email,
-          password: password
-        });
+  button.disabled = false;
+  button.textContent = 'Login';
 
-      if (error) throw error;
+});
 
-      message.style.color = "green";
-      message.textContent = "লগইন সফল হয়েছে!";
-
-      // পরবর্তী ধাপে এখানে Dashboard যুক্ত করা হবে।
-
-    } catch(error) {
-      message.style.color = "red";
-      message.textContent = error.message;
-    }
-
-    button.disabled = false;
-    button.textContent = "লগইন করুন";
-  });
+// Initial page
+showPage('landingPage');
 
 </script>
 
