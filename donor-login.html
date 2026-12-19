@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -181,6 +180,42 @@ select:disabled{
 }
 
 .form-link button{
+    border:0;
+    background:none;
+    color:#d71920;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.otp-box{
+    max-width:420px;
+    margin:0 auto;
+    text-align:center;
+}
+
+.otp-box p{
+    color:#666;
+    line-height:1.7;
+    margin:12px 0 22px;
+}
+
+.otp-input{
+    text-align:center;
+    font-size:25px;
+    font-weight:800;
+    letter-spacing:10px;
+}
+
+.otp-actions{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    flex-wrap:wrap;
+    margin-top:18px;
+}
+
+.otp-actions button{
     border:0;
     background:none;
     color:#d71920;
@@ -422,6 +457,39 @@ footer{
 
     </section>
 
+    <!-- EMAIL OTP VERIFICATION -->
+
+    <section id="otpSection" class="hidden">
+        <div class="otp-box">
+            <h1>Verify Your Email</h1>
+            <p>We have sent a 6-digit verification code to <strong id="otpEmailLabel"></strong>. Enter the code below to activate your LifeDrop account.</p>
+
+            <form id="otpForm">
+                <div class="field">
+                    <label for="otpCode">Email Verification Code *</label>
+                    <input
+                        type="text"
+                        id="otpCode"
+                        class="otp-input"
+                        inputmode="numeric"
+                        autocomplete="one-time-code"
+                        maxlength="6"
+                        pattern="[0-9]{6}"
+                        placeholder="000000"
+                        required>
+                </div>
+
+                <button type="submit" class="submit-btn" id="verifyOtpButton">Verify Email</button>
+                <div class="message" id="otpMessage" aria-live="polite"></div>
+            </form>
+
+            <div class="otp-actions">
+                <button type="button" id="resendOtpButton">Resend OTP</button>
+                <button type="button" id="backToRegisterButton">Back to Registration</button>
+            </div>
+        </div>
+    </section>
+
     <!-- LOGIN FORM -->
 
     <section id="loginSection" class="hidden">
@@ -487,7 +555,7 @@ footer{
 
 // এখানে নিজের Supabase Project URL এবং Publishable Key বসাবে।
 
-const SUPABASE_URL = "https://supabase.com/dashboard/project/oqtmruxcdbfrdlunifbx";
+const SUPABASE_URL = "https://oqtmruxcdbfrdlunifbx.supabase.co";
 const SUPABASE_KEY = "sb_publishable_aytK7cOW0X4r0AHNa7NK8Q_LkBlPW3e";
 
 let supabaseClient = null;
@@ -519,45 +587,45 @@ try {
 
 function showForm(type){
 
-    const registerSection =
-        document.getElementById("registerSection");
+    const registerSection = document.getElementById("registerSection");
+    const loginSection = document.getElementById("loginSection");
+    const otpSection = document.getElementById("otpSection");
+    const registerTab = document.getElementById("registerTab");
+    const loginTab = document.getElementById("loginTab");
 
-    const loginSection =
-        document.getElementById("loginSection");
-
-    const registerTab =
-        document.getElementById("registerTab");
-
-    const loginTab =
-        document.getElementById("loginTab");
+    otpSection.classList.add("hidden");
 
     if(type === "login"){
-
         registerSection.classList.add("hidden");
         loginSection.classList.remove("hidden");
-
         registerTab.classList.remove("active");
         loginTab.classList.add("active");
-
     }else{
-
         loginSection.classList.add("hidden");
         registerSection.classList.remove("hidden");
-
         loginTab.classList.remove("active");
         registerTab.classList.add("active");
-
     }
 
     document.getElementById("registerMessage").textContent = "";
     document.getElementById("loginMessage").textContent = "";
-
-    window.scrollTo({
-        top:0,
-        behavior:"smooth"
-    });
-
+    window.scrollTo({top:0,behavior:"smooth"});
 }
+
+let pendingVerificationEmail = "";
+
+function showOtpScreen(email){
+    document.getElementById("registerSection").classList.add("hidden");
+    document.getElementById("loginSection").classList.add("hidden");
+    document.getElementById("otpSection").classList.remove("hidden");
+    document.getElementById("registerTab").classList.remove("active");
+    document.getElementById("loginTab").classList.remove("active");
+    document.getElementById("otpEmailLabel").textContent = email;
+    document.getElementById("otpCode").value = "";
+    document.getElementById("otpMessage").textContent = "";
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
 
 
 // =====================================
@@ -667,163 +735,189 @@ document.getElementById("registerForm")
 
     event.preventDefault();
 
-    const message =
-        document.getElementById("registerMessage");
-
-    const button =
-        document.getElementById("registerButton");
+    const message = document.getElementById("registerMessage");
+    const button = document.getElementById("registerButton");
 
     if(!supabaseClient){
-
         message.style.color = "red";
-
-        message.textContent =
-            "Supabase configuration missing. Please add your Project URL and Publishable Key.";
-
+        message.textContent = "Supabase configuration is invalid. Check your Project URL and Publishable Key.";
         return;
-
     }
 
-    const name =
-        document.getElementById("name").value.trim();
-
-    const dob =
-        document.getElementById("dob").value;
-
-    const gender =
-        document.getElementById("gender").value;
-
-    const bloodGroup =
-        document.getElementById("bloodGroup").value;
-
-    const division =
-        divisionSelect.value;
-
-    const district =
-        districtSelect.value;
-
-    const upazila =
-        document.getElementById("upazila").value.trim();
-
-    const phone =
-        document.getElementById("phone").value.trim();
-
-    const email =
-        document.getElementById("email").value.trim();
-
-    const password =
-        document.getElementById("password").value;
-
-    const confirmPassword =
-        document.getElementById("confirmPassword").value;
-
-
-    // Password matching
+    const name = document.getElementById("name").value.trim();
+    const dob = document.getElementById("dob").value;
+    const gender = document.getElementById("gender").value;
+    const bloodGroup = document.getElementById("bloodGroup").value;
+    const division = divisionSelect.value;
+    const district = districtSelect.value;
+    const upazila = document.getElementById("upazila").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
 
     if(password !== confirmPassword){
-
         message.style.color = "red";
         message.textContent = "Passwords do not match!";
-
         return;
-
     }
-
-
-    // Bangladesh mobile validation
 
     if(!/^01[3-9]\d{8}$/.test(phone)){
-
         message.style.color = "red";
-
-        message.textContent =
-            "Please enter a valid Bangladesh mobile number.";
-
+        message.textContent = "Please enter a valid Bangladesh mobile number.";
         return;
-
     }
 
-
     button.disabled = true;
-    button.textContent = "Please wait...";
-
+    button.textContent = "Sending verification code...";
     message.textContent = "";
 
     try{
-
-        const {data,error} =
-        await supabaseClient.auth.signUp({
-
+        const {data,error} = await supabaseClient.auth.signUp({
             email:email,
-
             password:password,
-
             options:{
-
                 data:{
-
                     name:name,
-
                     date_of_birth:dob,
-
                     gender:gender,
-
                     blood_group:bloodGroup,
-
                     division:division,
-
                     district:district,
-
                     upazila:upazila,
-
                     phone:phone
-
                 }
-
             }
+        });
 
+        if(error) throw error;
+
+        if(data.session){
+            message.style.color = "green";
+            message.textContent = "Registration completed. Your email is already confirmed, so you can log in.";
+            document.getElementById("registerForm").reset();
+            districtSelect.disabled = true;
+            districtSelect.innerHTML = '<option value="">Select Division First</option>';
+        }else{
+            pendingVerificationEmail = email;
+            showOtpScreen(email);
+            document.getElementById("otpMessage").style.color = "green";
+            document.getElementById("otpMessage").textContent = "Verification code sent. Please check your inbox and spam folder.";
+        }
+
+    }catch(error){
+        message.style.color = "red";
+        message.textContent = error.message || "Registration failed. Please try again.";
+    }finally{
+        button.disabled = false;
+        button.textContent = "Register as Donor 🩸";
+    }
+});
+
+
+// =====================================
+// 5. VERIFY EMAIL OTP
+// =====================================
+
+document.getElementById("otpForm").addEventListener("submit",async function(event){
+    event.preventDefault();
+
+    const code = document.getElementById("otpCode").value.trim();
+    const message = document.getElementById("otpMessage");
+    const button = document.getElementById("verifyOtpButton");
+
+    if(!pendingVerificationEmail){
+        message.style.color = "red";
+        message.textContent = "Registration email not found. Please register again.";
+        return;
+    }
+
+    if(!/^\d{6}$/.test(code)){
+        message.style.color = "red";
+        message.textContent = "Please enter the 6-digit code from your email.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Verifying...";
+
+    try{
+        const {data,error} = await supabaseClient.auth.verifyOtp({
+            email:pendingVerificationEmail,
+            token:code,
+            type:"signup"
         });
 
         if(error) throw error;
 
         message.style.color = "green";
+        message.textContent = "Email verified successfully! Your LifeDrop account is now active.";
+        document.getElementById("loginEmail").value = pendingVerificationEmail;
+        document.getElementById("registerForm").reset();
+        districtSelect.disabled = true;
+        districtSelect.innerHTML = '<option value="">Select Division First</option>';
+        pendingVerificationEmail = "";
 
-        if(data.session){
-
-            message.textContent =
-                "Registration successful! You are now registered.";
-
-            document.getElementById("registerForm").reset();
-
-            districtSelect.disabled = true;
-
-            districtSelect.innerHTML =
-                '<option value="">Select Division First</option>';
-
-        }else{
-
-            message.textContent =
-                "Registration successful! Please check your email and verify your account before login.";
-
-            document.getElementById("registerForm").reset();
-
-            districtSelect.disabled = true;
-
-            districtSelect.innerHTML =
-                '<option value="">Select Division First</option>';
-
-        }
+        setTimeout(function(){
+            document.getElementById("otpSection").classList.add("hidden");
+            document.getElementById("loginSection").classList.remove("hidden");
+            document.getElementById("registerTab").classList.remove("active");
+            document.getElementById("loginTab").classList.add("active");
+            document.getElementById("loginMessage").style.color = "green";
+            document.getElementById("loginMessage").textContent = "Your email is verified. You can now sign in with your password.";
+            window.scrollTo({top:0,behavior:"smooth"});
+        },1200);
 
     }catch(error){
-
         message.style.color = "red";
-        message.textContent = error.message;
+        message.textContent = error.message || "Invalid or expired code. Please try again or resend a code.";
+    }finally{
+        button.disabled = false;
+        button.textContent = "Verify Email";
+    }
+});
 
+
+// =====================================
+// 6. RESEND EMAIL OTP
+// =====================================
+
+document.getElementById("resendOtpButton").addEventListener("click",async function(){
+    const button = this;
+    const message = document.getElementById("otpMessage");
+
+    if(!pendingVerificationEmail){
+        message.style.color = "red";
+        message.textContent = "No pending registration found. Please register again.";
+        return;
     }
 
-    button.disabled = false;
-    button.textContent = "Register as Donor 🩸";
+    button.disabled = true;
+    button.textContent = "Sending...";
 
+    try{
+        const {error} = await supabaseClient.auth.resend({
+            type:"signup",
+            email:pendingVerificationEmail
+        });
+        if(error) throw error;
+        message.style.color = "green";
+        message.textContent = "A new verification code has been sent. Check your inbox and spam folder.";
+    }catch(error){
+        message.style.color = "red";
+        message.textContent = error.message || "Could not resend the code. Please wait and try again.";
+    }finally{
+        button.disabled = false;
+        button.textContent = "Resend OTP";
+    }
+});
+
+document.getElementById("backToRegisterButton").addEventListener("click",function(){
+    document.getElementById("otpSection").classList.add("hidden");
+    document.getElementById("registerSection").classList.remove("hidden");
+    document.getElementById("registerTab").classList.add("active");
+    document.getElementById("loginTab").classList.remove("active");
+    window.scrollTo({top:0,behavior:"smooth"});
 });
 
 
