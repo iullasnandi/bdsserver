@@ -4,507 +4,959 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blood Donation Bangladesh</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<title>LifeDrop - Blood Donation Bangladesh</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{color:#20212b;background:#fff;overflow-x:hidden}
-header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 18px #0000000c}
-.logo{font-size:23px;font-weight:900;color:#d71920}
-.logo span{color:#252535}
-nav{display:flex;align-items:center;gap:28px}
-nav a{text-decoration:none;color:#353545;font-weight:600;cursor:pointer}
-nav a:hover{color:#d71920}
-.nav-btn,.primary-btn{background:#d71920;color:white;border:0;border-radius:9px;padding:14px 23px;font-weight:bold;cursor:pointer;transition:.25s}
-.nav-btn:hover,.primary-btn:hover{background:#a90008;transform:translateY(-3px);box-shadow:0 8px 20px #d7192040}
-.hero{min-height:650px;padding:70px 7%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;background:radial-gradient(circle at 80% 45%,#ffe2e5 0,transparent 36%),linear-gradient(120deg,#fffafa,#fff1f2);position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:#ffccd2;opacity:.22;top:-180px;left:-100px}
-.hero-text{position:relative;z-index:2;max-width:600px}
-.tag{display:inline-block;background:#ffe2e5;color:#c81019;padding:10px 16px;border-radius:30px;font-size:13px;font-weight:bold;margin-bottom:22px}
-.hero h1{font-size:clamp(38px,5vw,65px);line-height:1.12;font-weight:900;color:#20212b;margin-bottom:22px}
-.hero h1 span{color:#d71920}
-.hero-text p{font-size:17px;line-height:1.8;color:#656575;max-width:510px;margin-bottom:30px}
-.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
-.primary-btn{font-size:16px;padding:16px 27px}
-.outline-btn{padding:15px 25px;border:1.5px solid #d71920;border-radius:9px;color:#d71920;background:white;font-weight:bold;cursor:pointer}
-.outline-btn:hover{background:#fff0f1}
-.hero-note{margin-top:25px;color:#777;font-size:13px}
-.hero-note strong{color:#d71920}
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    color:#20212b;
+    background:#fff;
+    overflow-x:hidden;
+}
+
+header{
+    min-height:76px;
+    padding:0 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#fff;
+    position:sticky;
+    top:0;
+    z-index:20;
+    box-shadow:0 3px 18px #0000000c;
+}
+
+.logo{
+    font-size:23px;
+    font-weight:900;
+    color:#d71920;
+}
+
+.logo span{
+    color:#252535;
+}
+
+nav{
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#353545;
+    font-weight:600;
+}
+
+nav a:hover{
+    color:#d71920;
+}
+
+.nav-btn,.primary-btn{
+    background:#d71920;
+    color:white;
+    border:0;
+    border-radius:9px;
+    padding:14px 23px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.nav-btn:hover,.primary-btn:hover{
+    background:#a90008;
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px #d7192040;
+}
+
+.hero{
+    min-height:650px;
+    padding:70px 7%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:30px;
+    background:
+    radial-gradient(circle at 80% 45%,#ffe2e5 0,transparent 36%),
+    linear-gradient(120deg,#fffafa,#fff1f2);
+    position:relative;
+    overflow:hidden;
+}
+
+.hero:before{
+    content:"";
+    position:absolute;
+    width:380px;
+    height:380px;
+    border-radius:50%;
+    background:#ffccd2;
+    opacity:.22;
+    top:-180px;
+    left:-100px;
+}
+
+.hero-text{
+    position:relative;
+    z-index:2;
+    max-width:600px;
+}
+
+.tag{
+    display:inline-block;
+    background:#ffe2e5;
+    color:#c81019;
+    padding:10px 16px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:22px;
+}
+
+.hero h1{
+    font-size:clamp(38px,5vw,65px);
+    line-height:1.12;
+    font-weight:900;
+    color:#20212b;
+    margin-bottom:22px;
+}
+
+.hero h1 span{
+    color:#d71920;
+}
+
+.hero-text p{
+    font-size:17px;
+    line-height:1.8;
+    color:#656575;
+    max-width:510px;
+    margin-bottom:30px;
+}
+
+.hero-actions{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.primary-btn{
+    font-size:16px;
+    padding:16px 27px;
+}
+
+.outline-btn{
+    padding:15px 25px;
+    border:1.5px solid #d71920;
+    border-radius:9px;
+    color:#d71920;
+    background:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.outline-btn:hover{
+    background:#fff0f1;
+    transform:translateY(-3px);
+}
+
+.hero-note{
+    margin-top:25px;
+    color:#777;
+    font-size:13px;
+}
+
+.hero-note strong{
+    color:#d71920;
+}
 
 /* 2D ANIMATION */
-.art-area{position:relative;min-height:450px;display:flex;align-items:center;justify-content:center}
-.art-circle{width:min(420px,90%);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#ffdce0,#fff0f1);position:absolute;box-shadow:inset 0 0 50px #fff}
-.art-circle:after{content:"";position:absolute;inset:25px;border:2px dashed #f3a2aa;border-radius:50%;animation:spin 28s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.donor-scene{width:100%;max-width:470px;position:relative;z-index:2;filter:drop-shadow(0 14px 12px #9e293022)}
-.blood-bag{position:absolute;right:10%;top:3%;width:65px;height:100px;background:#fff;border:3px solid #d71920;border-radius:12px 12px 18px 18px;z-index:4;overflow:hidden;transform:rotate(7deg);box-shadow:0 8px 20px #d7192020}
-.blood-bag:before{content:"";position:absolute;top:-9px;left:23px;width:15px;height:12px;border:3px solid #d71920;background:white;border-radius:4px}
-.blood-fill{position:absolute;bottom:0;width:100%;height:55%;background:#d71920;animation:fill 3s ease-in-out infinite alternate}
-@keyframes fill{from{height:38%}to{height:72%}}
-.blood-label{position:absolute;top:12px;width:100%;text-align:center;font-size:9px;font-weight:bold;color:#d71920}
-.drop{position:absolute;color:#d71920;font-size:25px;animation:float 3s ease-in-out infinite}
+
+.art-area{
+    position:relative;
+    min-height:450px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.art-circle{
+    width:min(420px,90%);
+    aspect-ratio:1;
+    border-radius:50%;
+    background:linear-gradient(145deg,#ffdce0,#fff0f1);
+    position:absolute;
+    box-shadow:inset 0 0 50px #fff;
+}
+
+.art-circle:after{
+    content:"";
+    position:absolute;
+    inset:25px;
+    border:2px dashed #f3a2aa;
+    border-radius:50%;
+    animation:spin 28s linear infinite;
+}
+
+@keyframes spin{
+    to{transform:rotate(360deg)}
+}
+
+.donor-scene{
+    width:100%;
+    max-width:470px;
+    position:relative;
+    z-index:2;
+    filter:drop-shadow(0 14px 12px #9e293022);
+}
+
+.blood-bag{
+    position:absolute;
+    right:10%;
+    top:3%;
+    width:65px;
+    height:100px;
+    background:#fff;
+    border:3px solid #d71920;
+    border-radius:12px 12px 18px 18px;
+    z-index:4;
+    overflow:hidden;
+    transform:rotate(7deg);
+    box-shadow:0 8px 20px #d7192020;
+}
+
+.blood-bag:before{
+    content:"";
+    position:absolute;
+    top:-9px;
+    left:23px;
+    width:15px;
+    height:12px;
+    border:3px solid #d71920;
+    background:white;
+    border-radius:4px;
+}
+
+.blood-fill{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:55%;
+    background:#d71920;
+    animation:fill 3s ease-in-out infinite alternate;
+}
+
+@keyframes fill{
+    from{height:38%}
+    to{height:72%}
+}
+
+.blood-label{
+    position:absolute;
+    top:12px;
+    width:100%;
+    text-align:center;
+    font-size:9px;
+    font-weight:bold;
+    color:#d71920;
+}
+
+.drop{
+    position:absolute;
+    color:#d71920;
+    font-size:25px;
+    animation:float 3s ease-in-out infinite;
+}
+
 .drop.one{top:12%;left:10%}
 .drop.two{bottom:18%;right:5%;animation-delay:1s}
 .drop.three{top:25%;right:5%;font-size:17px;animation-delay:1.5s}
 .drop.four{bottom:12%;left:8%;font-size:17px;animation-delay:.5s}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-10deg)}50%{transform:translateY(-18px) rotate(10deg)}}
-.scene-caption{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);background:white;padding:12px 19px;border-radius:30px;white-space:nowrap;box-shadow:0 8px 25px #00000012;font-size:13px;font-weight:bold;color:#c81019;z-index:5}
 
-/* SECTIONS */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:35px 7%;background:#fff}
-.stat{padding:24px;text-align:center;border-right:1px solid #eee}
-.stat:last-child{border:0}
-.stat strong{display:block;color:#d71920;font-size:27px;margin-bottom:8px}
-.stat span{color:#777;font-size:14px}
-.section{padding:75px 7%;text-align:center}
-.section-label{color:#d71920;font-size:13px;font-weight:bold;letter-spacing:2px}
-.section h2{font-size:35px;margin:12px 0;color:#242432}
-.section-desc{color:#777;line-height:1.7;max-width:600px;margin:0 auto 35px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;text-align:left}
-.info-card{padding:30px 25px;border:1px solid #f1e5e6;border-radius:15px;background:white;transition:.25s}
-.info-card:hover{transform:translateY(-7px);box-shadow:0 14px 35px #d7192015}
-.info-icon{width:55px;height:55px;border-radius:14px;background:#fff0f1;display:grid;place-items:center;font-size:27px;margin-bottom:20px}
-.info-card h3{margin-bottom:12px;color:#272735}
-.info-card p{color:#777;line-height:1.7;font-size:14px}
-.cta{margin:20px 7% 70px;padding:50px 25px;background:linear-gradient(120deg,#d71920,#a90008);border-radius:20px;color:white;text-align:center}
-.cta h2{font-size:32px;margin-bottom:12px}
-.cta p{margin-bottom:22px;opacity:.9}
-.cta button{background:white;color:#c81019;padding:15px 25px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+@keyframes float{
+    0%,100%{transform:translateY(0) rotate(-10deg)}
+    50%{transform:translateY(-18px) rotate(10deg)}
+}
 
-/* FORMS */
-.page{display:none;max-width:900px;margin:40px auto;padding:20px}
-.form-card{background:white;padding:32px;border-radius:15px;box-shadow:0 5px 30px #0000000c;border:1px solid #f3eeee}
-.form-card h2{text-align:center;color:#d71920;margin-bottom:25px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}
-.field.full{grid-column:1/-1}
-label{display:block;font-weight:bold;font-size:14px;margin-bottom:8px}
-input,select{width:100%;padding:13px;border:1px solid #ddd;border-radius:8px;font-size:15px;outline:none;background:white}
-input:focus,select:focus{border-color:#d71920;box-shadow:0 0 0 3px #d7192010}
-.submit-btn{width:100%;padding:15px;margin-top:20px;background:#d71920;color:white;border:0;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer}
-.submit-btn:hover{background:#a90008}
-.back-btn{background:#f4eeee;color:#333;padding:11px 17px;border:0;border-radius:7px;margin-bottom:18px;cursor:pointer}
-.form-link{text-align:center;margin-top:20px;font-size:14px}
-.form-link a{color:#d71920;font-weight:bold;cursor:pointer}
-.message{text-align:center;margin-top:15px;line-height:1.5}
-footer{background:#20212b;color:white;padding:35px 7%;text-align:center}
-footer p{color:#ccc;margin-top:9px;font-size:14px}
+.scene-caption{
+    position:absolute;
+    bottom:2%;
+    left:50%;
+    transform:translateX(-50%);
+    background:white;
+    padding:12px 19px;
+    border-radius:30px;
+    white-space:nowrap;
+    box-shadow:0 8px 25px #00000012;
+    font-size:13px;
+    font-weight:bold;
+    color:#c81019;
+    z-index:5;
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    padding:35px 7%;
+    background:#fff;
+}
+
+.stat{
+    padding:24px;
+    text-align:center;
+    border-right:1px solid #eee;
+}
+
+.stat:last-child{
+    border:0;
+}
+
+.stat strong{
+    display:block;
+    color:#d71920;
+    font-size:27px;
+    margin-bottom:8px;
+}
+
+.stat span{
+    color:#777;
+    font-size:14px;
+}
+
+/* ABOUT SECTION */
+
+.section{
+    padding:75px 7%;
+    text-align:center;
+}
+
+.section-label{
+    color:#d71920;
+    font-size:13px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.section h2{
+    font-size:35px;
+    margin:12px 0;
+    color:#242432;
+}
+
+.section-desc{
+    color:#777;
+    line-height:1.7;
+    max-width:600px;
+    margin:0 auto 35px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+    text-align:left;
+}
+
+.info-card{
+    padding:30px 25px;
+    border:1px solid #f1e5e6;
+    border-radius:15px;
+    background:white;
+    transition:.25s;
+}
+
+.info-card:hover{
+    transform:translateY(-7px);
+    box-shadow:0 14px 35px #d7192015;
+}
+
+.info-icon{
+    width:55px;
+    height:55px;
+    border-radius:14px;
+    background:#fff0f1;
+    display:grid;
+    place-items:center;
+    font-size:27px;
+    margin-bottom:20px;
+}
+
+.info-card h3{
+    margin-bottom:12px;
+    color:#272735;
+}
+
+.info-card p{
+    color:#777;
+    line-height:1.7;
+    font-size:14px;
+}
+
+/* CTA */
+
+.cta{
+    margin:20px 7% 70px;
+    padding:50px 25px;
+    background:linear-gradient(120deg,#d71920,#a90008);
+    border-radius:20px;
+    color:white;
+    text-align:center;
+}
+
+.cta h2{
+    font-size:32px;
+    margin-bottom:12px;
+}
+
+.cta p{
+    margin-bottom:22px;
+    opacity:.9;
+}
+
+.cta button{
+    background:white;
+    color:#c81019;
+    padding:15px 25px;
+    border:0;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.cta button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px #00000025;
+}
+
+/* FOOTER */
+
+footer{
+    background:#20212b;
+    color:white;
+    padding:35px 7%;
+    text-align:center;
+}
+
+footer p{
+    color:#ccc;
+    margin-top:9px;
+    font-size:14px;
+}
+
+/* RESPONSIVE */
 
 @media(max-width:800px){
-.hero{grid-template-columns:1fr;text-align:center;padding:55px 6%}
-.hero-text{margin:auto}
-.hero-text p{margin-left:auto;margin-right:auto}
-.hero-actions{justify-content:center}
-.art-area{min-height:390px}
-.cards{grid-template-columns:1fr}
+
+    .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+        padding:55px 6%;
+    }
+
+    .hero-text{
+        margin:auto;
+    }
+
+    .hero-text p{
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    .hero-actions{
+        justify-content:center;
+    }
+
+    .art-area{
+        min-height:390px;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
 }
+
 @media(max-width:550px){
-header{padding:15px 5%;height:auto;gap:14px;flex-wrap:wrap}
-.logo{font-size:20px}
-nav{gap:13px}
-nav a{font-size:13px}
-.nav-btn{padding:10px 13px;font-size:12px}
-.hero h1{font-size:39px}
-.art-area{min-height:320px}
-.stats{padding:20px 4%;gap:5px}
-.stat{padding:15px 5px}
-.stat strong{font-size:20px}
-.stat span{font-size:11px}
-.section{padding:55px 6%}
-.section h2{font-size:28px}
-.form-grid{grid-template-columns:1fr}
-.field.full{grid-column:auto}
-.form-card{padding:22px 16px}
+
+    header{
+        padding:15px 5%;
+        height:auto;
+        gap:14px;
+        flex-wrap:wrap;
+    }
+
+    .logo{
+        font-size:20px;
+    }
+
+    nav{
+        gap:12px;
+    }
+
+    nav a{
+        font-size:13px;
+    }
+
+    .nav-btn{
+        padding:10px 13px;
+        font-size:12px;
+    }
+
+    .hero h1{
+        font-size:39px;
+    }
+
+    .art-area{
+        min-height:320px;
+    }
+
+    .stats{
+        padding:20px 4%;
+        gap:5px;
+    }
+
+    .stat{
+        padding:15px 5px;
+    }
+
+    .stat strong{
+        font-size:20px;
+    }
+
+    .stat span{
+        font-size:11px;
+    }
+
+    .section{
+        padding:55px 6%;
+    }
+
+    .section h2{
+        font-size:28px;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<!-- HEADER -->
+
 <header>
-  <div class="logo">🩸 Life<span>Drop</span></div>
-  <nav>
-    <a onclick="showPage('landingPage')">Home</a>
-    <a href="#about" onclick="showPage('landingPage')">About</a>
-    <a onclick="showPage('loginPage')">Login</a>
-    <button class="nav-btn" onclick="showPage('registerPage')">Be a Donor</button>
-  </nav>
+
+    <div class="logo">🩸 Life<span>Drop</span></div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#about">About</a>
+        <a href="donor-login.html">Login</a>
+
+        <button
+            class="nav-btn"
+            onclick="goToDonor()">
+            Be a Donor
+        </button>
+    </nav>
+
 </header>
 
 <!-- LANDING PAGE -->
-<main id="landingPage">
+
+<main>
 
 <section class="hero">
-  <div class="hero-text">
-    <div class="tag">❤️ EVERY DROP COUNTS</div>
-    <h1>Give Blood.<br><span>Give Life.</span></h1>
-    <p>
-      A single donation can make a huge difference.
-      Join our community of heroes and help someone
-      get another chance at life.
-    </p>
 
-    <div class="hero-actions">
-      <button class="primary-btn" onclick="showPage('registerPage')">
-        🩸 Be a Donor
-      </button>
-      <button class="outline-btn" onclick="showPage('loginPage')">
-        Member Login →
-      </button>
+    <div class="hero-text">
+
+        <div class="tag">
+            ❤️ EVERY DROP COUNTS
+        </div>
+
+        <h1>
+            Give Blood.<br>
+            <span>Give Life.</span>
+        </h1>
+
+        <p>
+            A single donation can make a huge difference.
+            Join our community of heroes and help someone
+            get another chance at life.
+        </p>
+
+        <div class="hero-actions">
+
+            <button
+                class="primary-btn"
+                onclick="goToDonor()">
+                🩸 Be a Donor
+            </button>
+
+            <button
+                class="outline-btn"
+                onclick="goToLogin()">
+                Member Login →
+            </button>
+
+        </div>
+
+        <div class="hero-note">
+            ❤️ <strong>Be someone's hero.</strong>
+            Donate blood today.
+        </div>
+
     </div>
 
-    <div class="hero-note">❤️ <strong>Be someone's hero.</strong> Donate blood today.</div>
-  </div>
+    <!-- ANIMATED BLOOD DONATION ILLUSTRATION -->
 
-  <!-- Animated 2D donor illustration -->
-  <div class="art-area">
-    <div class="art-circle"></div>
+    <div class="art-area">
 
-    <div class="drop one">♥</div>
-    <div class="drop two">♥</div>
-    <div class="drop three">●</div>
-    <div class="drop four">●</div>
+        <div class="art-circle"></div>
 
-    <div class="blood-bag">
-      <div class="blood-label">BLOOD<br>B+</div>
-      <div class="blood-fill"></div>
+        <div class="drop one">♥</div>
+        <div class="drop two">♥</div>
+        <div class="drop three">●</div>
+        <div class="drop four">●</div>
+
+        <div class="blood-bag">
+            <div class="blood-label">
+                BLOOD<br>B+
+            </div>
+            <div class="blood-fill"></div>
+        </div>
+
+        <svg
+            class="donor-scene"
+            viewBox="0 0 500 420"
+            xmlns="http://www.w3.org/2000/svg">
+
+            <ellipse
+                cx="250"
+                cy="370"
+                rx="190"
+                ry="18"
+                fill="#e9aeb5"
+                opacity=".35"/>
+
+            <!-- Donation Bed -->
+
+            <path
+                d="M80 280 Q80 265 98 265 H390 Q410 265 410 285 V310 H80Z"
+                fill="#fff"
+                stroke="#e5a0a8"
+                stroke-width="4"/>
+
+            <path
+                d="M105 310 L95 365 M385 310 L395 365"
+                stroke="#8d6c70"
+                stroke-width="9"
+                stroke-linecap="round"/>
+
+            <rect
+                x="75"
+                y="360"
+                width="340"
+                height="12"
+                rx="6"
+                fill="#8d6c70"/>
+
+            <!-- Donor Legs -->
+
+            <path
+                d="M205 245 Q270 255 325 270 L350 295 Q345 310 320 302 L240 285 L185 280Z"
+                fill="#3565a6"/>
+
+            <path
+                d="M310 286 Q340 285 360 306 L375 325 Q370 340 345 333 L310 315Z"
+                fill="#3565a6"/>
+
+            <path
+                d="M345 328 Q370 320 389 335 L400 348 Q395 360 370 354 L340 345Z"
+                fill="#f0b69d"/>
+
+            <!-- Donor Body -->
+
+            <path
+                d="M150 185 Q185 155 240 175 L290 230 Q300 250 275 270 L170 275 Q135 265 130 230Z"
+                fill="#d71920"/>
+
+            <path
+                d="M170 205 Q205 230 255 225"
+                stroke="#f56d73"
+                stroke-width="7"
+                fill="none"
+                stroke-linecap="round"/>
+
+            <!-- Donor Head -->
+
+            <circle
+                cx="155"
+                cy="150"
+                r="42"
+                fill="#f2b99e"/>
+
+            <path
+                d="M115 150 Q110 98 157 102 Q195 105 196 145 Q175 122 151 126 Q130 127 115 150Z"
+                fill="#292332"/>
+
+            <circle
+                cx="169"
+                cy="153"
+                r="3.5"
+                fill="#292332"/>
+
+            <path
+                d="M171 169 Q181 176 189 168"
+                stroke="#9c4d4b"
+                stroke-width="3"
+                fill="none"
+                stroke-linecap="round"/>
+
+            <!-- Donor Arm -->
+
+            <path
+                d="M210 188 Q250 170 280 194 L315 221 Q320 233 309 240 L295 238 L260 220 L220 230Z"
+                fill="#f2b99e"/>
+
+            <!-- Nurse Body -->
+
+            <path
+                d="M360 170 Q400 150 435 185 L455 285 H345Z"
+                fill="#fff"/>
+
+            <path
+                d="M360 180 Q400 160 435 185 L455 285 H345Z"
+                fill="#3c83b8"
+                opacity=".9"/>
+
+            <path
+                d="M383 185 L400 225 L420 185"
+                fill="none"
+                stroke="white"
+                stroke-width="6"/>
+
+            <!-- Nurse Head -->
+
+            <circle
+                cx="397"
+                cy="130"
+                r="34"
+                fill="#d99b7f"/>
+
+            <path
+                d="M365 130 Q357 83 398 89 Q440 92 431 135 Q412 111 390 112 Q378 115 365 130Z"
+                fill="#392a32"/>
+
+            <path
+                d="M366 103 Q400 75 430 105"
+                fill="none"
+                stroke="#fff"
+                stroke-width="12"
+                stroke-linecap="round"/>
+
+            <circle
+                cx="408"
+                cy="132"
+                r="3"
+                fill="#292332"/>
+
+            <path
+                d="M408 147 Q418 152 424 145"
+                stroke="#8b4946"
+                stroke-width="2.5"
+                fill="none"/>
+
+            <!-- Nurse Hand -->
+
+            <path
+                d="M360 210 Q340 220 323 232 L309 239 Q298 247 306 256 Q315 261 328 250 L365 237Z"
+                fill="#d99b7f"/>
+
+            <!-- Blood Tube -->
+
+            <path
+                d="M300 240 Q275 260 278 300 Q278 312 291 312 Q303 312 300 300 Q296 270 319 249"
+                fill="none"
+                stroke="#d71920"
+                stroke-width="4"
+                stroke-linecap="round"/>
+
+            <!-- Bandage -->
+
+            <rect
+                x="285"
+                y="229"
+                width="24"
+                height="15"
+                rx="5"
+                fill="#fff"
+                stroke="#e6b3a7"
+                stroke-width="2"
+                transform="rotate(20 297 236)"/>
+
+            <circle
+                cx="297"
+                cy="236"
+                r="3"
+                fill="#d71920"/>
+
+            <!-- Heart -->
+
+            <path
+                d="M244 193 C228 175 204 191 219 210 L244 232 L270 207 C286 187 260 174 244 193Z"
+                fill="#fff"
+                opacity=".9"/>
+
+        </svg>
+
+        <div class="scene-caption">
+            ❤️ A little love can save a life
+        </div>
+
     </div>
 
-    <svg class="donor-scene" viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg">
-      <!-- Floor -->
-      <ellipse cx="250" cy="370" rx="190" ry="18" fill="#e9aeb5" opacity=".35"/>
-
-      <!-- Donation bed -->
-      <path d="M80 280 Q80 265 98 265 H390 Q410 265 410 285 V310 H80Z" fill="#fff" stroke="#e5a0a8" stroke-width="4"/>
-      <path d="M105 310 L95 365 M385 310 L395 365" stroke="#8d6c70" stroke-width="9" stroke-linecap="round"/>
-      <rect x="75" y="360" width="340" height="12" rx="6" fill="#8d6c70"/>
-
-      <!-- Donor legs -->
-      <path d="M205 245 Q270 255 325 270 L350 295 Q345 310 320 302 L240 285 L185 280Z" fill="#3565a6"/>
-      <path d="M310 286 Q340 285 360 306 L375 325 Q370 340 345 333 L310 315Z" fill="#3565a6"/>
-      <path d="M345 328 Q370 320 389 335 L400 348 Q395 360 370 354 L340 345Z" fill="#f0b69d"/>
-
-      <!-- Donor body -->
-      <path d="M150 185 Q185 155 240 175 L290 230 Q300 250 275 270 L170 275 Q135 265 130 230Z" fill="#d71920"/>
-      <path d="M170 205 Q205 230 255 225" stroke="#f56d73" stroke-width="7" fill="none" stroke-linecap="round"/>
-
-      <!-- Donor head -->
-      <circle cx="155" cy="150" r="42" fill="#f2b99e"/>
-      <path d="M115 150 Q110 98 157 102 Q195 105 196 145 Q175 122 151 126 Q130 127 115 150Z" fill="#292332"/>
-      <circle cx="169" cy="153" r="3.5" fill="#292332"/>
-      <path d="M171 169 Q181 176 189 168" stroke="#9c4d4b" stroke-width="3" fill="none" stroke-linecap="round"/>
-
-      <!-- Donor arm -->
-      <path d="M210 188 Q250 170 280 194 L315 221 Q320 233 309 240 L295 238 L260 220 L220 230Z" fill="#f2b99e"/>
-
-      <!-- Nurse body -->
-      <path d="M360 170 Q400 150 435 185 L455 285 H345Z" fill="#fff"/>
-      <path d="M360 180 Q400 160 435 185 L455 285 H345Z" fill="#3c83b8" opacity=".9"/>
-      <path d="M383 185 L400 225 L420 185" fill="none" stroke="white" stroke-width="6"/>
-
-      <!-- Nurse head -->
-      <circle cx="397" cy="130" r="34" fill="#d99b7f"/>
-      <path d="M365 130 Q357 83 398 89 Q440 92 431 135 Q412 111 390 112 Q378 115 365 130Z" fill="#392a32"/>
-      <path d="M366 103 Q400 75 430 105" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
-      <circle cx="408" cy="132" r="3" fill="#292332"/>
-      <path d="M408 147 Q418 152 424 145" stroke="#8b4946" stroke-width="2.5" fill="none"/>
-
-      <!-- Nurse hand -->
-      <path d="M360 210 Q340 220 323 232 L309 239 Q298 247 306 256 Q315 261 328 250 L365 237Z" fill="#d99b7f"/>
-
-      <!-- Blood tube -->
-      <path d="M300 240 Q275 260 278 300 Q278 312 291 312 Q303 312 300 300 Q296 270 319 249" fill="none" stroke="#d71920" stroke-width="4" stroke-linecap="round"/>
-
-      <!-- Donor arm bandage -->
-      <rect x="285" y="229" width="24" height="15" rx="5" fill="#fff" stroke="#e6b3a7" stroke-width="2" transform="rotate(20 297 236)"/>
-      <circle cx="297" cy="236" r="3" fill="#d71920"/>
-
-      <!-- Heart -->
-      <path d="M244 193 C228 175 204 191 219 210 L244 232 L270 207 C286 187 260 174 244 193Z" fill="#fff" opacity=".9"/>
-    </svg>
-
-    <div class="scene-caption">❤️ A little love can save a life</div>
-  </div>
 </section>
+
+<!-- STATS -->
 
 <section class="stats">
-  <div class="stat"><strong>8 Groups</strong><span>Blood Types</span></div>
-  <div class="stat"><strong>64 Districts</strong><span>Across Bangladesh</span></div>
-  <div class="stat"><strong>One Mission</strong><span>Save Human Lives</span></div>
+
+    <div class="stat">
+        <strong>8 Groups</strong>
+        <span>Blood Types</span>
+    </div>
+
+    <div class="stat">
+        <strong>64 Districts</strong>
+        <span>Across Bangladesh</span>
+    </div>
+
+    <div class="stat">
+        <strong>One Mission</strong>
+        <span>Save Human Lives</span>
+    </div>
+
 </section>
+
+<!-- ABOUT -->
 
 <section class="section" id="about">
-  <div class="section-label">WHY DONATE BLOOD</div>
-  <h2>Be a Hero. Save a Life.</h2>
-  <p class="section-desc">Your small act of kindness can bring hope to a family. Join hands with us to make blood available to people in need.</p>
 
-  <div class="cards">
-    <div class="info-card">
-      <div class="info-icon">❤️</div>
-      <h3>Save Lives</h3>
-      <p>Your voluntary blood donation can help patients who need blood during medical treatment and emergencies.</p>
+    <div class="section-label">
+        WHY DONATE BLOOD
     </div>
-    <div class="info-card">
-      <div class="info-icon">🤝</div>
-      <h3>Help Others</h3>
-      <p>Connect with people who need blood and become part of a caring donor community.</p>
+
+    <h2>Be a Hero. Save a Life.</h2>
+
+    <p class="section-desc">
+        Your small act of kindness can bring hope to a family.
+        Join hands with us to make blood available to people in need.
+    </p>
+
+    <div class="cards">
+
+        <div class="info-card">
+
+            <div class="info-icon">❤️</div>
+
+            <h3>Save Lives</h3>
+
+            <p>
+                Your voluntary blood donation can help patients
+                who need blood during medical treatment and emergencies.
+            </p>
+
+        </div>
+
+        <div class="info-card">
+
+            <div class="info-icon">🤝</div>
+
+            <h3>Help Others</h3>
+
+            <p>
+                Connect with people who need blood and become
+                part of a caring donor community.
+            </p>
+
+        </div>
+
+        <div class="info-card">
+
+            <div class="info-icon">🩸</div>
+
+            <h3>Become a Donor</h3>
+
+            <p>
+                Register as a donor and let people know your
+                blood group and donation location.
+            </p>
+
+        </div>
+
     </div>
-    <div class="info-card">
-      <div class="info-icon">🩸</div>
-      <h3>Become a Donor</h3>
-      <p>Register as a donor and let people know your blood group and donation location.</p>
-    </div>
-  </div>
+
 </section>
 
+<!-- CTA -->
+
 <section class="cta">
-  <h2>Someone needs your blood.</h2>
-  <p>Become a donor today. Be the reason someone smiles tomorrow.</p>
-  <button onclick="showPage('registerPage')">Be a Donor ❤️</button>
+
+    <h2>Someone needs your blood.</h2>
+
+    <p>
+        Become a donor today.
+        Be the reason someone smiles tomorrow.
+    </p>
+
+    <button onclick="goToDonor()">
+        Be a Donor ❤️
+    </button>
+
 </section>
 
 </main>
 
-<!-- REGISTRATION -->
-<section id="registerPage" class="page">
-  <button class="back-btn" onclick="showPage('landingPage')">← Back to Home</button>
-
-  <div class="form-card">
-    <h2>Become a Blood Donor</h2>
-    <form id="registerForm">
-      <div class="form-grid">
-
-        <div class="field">
-          <label>Full Name *</label>
-          <input type="text" id="name" required>
-        </div>
-
-        <div class="field">
-          <label>Date of Birth *</label>
-          <input type="date" id="dob" required>
-        </div>
-
-        <div class="field">
-          <label>Gender *</label>
-          <select id="gender" required>
-            <option value="">Select Gender</option>
-            <option>Male</option><option>Female</option><option>Other</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label>Blood Group *</label>
-          <select id="bloodGroup" required>
-            <option value="">Select Blood Group</option>
-            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
-            <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label>Division *</label>
-          <select id="division" required><option value="">Select Division</option></select>
-        </div>
-
-        <div class="field">
-          <label>District *</label>
-          <select id="district" required disabled><option value="">Select Division First</option></select>
-        </div>
-
-        <div class="field">
-          <label>Upazila *</label>
-          <input type="text" id="upazila" required>
-        </div>
-
-        <div class="field">
-          <label>Phone Number *</label>
-          <input type="tel" id="phone" required placeholder="01XXXXXXXXX">
-        </div>
-
-        <div class="field full">
-          <label>Email Address *</label>
-          <input type="email" id="email" required>
-        </div>
-
-        <div class="field">
-          <label>Password *</label>
-          <input type="password" id="password" required minlength="6">
-        </div>
-
-        <div class="field">
-          <label>Confirm Password *</label>
-          <input type="password" id="confirmPassword" required minlength="6">
-        </div>
-      </div>
-
-      <button class="submit-btn" type="submit" id="registerButton">Register Now</button>
-      <div class="message" id="registerMessage"></div>
-    </form>
-
-    <div class="form-link">Already have an account? <a onclick="showPage('loginPage')">Login</a></div>
-  </div>
-</section>
-
-<!-- LOGIN -->
-<section id="loginPage" class="page">
-  <button class="back-btn" onclick="showPage('landingPage')">← Back to Home</button>
-
-  <div class="form-card">
-    <h2>Member Login</h2>
-    <form id="loginForm">
-      <div class="field">
-        <label>Email Address</label>
-        <input type="email" id="loginEmail" required>
-      </div>
-
-      <div class="field" style="margin-top:16px">
-        <label>Password</label>
-        <input type="password" id="loginPassword" required>
-      </div>
-
-      <button class="submit-btn" type="submit" id="loginButton">Login</button>
-      <div class="message" id="loginMessage"></div>
-    </form>
-
-    <div class="form-link">Don't have an account? <a onclick="showPage('registerPage')">Register Now</a></div>
-  </div>
-</section>
+<!-- FOOTER -->
 
 <footer>
-  <h3>🩸 LifeDrop - Blood Donation Bangladesh</h3>
-  <p>Donate Blood. Save Lives. Spread Love.</p>
-  <p>© 2026 LifeDrop. All rights reserved.</p>
+
+    <h3>🩸 LifeDrop - Blood Donation Bangladesh</h3>
+
+    <p>Donate Blood. Save Lives. Spread Love.</p>
+
+    <p>© 2026 LifeDrop. All rights reserved.</p>
+
 </footer>
 
+<!-- NAVIGATION SCRIPT -->
+
 <script>
-// PAGE NAVIGATION
-function showPage(pageId){
-  document.getElementById('landingPage').style.display='none';
-  document.querySelectorAll('.page').forEach(p=>p.style.display='none');
 
-  if(pageId==='landingPage'){
-    document.getElementById('landingPage').style.display='block';
-  }else{
-    document.getElementById(pageId).style.display='block';
-  }
-  window.scrollTo({top:0,behavior:'smooth'});
+function goToDonor(){
+
+    window.location.href = "donor-login.html";
+
 }
 
-// SUPABASE CONFIG
-const SUPABASE_URL="YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_KEY="YOUR_SUPABASE_PUBLISHABLE_KEY";
-const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+function goToLogin(){
 
-// BANGLADESH DISTRICTS
-const districts={
-"Dhaka":["Dhaka","Gazipur","Narayanganj","Narsingdi","Manikganj","Munshiganj","Tangail","Kishoreganj","Faridpur","Gopalganj","Madaripur","Rajbari","Shariatpur"],
-"Chattogram":["Chattogram","Cox's Bazar","Cumilla","Brahmanbaria","Chandpur","Feni","Lakshmipur","Noakhali","Rangamati","Bandarban","Khagrachhari"],
-"Rajshahi":["Rajshahi","Bogura","Pabna","Sirajganj","Natore","Joypurhat","Naogaon","Chapainawabganj"],
-"Khulna":["Khulna","Jashore","Satkhira","Bagerhat","Narail","Magura","Jhenaidah","Kushtia","Chuadanga","Meherpur"],
-"Barishal":["Barishal","Patuakhali","Bhola","Pirojpur","Barguna","Jhalokathi"],
-"Sylhet":["Sylhet","Moulvibazar","Habiganj","Sunamganj"],
-"Rangpur":["Rangpur","Dinajpur","Gaibandha","Kurigram","Lalmonirhat","Nilphamari","Panchagarh","Thakurgaon"],
-"Mymensingh":["Mymensingh","Jamalpur","Sherpur","Netrokona"]
-};
+    window.location.href = "donor-login.html";
 
-const divisionSelect=document.getElementById('division');
-const districtSelect=document.getElementById('district');
-
-Object.keys(districts).forEach(d=>{
-  const o=document.createElement('option');
-  o.value=d;o.textContent=d;
-  divisionSelect.appendChild(o);
-});
-
-divisionSelect.addEventListener('change',function(){
-  districtSelect.innerHTML='<option value="">Select District</option>';
-  if(!this.value){districtSelect.disabled=true;return;}
-  districts[this.value].forEach(d=>{
-    const o=document.createElement('option');
-    o.value=d;o.textContent=d;
-    districtSelect.appendChild(o);
-  });
-  districtSelect.disabled=false;
-});
-
-// REGISTRATION
-document.getElementById('registerForm').addEventListener('submit',async function(e){
-  e.preventDefault();
-
-  const msg=document.getElementById('registerMessage');
-  const btn=document.getElementById('registerButton');
-
-  const name=document.getElementById('name').value.trim();
-  const dob=document.getElementById('dob').value;
-  const gender=document.getElementById('gender').value;
-  const bloodGroup=document.getElementById('bloodGroup').value;
-  const division=divisionSelect.value;
-  const district=districtSelect.value;
-  const upazila=document.getElementById('upazila').value.trim();
-  const phone=document.getElementById('phone').value.trim();
-  const email=document.getElementById('email').value.trim();
-  const password=document.getElementById('password').value;
-  const confirmPassword=document.getElementById('confirmPassword').value;
-
-  if(password!==confirmPassword){
-    msg.style.color='red';msg.textContent='Passwords do not match!';return;
-  }
-  if(!/^01[3-9]\d{8}$/.test(phone)){
-    msg.style.color='red';msg.textContent='Enter a valid Bangladesh mobile number.';return;
-  }
-
-  btn.disabled=true;btn.textContent='Please wait...';msg.textContent='';
-
-  try{
-    const {data,error}=await supabaseClient.auth.signUp({
-      email,password,
-      options:{data:{
-        name,date_of_birth:dob,gender,blood_group:bloodGroup,
-        division,district,upazila,phone
-      }}
-    });
-    if(error)throw error;
-
-    msg.style.color='green';
-    msg.textContent=data.session
-      ?'Registration successful! You can now login.'
-      :'Registration successful! Please verify your email.';
-
-    this.reset();
-    districtSelect.disabled=true;
-    districtSelect.innerHTML='<option value="">Select Division First</option>';
-  }catch(error){
-    msg.style.color='red';msg.textContent=error.message;
-  }
-  btn.disabled=false;btn.textContent='Register Now';
-});
-
-// LOGIN
-document.getElementById('loginForm').addEventListener('submit',async function(e){
-  e.preventDefault();
-
-  const msg=document.getElementById('loginMessage');
-  const btn=document.getElementById('loginButton');
-
-  btn.disabled=true;btn.textContent='Please wait...';
-
-  try{
-    const {error}=await supabaseClient.auth.signInWithPassword({
-      email:document.getElementById('loginEmail').value.trim(),
-      password:document.getElementById('loginPassword').value
-    });
-    if(error)throw error;
-    msg.style.color='green';
-    msg.textContent='Login successful! Dashboard will be added in the next step.';
-  }catch(error){
-    msg.style.color='red';msg.textContent=error.message;
-  }
-
-  btn.disabled=false;btn.textContent='Login';
 }
 
-// FIRST PAGE
-showPage('landingPage');
 </script>
 
 </body>
