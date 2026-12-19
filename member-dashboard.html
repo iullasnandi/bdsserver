@@ -1,0 +1,536 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Member Dashboard | LifeDrop</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:#f8f8fb;
+    color:#252535;
+}
+
+header{
+    height:72px;
+    background:white;
+    padding:0 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 15px #0000000c;
+}
+
+.logo{
+    color:#d71920;
+    font-size:24px;
+    font-weight:900;
+}
+
+.logo span{color:#252535}
+
+.logout-btn{
+    border:0;
+    background:#d71920;
+    color:white;
+    padding:11px 20px;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.logout-btn:hover{background:#a90008}
+
+.container{
+    max-width:1100px;
+    margin:35px auto;
+    padding:0 20px;
+}
+
+.welcome{
+    background:linear-gradient(120deg,#d71920,#a90008);
+    color:white;
+    padding:35px;
+    border-radius:17px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.welcome h1{
+    font-size:29px;
+    margin-bottom:10px;
+}
+
+.welcome p{
+    color:#ffe4e5;
+    line-height:1.6;
+}
+
+.blood-badge{
+    background:white;
+    color:#d71920;
+    width:85px;
+    height:85px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:27px;
+    font-weight:900;
+    box-shadow:0 5px 20px #00000020;
+}
+
+.section-title{
+    font-size:22px;
+    margin:30px 0 18px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.stat-card{
+    background:white;
+    padding:23px;
+    border-radius:13px;
+    border:1px solid #eee;
+    box-shadow:0 5px 20px #00000006;
+}
+
+.stat-card .icon{
+    font-size:26px;
+    margin-bottom:12px;
+}
+
+.stat-card h3{
+    font-size:14px;
+    color:#777;
+    margin-bottom:8px;
+}
+
+.stat-card strong{
+    font-size:19px;
+    color:#d71920;
+    overflow-wrap:anywhere;
+}
+
+.profile-card{
+    background:white;
+    padding:28px;
+    border-radius:15px;
+    border:1px solid #eee;
+    box-shadow:0 5px 20px #00000006;
+}
+
+.profile-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+}
+
+.profile-item{
+    padding-bottom:15px;
+    border-bottom:1px solid #eee;
+    min-width:0;
+}
+
+.profile-item span{
+    display:block;
+    color:#888;
+    font-size:13px;
+    margin-bottom:8px;
+}
+
+.profile-item strong{
+    font-size:15px;
+    overflow-wrap:anywhere;
+}
+
+.status{
+    display:inline-block;
+    padding:7px 13px;
+    border-radius:20px;
+    background:#e5f8ec;
+    color:#168444;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.notice{
+    margin-top:25px;
+    padding:20px;
+    background:#fff4e5;
+    border-left:4px solid #ed9b20;
+    border-radius:8px;
+    color:#795018;
+    line-height:1.6;
+}
+
+.loading{
+    text-align:center;
+    padding:100px 20px;
+    color:#777;
+    font-size:17px;
+}
+
+.error{
+    text-align:center;
+    background:white;
+    padding:35px;
+    margin-top:30px;
+    border-radius:12px;
+    color:#d71920;
+    line-height:1.7;
+}
+
+.hidden{display:none}
+
+footer{
+    text-align:center;
+    padding:25px;
+    color:#888;
+    font-size:13px;
+    margin-top:40px;
+}
+
+@media(max-width:650px){
+    header{padding:0 5%}
+    .logo{font-size:21px}
+    .welcome{padding:25px}
+    .welcome h1{font-size:23px}
+    .stats{grid-template-columns:1fr}
+    .profile-grid{grid-template-columns:1fr}
+    .container{margin:22px auto}
+    .profile-card{padding:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🩸 Life<span>Drop</span></div>
+    <button class="logout-btn" id="logoutButton">Logout ↗</button>
+</header>
+
+<main class="container">
+
+    <div class="loading" id="loading">
+        Loading your member dashboard...
+    </div>
+
+    <div id="dashboard" class="hidden">
+
+        <section class="welcome">
+            <div>
+                <h1>Welcome, <span id="welcomeName">Member</span>! ❤️</h1>
+                <p>Thank you for being a part of LifeDrop Blood Donation Bangladesh.</p>
+                <p style="margin-top:12px">
+                    Account Status: <span class="status">Verified Member</span>
+                </p>
+            </div>
+
+            <div class="blood-badge" id="heroBlood">O+</div>
+        </section>
+
+        <h2 class="section-title">Your Overview</h2>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="icon">🩸</div>
+                <h3>Blood Group</h3>
+                <strong id="bloodGroup">—</strong>
+            </div>
+
+            <div class="stat-card">
+                <div class="icon">📞</div>
+                <h3>Phone Number</h3>
+                <strong id="phone">—</strong>
+            </div>
+
+            <div class="stat-card">
+                <div class="icon">📍</div>
+                <h3>Your District</h3>
+                <strong id="district">—</strong>
+            </div>
+
+        </section>
+
+        <h2 class="section-title">My Profile</h2>
+
+        <section class="profile-card">
+
+            <div class="profile-grid">
+
+                <div class="profile-item">
+                    <span>Full Name</span>
+                    <strong id="fullName">—</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>Email Address</span>
+                    <strong id="email">—</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>Date of Birth</span>
+                    <strong id="dob">—</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>Gender</span>
+                    <strong id="gender">—</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>Blood Group</span>
+                    <strong id="profileBlood">—</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>Phone Number</span>
+                    <strong id="profilePhone">—</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>Division</span>
+                    <strong id="division">—</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>District</span>
+                    <strong id="profileDistrict">—</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>Upazila</span>
+                    <strong id="upazila">—</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>Member Since</span>
+                    <strong id="createdAt">—</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <div class="notice">
+            ❤️ <strong>Thank you for joining LifeDrop!</strong><br>
+            Your willingness to donate blood can help save someone's life.
+            More member features will be added soon.
+        </div>
+
+    </div>
+
+    <div class="error hidden" id="errorBox"></div>
+
+</main>
+
+<footer>
+    © 2026 LifeDrop - Blood Donation Bangladesh
+</footer>
+
+<script>
+
+// SUPABASE CONFIGURATION
+
+const SUPABASE_URL = "https://oqtmruxcdbfrdlunifbx.supabase.co";
+const SUPABASE_KEY = "sb_publishable_aytK7cOW0X4r0AHNa7NK8Q_LkBlPW3e";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+// HTML ELEMENTS
+
+const loading = document.getElementById("loading");
+const dashboard = document.getElementById("dashboard");
+const errorBox = document.getElementById("errorBox");
+
+function showError(message){
+    loading.classList.add("hidden");
+    dashboard.classList.add("hidden");
+    errorBox.classList.remove("hidden");
+    errorBox.textContent = message;
+}
+
+function formatDate(value){
+    if(!value) return "Not provided";
+
+    const date = new Date(value + "T00:00:00");
+
+    return date.toLocaleDateString("en-GB",{
+        day:"2-digit",
+        month:"long",
+        year:"numeric"
+    });
+}
+
+function formatDateTime(value){
+    if(!value) return "Not available";
+
+    return new Date(value).toLocaleDateString("en-GB",{
+        day:"2-digit",
+        month:"long",
+        year:"numeric"
+    });
+}
+
+// LOAD MEMBER PROFILE
+
+async function loadDashboard(){
+
+    try{
+
+        const {data:{session},error:sessionError} =
+            await supabaseClient.auth.getSession();
+
+        if(sessionError) throw sessionError;
+
+        if(!session){
+            window.location.replace("donor-login.html");
+            return;
+        }
+
+        const user = session.user;
+
+        const {data:profile,error:profileError} =
+            await supabaseClient
+                .from("profiles")
+                .select("*")
+                .eq("id",user.id)
+                .single();
+
+        if(profileError){
+
+            if(profileError.code === "PGRST116"){
+                showError(
+                    "Your member profile was not found. Please contact the LifeDrop administrator."
+                );
+            }else{
+                showError(
+                    "Could not load your profile: " + profileError.message
+                );
+            }
+
+            return;
+        }
+
+        // DISPLAY PROFILE INFORMATION
+
+        const name = profile.full_name || "LifeDrop Member";
+
+        document.getElementById("welcomeName").textContent = name;
+        document.getElementById("fullName").textContent = name;
+
+        document.getElementById("email").textContent =
+            user.email || "Not available";
+
+        document.getElementById("dob").textContent =
+            formatDate(profile.date_of_birth);
+
+        document.getElementById("gender").textContent =
+            profile.gender || "Not provided";
+
+        document.getElementById("bloodGroup").textContent =
+            profile.blood_group || "—";
+
+        document.getElementById("profileBlood").textContent =
+            profile.blood_group || "—";
+
+        document.getElementById("heroBlood").textContent =
+            profile.blood_group || "—";
+
+        document.getElementById("phone").textContent =
+            profile.phone || "Not provided";
+
+        document.getElementById("profilePhone").textContent =
+            profile.phone || "Not provided";
+
+        document.getElementById("division").textContent =
+            profile.division || "Not provided";
+
+        document.getElementById("district").textContent =
+            profile.district || "Not provided";
+
+        document.getElementById("profileDistrict").textContent =
+            profile.district || "Not provided";
+
+        document.getElementById("upazila").textContent =
+            profile.upazila || "Not provided";
+
+        document.getElementById("createdAt").textContent =
+            formatDateTime(profile.created_at);
+
+        loading.classList.add("hidden");
+        dashboard.classList.remove("hidden");
+
+    }catch(error){
+
+        console.error(error);
+
+        showError(
+            error.message || "Something went wrong while loading your dashboard."
+        );
+
+    }
+}
+
+// LOGOUT
+
+document.getElementById("logoutButton")
+.addEventListener("click",async function(){
+
+    const button = this;
+
+    button.disabled = true;
+    button.textContent = "Logging out...";
+
+    try{
+
+        const {error} = await supabaseClient.auth.signOut();
+
+        if(error) throw error;
+
+        window.location.replace("donor-login.html");
+
+    }catch(error){
+
+        alert("Logout failed: " + error.message);
+
+        button.disabled = false;
+        button.textContent = "Logout ↗";
+
+    }
+
+});
+
+// START DASHBOARD
+
+loadDashboard();
+
+</script>
+
+</body>
+</html>
