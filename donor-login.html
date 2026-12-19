@@ -116,8 +116,8 @@ header{padding:0 5%}
 
 <div class="field">
 <label for="division">Division *</label>
-<select id="division" required>
-<option value="">Select Division</option>
+<select id="division" required disabled>
+<option value="">Loading Divisions...</option>
 </select>
 </div>
 
@@ -130,7 +130,9 @@ header{padding:0 5%}
 
 <div class="field">
 <label for="upazila">Upazila *</label>
-<input type="text" id="upazila" placeholder="Enter your Upazila" required>
+<select id="upazila" required disabled>
+<option value="">Select District First</option>
+</select>
 </div>
 
 <div class="field">
@@ -237,29 +239,208 @@ const SUPABASE_KEY = "sb_publishable_aytK7cOW0X4r0AHNa7NK8Q_LkBlPW3e";
 let supabaseClient = null;
 
 try {
-    if(SUPABASE_URL.startsWith("https://") && SUPABASE_KEY){
-        supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+    if (SUPABASE_URL.startsWith("https://") && SUPABASE_KEY) {
+        supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
     }
 } catch(error) {
-    console.error("Supabase initialization error:",error);
+    console.error("Supabase initialization error:", error);
 }
+
+// FORM ELEMENTS
+
+const registerTab = document.getElementById("registerTab");
+const loginTab = document.getElementById("loginTab");
+
+const divisionSelect = document.getElementById("division");
+const districtSelect = document.getElementById("district");
+const upazilaSelect = document.getElementById("upazila");
+
+let bangladeshLocations = [];
+let locationDataLoaded = false;
+
+// BANGLADESH LOCATION DATA
+// English names are saved to Supabase.
+
+const LOCATION_URL =
+"https://raw.githubusercontent.com/open-admin-data/bangladesh-administrative-divisions/main/data/hierarchy.json";
+
+// DROPDOWN HELPER
+
+function fillDropdown(select, placeholder, items) {
+    select.innerHTML = "";
+
+    const first = document.createElement("option");
+    first.value = "";
+    first.textContent = placeholder;
+    select.appendChild(first);
+
+    items.forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.value;
+        option.textContent = item.label;
+        select.appendChild(option);
+    });
+}
+
+// LOAD BANGLADESH DIVISIONS, DISTRICTS AND UPAZILAS
+
+async function loadBangladeshLocations() {
+    divisionSelect.disabled = true;
+    districtSelect.disabled = true;
+    upazilaSelect.disabled = true;
+
+    try {
+        const response = await fetch(LOCATION_URL);
+
+        if (!response.ok) {
+            throw new Error("Could not download Bangladesh location data.");
+        }
+
+        const json = await response.json();
+
+        if (!json.data || !Array.isArray(json.data)) {
+            throw new Error("Invalid location data format.");
+        }
+
+        bangladeshLocations = json.data;
+        locationDataLoaded = true;
+
+        const divisions = bangladeshLocations
+            .map(item => ({
+                value: item.name.en,
+                label: item.name.en
+            }))
+            .sort((a, b) => a.label.localeCompare(b.label));
+
+        fillDropdown(
+            divisionSelect,
+            "Select Division",
+            divisions
+        );
+
+        divisionSelect.disabled = false;
+
+    } catch(error) {
+        console.error("Location loading error:", error);
+
+        fillDropdown(
+            divisionSelect,
+            "Could not load divisions",
+            []
+        );
+
+        document.getElementById("registerMessage").style.color = "red";
+        document.getElementById("registerMessage").textContent =
+            "Location list could not be loaded. Please refresh the page and try again.";
+    }
+}
+
+// DIVISION CHANGE
+
+divisionSelect.addEventListener("change", function() {
+    const selectedDivision = this.value;
+
+    fillDropdown(
+        districtSelect,
+        "Select District",
+        []
+    );
+
+    fillDropdown(
+        upazilaSelect,
+        "Select Upazila",
+        []
+    );
+
+    districtSelect.disabled = true;
+    upazilaSelect.disabled = true;
+
+    if (!selectedDivision) return;
+
+    const division = bangladeshLocations.find(
+        item => item.name.en === selectedDivision
+    );
+
+    if (!division) return;
+
+    const districts = division.district
+        .map(item => ({
+            value: item.name.en,
+            label: item.name.en
+        }))
+        .sort((a, b) => a.label.localeCompare(b.label));
+
+    fillDropdown(
+        districtSelect,
+        "Select District",
+        districts
+    );
+
+    districtSelect.disabled = false;
+});
+
+// DISTRICT CHANGE
+
+districtSelect.addEventListener("change", function() {
+    const selectedDivision = divisionSelect.value;
+    const selectedDistrict = this.value;
+
+    fillDropdown(
+        upazilaSelect,
+        "Select Upazila",
+        []
+    );
+
+    upazilaSelect.disabled = true;
+
+    if (!selectedDivision || !selectedDistrict) return;
+
+    const division = bangladeshLocations.find(
+        item => item.name.en === selectedDivision
+    );
+
+    if (!division) return;
+
+    const district = division.district.find(
+        item => item.name.en === selectedDistrict
+    );
+
+    if (!district) return;
+
+    const upazilas = district.upazila
+        .map(item => ({
+            value: item.name.en,
+            label: item.name.en
+        }))
+        .sort((a, b) => a.label.localeCompare(b.label));
+
+    fillDropdown(
+        upazilaSelect,
+        "Select Upazila",
+        upazilas
+    );
+
+    upazilaSelect.disabled = false;
+});
 
 // FORM SWITCHING
 
-function showForm(type){
-
+function showForm(type) {
     const registerSection = document.getElementById("registerSection");
     const loginSection = document.getElementById("loginSection");
     const otpSection = document.getElementById("otpSection");
 
     otpSection.classList.add("hidden");
 
-    if(type === "login"){
+    if (type === "login") {
         registerSection.classList.add("hidden");
         loginSection.classList.remove("hidden");
         registerTab.classList.remove("active");
         loginTab.classList.add("active");
-    }else{
+    } else {
         loginSection.classList.add("hidden");
         registerSection.classList.remove("hidden");
         loginTab.classList.remove("active");
@@ -268,93 +449,62 @@ function showForm(type){
 
     document.getElementById("registerMessage").textContent = "";
     document.getElementById("loginMessage").textContent = "";
-    window.scrollTo({top:0,behavior:"smooth"});
+
+    window.scrollTo({top: 0, behavior: "smooth"});
 }
 
 // OTP STATE
 
-let pendingVerificationEmail = sessionStorage.getItem("lifedrop_pending_email") || "";
+let pendingVerificationEmail =
+    sessionStorage.getItem("lifedrop_pending_email") || "";
 
-function setOtpMessage(text,color="red"){
+function setOtpMessage(text, color = "red") {
     const el = document.getElementById("otpMessage");
     el.style.color = color;
     el.textContent = text;
 }
 
-function showOtpScreen(email){
-
+function showOtpScreen(email) {
     document.getElementById("registerSection").classList.add("hidden");
     document.getElementById("loginSection").classList.add("hidden");
     document.getElementById("otpSection").classList.remove("hidden");
 
-    document.getElementById("registerTab").classList.remove("active");
-    document.getElementById("loginTab").classList.remove("active");
+    registerTab.classList.remove("active");
+    loginTab.classList.remove("active");
 
     pendingVerificationEmail = String(email || "").trim().toLowerCase();
 
-    sessionStorage.setItem("lifedrop_pending_email",pendingVerificationEmail);
+    sessionStorage.setItem(
+        "lifedrop_pending_email",
+        pendingVerificationEmail
+    );
 
-    document.getElementById("otpEmailLabel").textContent = pendingVerificationEmail;
+    document.getElementById("otpEmailLabel").textContent =
+        pendingVerificationEmail;
+
     document.getElementById("otpCode").value = "";
     document.getElementById("otpMessage").textContent = "";
 
-    window.scrollTo({top:0,behavior:"smooth"});
+    window.scrollTo({top: 0, behavior: "smooth"});
 }
-
-// BANGLADESH DISTRICTS
-
-const districts = {
-"Dhaka":["Dhaka","Gazipur","Narayanganj","Narsingdi","Manikganj","Munshiganj","Tangail","Kishoreganj","Faridpur","Gopalganj","Madaripur","Rajbari","Shariatpur"],
-"Chattogram":["Chattogram","Cox's Bazar","Cumilla","Brahmanbaria","Chandpur","Feni","Lakshmipur","Noakhali","Rangamati","Bandarban","Khagrachhari"],
-"Rajshahi":["Rajshahi","Bogura","Pabna","Sirajganj","Natore","Joypurhat","Naogaon","Chapainawabganj"],
-"Khulna":["Khulna","Jashore","Satkhira","Bagerhat","Narail","Magura","Jhenaidah","Kushtia","Chuadanga","Meherpur"],
-"Barishal":["Barishal","Patuakhali","Bhola","Pirojpur","Barguna","Jhalokathi"],
-"Sylhet":["Sylhet","Moulvibazar","Habiganj","Sunamganj"],
-"Rangpur":["Rangpur","Dinajpur","Gaibandha","Kurigram","Lalmonirhat","Nilphamari","Panchagarh","Thakurgaon"],
-"Mymensingh":["Mymensingh","Jamalpur","Sherpur","Netrokona"]
-};
-
-const divisionSelect = document.getElementById("division");
-const districtSelect = document.getElementById("district");
-
-Object.keys(districts).forEach(division=>{
-    const option = document.createElement("option");
-    option.value = division;
-    option.textContent = division;
-    divisionSelect.appendChild(option);
-});
-
-divisionSelect.addEventListener("change",function(){
-
-    districtSelect.innerHTML = '<option value="">Select District</option>';
-
-    if(!this.value){
-        districtSelect.disabled = true;
-        return;
-    }
-
-    districts[this.value].forEach(district=>{
-        const option = document.createElement("option");
-        option.value = district;
-        option.textContent = district;
-        districtSelect.appendChild(option);
-    });
-
-    districtSelect.disabled = false;
-});
 
 // REGISTRATION
 
-document.getElementById("registerForm").addEventListener("submit",async function(event){
-
+document.getElementById("registerForm").addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const message = document.getElementById("registerMessage");
     const button = document.getElementById("registerButton");
 
-    if(!supabaseClient){
+    if (!supabaseClient) {
         message.style.color = "red";
         message.textContent = "Supabase configuration is invalid.";
+        return;
+    }
+
+    if (!locationDataLoaded) {
+        message.style.color = "red";
+        message.textContent = "Please wait. Location data is still loading.";
         return;
     }
 
@@ -364,19 +514,25 @@ document.getElementById("registerForm").addEventListener("submit",async function
     const bloodGroup = document.getElementById("bloodGroup").value;
     const division = divisionSelect.value;
     const district = districtSelect.value;
-    const upazila = document.getElementById("upazila").value.trim();
+    const upazila = upazilaSelect.value;
     const phone = document.getElementById("phone").value.trim();
     const email = document.getElementById("email").value.trim().toLowerCase();
     const password = document.getElementById("password").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
 
-    if(password !== confirmPassword){
+    if (!division || !district || !upazila) {
+        message.style.color = "red";
+        message.textContent = "Please select Division, District and Upazila.";
+        return;
+    }
+
+    if (password !== confirmPassword) {
         message.style.color = "red";
         message.textContent = "Passwords do not match!";
         return;
     }
 
-    if(!/^01[3-9]\d{8}$/.test(phone)){
+    if (!/^01[3-9]\d{8}$/.test(phone)) {
         message.style.color = "red";
         message.textContent = "Please enter a valid Bangladesh mobile number.";
         return;
@@ -386,63 +542,72 @@ document.getElementById("registerForm").addEventListener("submit",async function
     button.textContent = "Sending verification code...";
     message.textContent = "";
 
-    try{
-
-        const {data,error} = await supabaseClient.auth.signUp({
-            email:email,
-            password:password,
-            options:{
-                data:{
-                    name:name,
-                    date_of_birth:dob,
-                    gender:gender,
-                    blood_group:bloodGroup,
-                    division:division,
-                    district:district,
-                    upazila:upazila,
-                    phone:phone
+    try {
+        const {data, error} = await supabaseClient.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+                data: {
+                    name: name,
+                    date_of_birth: dob,
+                    gender: gender,
+                    blood_group: bloodGroup,
+                    division: division,
+                    district: district,
+                    upazila: upazila,
+                    phone: phone
                 }
             }
         });
 
-        if(error) throw error;
+        if (error) throw error;
 
-        if(data.session){
+        if (data.session) {
             message.style.color = "green";
-            message.textContent = "Registration completed. Your email is already confirmed. You can log in.";
+            message.textContent =
+                "Registration completed. Your email is already confirmed. You can log in.";
+
             document.getElementById("registerForm").reset();
+
             districtSelect.disabled = true;
-            districtSelect.innerHTML = '<option value="">Select Division First</option>';
-        }else{
+            upazilaSelect.disabled = true;
+
+            fillDropdown(districtSelect, "Select Division First", []);
+            fillDropdown(upazilaSelect, "Select District First", []);
+
+        } else {
             showOtpScreen(email);
-            setOtpMessage("Verification code sent. Check your inbox and spam folder.","green");
+            setOtpMessage(
+                "Verification code sent. Check your inbox and spam folder.",
+                "green"
+            );
         }
 
-    }catch(error){
+    } catch(error) {
         message.style.color = "red";
         message.textContent = error.message || "Registration failed.";
-    }finally{
+    } finally {
         button.disabled = false;
         button.textContent = "Register as Donor 🩸";
     }
-
 });
 
 // VERIFY 8-DIGIT OTP
 
-document.getElementById("otpForm").addEventListener("submit",async function(event){
-
+document.getElementById("otpForm").addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    const code = document.getElementById("otpCode").value.replace(/\D/g,"").slice(0,8);
+    const code = document.getElementById("otpCode")
+        .value.replace(/\D/g, "").slice(0, 8);
+
     const button = document.getElementById("verifyOtpButton");
 
-    if(!pendingVerificationEmail){
+    if (!pendingVerificationEmail) {
         setOtpMessage("Registration email not found. Please register again.");
         return;
     }
 
-    if(!/^\d{8}$/.test(code)){
+    if (!/^\d{8}$/.test(code)) {
         setOtpMessage("Please enter the complete 8-digit OTP.");
         return;
     }
@@ -450,70 +615,75 @@ document.getElementById("otpForm").addEventListener("submit",async function(even
     button.disabled = true;
     button.textContent = "Verifying...";
 
-    try{
-
-        const {data,error} = await supabaseClient.auth.verifyOtp({
-            email:pendingVerificationEmail,
-            token:code,
-            type:"signup"
+    try {
+        const {data, error} = await supabaseClient.auth.verifyOtp({
+            email: pendingVerificationEmail,
+            token: code,
+            type: "signup"
         });
 
-        if(error) throw error;
+        if (error) throw error;
 
-        if(!data || !data.user){
+        if (!data || !data.user) {
             throw new Error("Verification could not be completed. Please try again.");
         }
 
         const verifiedEmail = pendingVerificationEmail;
 
-        setOtpMessage("Email verified successfully! Redirecting to login...","green");
+        setOtpMessage(
+            "Email verified successfully! Redirecting to login...",
+            "green"
+        );
 
         document.getElementById("loginEmail").value = verifiedEmail;
         document.getElementById("registerForm").reset();
 
         districtSelect.disabled = true;
-        districtSelect.innerHTML = '<option value="">Select Division First</option>';
+        upazilaSelect.disabled = true;
+
+        fillDropdown(districtSelect, "Select Division First", []);
+        fillDropdown(upazilaSelect, "Select District First", []);
 
         pendingVerificationEmail = "";
         sessionStorage.removeItem("lifedrop_pending_email");
 
-        setTimeout(()=>{
+        setTimeout(() => {
             document.getElementById("otpSection").classList.add("hidden");
             document.getElementById("loginSection").classList.remove("hidden");
-            document.getElementById("registerTab").classList.remove("active");
-            document.getElementById("loginTab").classList.add("active");
+
+            registerTab.classList.remove("active");
+            loginTab.classList.add("active");
 
             document.getElementById("loginMessage").style.color = "green";
             document.getElementById("loginMessage").textContent =
                 "Your email is verified. Please log in with your password.";
 
-            window.scrollTo({top:0,behavior:"smooth"});
-        },1200);
+            window.scrollTo({top: 0, behavior: "smooth"});
+        }, 1200);
 
-    }catch(error){
-
+    } catch(error) {
         const raw = error.message || "";
 
-        if(/expired|invalid/i.test(raw)){
-            setOtpMessage("এই OTP-টি ভুল অথবা মেয়াদ শেষ। Resend OTP চাপুন এবং সর্বশেষ ৮-সংখ্যার OTP দিন।");
-        }else{
+        if (/expired|invalid/i.test(raw)) {
+            setOtpMessage(
+                "এই OTP-টি ভুল অথবা মেয়াদ শেষ। Resend OTP চাপুন এবং সর্বশেষ ৮-সংখ্যার OTP দিন।"
+            );
+        } else {
             setOtpMessage(raw || "Verification failed. Please try again.");
         }
 
-    }finally{
+    } finally {
         button.disabled = false;
         button.textContent = "Verify Email";
     }
-
 });
 
 // RESEND OTP
 
-document.getElementById("resendOtpButton").addEventListener("click",async function(){
-
+document.getElementById("resendOtpButton").addEventListener("click", async function() {
     const button = this;
 
-    if(!pendingVerificationEmail){
+    if (!pendingVerificationEmail) {
         setOtpMessage("No pending registration found. Please register again.");
         return;
     }
@@ -521,103 +691,108 @@ document.getElementById("resendOtpButton").addEventListener("click",async functi
     button.disabled = true;
     button.textContent = "Sending...";
 
-    try{
-
+    try {
         const {error} = await supabaseClient.auth.resend({
-            type:"signup",
-            email:pendingVerificationEmail
+            type: "signup",
+            email: pendingVerificationEmail
         });
 
-        if(error) throw error;
+        if (error) throw error;
 
         document.getElementById("otpCode").value = "";
 
-        setOtpMessage("নতুন OTP পাঠানো হয়েছে। সর্বশেষ ইমেইলের ৮-সংখ্যার কোডটি দিন।","green");
+        setOtpMessage(
+            "নতুন OTP পাঠানো হয়েছে। সর্বশেষ ইমেইলের ৮-সংখ্যার কোডটি দিন।",
+            "green"
+        );
 
-    }catch(error){
+    } catch(error) {
         setOtpMessage(error.message || "Could not resend OTP.");
-    }finally{
+    } finally {
         button.disabled = false;
         button.textContent = "Resend OTP";
     }
-
 });
 
 // OTP INPUT: ONLY 8 DIGITS
 
-document.getElementById("otpCode").addEventListener("input",function(){
-    this.value = this.value.replace(/\D/g,"").slice(0,8);
+document.getElementById("otpCode").addEventListener("input", function() {
+    this.value = this.value.replace(/\D/g, "").slice(0, 8);
 });
 
 // RESTORE OTP SCREEN AFTER REFRESH
 
-if(pendingVerificationEmail){
+if (pendingVerificationEmail) {
     showOtpScreen(pendingVerificationEmail);
 }
 
 // BACK TO REGISTRATION
 
-document.getElementById("backToRegisterButton").addEventListener("click",function(){
+document.getElementById("backToRegisterButton").addEventListener("click", function() {
     document.getElementById("otpSection").classList.add("hidden");
     document.getElementById("registerSection").classList.remove("hidden");
-    document.getElementById("registerTab").classList.add("active");
-    document.getElementById("loginTab").classList.remove("active");
-    window.scrollTo({top:0,behavior:"smooth"});
+
+    registerTab.classList.add("active");
+    loginTab.classList.remove("active");
+
+    window.scrollTo({top: 0, behavior: "smooth"});
 });
 
 // LOGIN AND REDIRECT TO MEMBER DASHBOARD
 
-document.getElementById("loginForm").addEventListener("submit",async function(event){
-
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const message = document.getElementById("loginMessage");
     const button = document.getElementById("loginButton");
 
-    if(!supabaseClient){
+    if (!supabaseClient) {
         message.style.color = "red";
         message.textContent = "Supabase configuration missing.";
         return;
     }
 
-    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const email = document.getElementById("loginEmail")
+        .value.trim().toLowerCase();
+
     const password = document.getElementById("loginPassword").value;
 
     button.disabled = true;
     button.textContent = "Logging in...";
     message.textContent = "";
 
-    try{
-
-        const {data,error} = await supabaseClient.auth.signInWithPassword({
-            email:email,
-            password:password
+    try {
+        const {data, error} = await supabaseClient.auth.signInWithPassword({
+            email: email,
+            password: password
         });
 
-        if(error) throw error;
+        if (error) throw error;
 
-        if(!data.session){
+        if (!data.session) {
             throw new Error("Login session could not be created. Please try again.");
         }
 
         message.style.color = "green";
-        message.textContent = "Login successful! Redirecting to your dashboard...";
+        message.textContent =
+            "Login successful! Redirecting to your dashboard...";
 
-        setTimeout(()=>{
+        setTimeout(() => {
             window.location.href = "member-dashboard.html";
-        },800);
+        }, 800);
 
-    }catch(error){
-
+    } catch(error) {
         message.style.color = "red";
         message.textContent = error.message || "Login failed.";
 
         button.disabled = false;
         button.textContent = "Login to Account";
-
     }
-
 });
+
+// LOAD LOCATION DATA WHEN PAGE OPENS
+
+loadBangladeshLocations();
 
 </script>
 
