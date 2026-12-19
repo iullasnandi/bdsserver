@@ -612,7 +612,13 @@ function showForm(type){
     window.scrollTo({top:0,behavior:"smooth"});
 }
 
-let pendingVerificationEmail = "";
+let pendingVerificationEmail = sessionStorage.getItem("lifedrop_pending_email") || "";
+
+function setOtpMessage(text, color = "red") {
+    const el = document.getElementById("otpMessage");
+    el.style.color = color;
+    el.textContent = text;
+}
 
 function showOtpScreen(email){
     document.getElementById("registerSection").classList.add("hidden");
@@ -620,7 +626,9 @@ function showOtpScreen(email){
     document.getElementById("otpSection").classList.remove("hidden");
     document.getElementById("registerTab").classList.remove("active");
     document.getElementById("loginTab").classList.remove("active");
-    document.getElementById("otpEmailLabel").textContent = email;
+    pendingVerificationEmail = String(email || "").trim().toLowerCase();
+    sessionStorage.setItem("lifedrop_pending_email", pendingVerificationEmail);
+    document.getElementById("otpEmailLabel").textContent = pendingVerificationEmail;
     document.getElementById("otpCode").value = "";
     document.getElementById("otpMessage").textContent = "";
     window.scrollTo({top:0,behavior:"smooth"});
@@ -822,7 +830,8 @@ document.getElementById("registerForm")
 document.getElementById("otpForm").addEventListener("submit",async function(event){
     event.preventDefault();
 
-    const code = document.getElementById("otpCode").value.trim();
+    // Accept only the six digits entered by the user.
+    const code = document.getElementById("otpCode").value.replace(/\\D/g, "").slice(0, 6);
     const message = document.getElementById("otpMessage");
     const button = document.getElementById("verifyOtpButton");
 
@@ -842,13 +851,16 @@ document.getElementById("otpForm").addEventListener("submit",async function(even
     button.textContent = "Verifying...";
 
     try{
-        const {data,error} = await supabaseClient.auth.verifyOtp({
-            email:pendingVerificationEmail,
-            token:code,
-            type:"signup"
+        const { data, error } = await supabaseClient.auth.verifyOtp({
+            email: pendingVerificationEmail,
+            token: code,
+            type: "signup"
         });
 
-        if(error) throw error;
+        if (error) throw error;
+        if (!data || !data.user) {
+            throw new Error("Verification could not be completed. Please request a new OTP and try again.");
+        }
 
         message.style.color = "green";
         message.textContent = "Email verified successfully! Your LifeDrop account is now active.";
@@ -857,6 +869,7 @@ document.getElementById("otpForm").addEventListener("submit",async function(even
         districtSelect.disabled = true;
         districtSelect.innerHTML = '<option value="">Select Division First</option>';
         pendingVerificationEmail = "";
+        sessionStorage.removeItem("lifedrop_pending_email");
 
         setTimeout(function(){
             document.getElementById("otpSection").classList.add("hidden");
@@ -870,7 +883,12 @@ document.getElementById("otpForm").addEventListener("submit",async function(even
 
     }catch(error){
         message.style.color = "red";
-        message.textContent = error.message || "Invalid or expired code. Please try again or resend a code.";
+        const raw = error.message || "";
+        if (/expired|invalid/i.test(raw)) {
+            message.textContent = "এই OTP-টি ভুল অথবা মেয়াদ শেষ। Resend OTP চাপুন, তারপর সর্বশেষ ইমেইলে পাওয়া নতুন ৬-সংখ্যার OTP দিন।";
+        } else {
+            message.textContent = raw || "Verification failed. Please try again.";
+        }
     }finally{
         button.disabled = false;
         button.textContent = "Verify Email";
@@ -896,21 +914,27 @@ document.getElementById("resendOtpButton").addEventListener("click",async functi
     button.textContent = "Sending...";
 
     try{
-        const {error} = await supabaseClient.auth.resend({
-            type:"signup",
-            email:pendingVerificationEmail
+        const { error } = await supabaseClient.auth.resend({
+            type: "signup",
+            email: pendingVerificationEmail
         });
-        if(error) throw error;
-        message.style.color = "green";
-        message.textContent = "A new verification code has been sent. Check your inbox and spam folder.";
+        if (error) throw error;
+
+        // A resend issues a fresh OTP; the previous code should no longer be used.
+        document.getElementById("otpCode").value = "";
+        setOtpMessage("নতুন OTP পাঠানো হয়েছে। আগের OTP ব্যবহার করবেন না—সর্বশেষ ইমেইলের নতুন কোডটি দিন।", "green");
     }catch(error){
-        message.style.color = "red";
-        message.textContent = error.message || "Could not resend the code. Please wait and try again.";
+        setOtpMessage(error.message || "Could not resend the code. Please wait and try again.", "red");
     }finally{
         button.disabled = false;
         button.textContent = "Resend OTP";
     }
 });
+
+// Restore the verification screen if the page was refreshed during signup.
+if (pendingVerificationEmail) {
+    showOtpScreen(pendingVerificationEmail);
+}
 
 document.getElementById("backToRegisterButton").addEventListener("click",function(){
     document.getElementById("otpSection").classList.add("hidden");
@@ -918,6 +942,11 @@ document.getElementById("backToRegisterButton").addEventListener("click",functio
     document.getElementById("registerTab").classList.add("active");
     document.getElementById("loginTab").classList.remove("active");
     window.scrollTo({top:0,behavior:"smooth"});
+});
+
+
+document.getElementById("otpCode").addEventListener("input", function () {
+    this.value = this.value.replace(/\\D/g, "").slice(0, 6);
 });
 
 
