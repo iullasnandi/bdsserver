@@ -1,0 +1,902 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donor Registration & Login - LifeDrop</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#fff1f2,#ffe0e3);
+    color:#252535;
+}
+
+header{
+    height:75px;
+    padding:0 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:white;
+    box-shadow:0 3px 18px #0000000c;
+}
+
+.logo{
+    font-size:23px;
+    font-weight:900;
+    color:#d71920;
+}
+
+.logo span{
+    color:#252535;
+}
+
+.home-btn{
+    text-decoration:none;
+    color:#d71920;
+    font-weight:bold;
+}
+
+.container{
+    width:100%;
+    max-width:850px;
+    margin:45px auto;
+    padding:0 18px;
+}
+
+.form-card{
+    background:white;
+    padding:35px;
+    border-radius:18px;
+    box-shadow:0 10px 40px #d7192015;
+    border:1px solid #f4e5e6;
+}
+
+.form-card h1{
+    text-align:center;
+    color:#d71920;
+    font-size:29px;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#777;
+    margin-bottom:27px;
+    line-height:1.6;
+}
+
+.tabs{
+    display:flex;
+    background:#fff0f1;
+    border-radius:10px;
+    padding:5px;
+    margin-bottom:27px;
+}
+
+.tab{
+    flex:1;
+    padding:13px;
+    border:0;
+    border-radius:8px;
+    background:transparent;
+    color:#555;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.tab.active{
+    background:#d71920;
+    color:white;
+    box-shadow:0 4px 12px #d7192030;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.field.full{
+    grid-column:1/-1;
+}
+
+label{
+    display:block;
+    font-size:14px;
+    font-weight:bold;
+    margin-bottom:8px;
+    color:#333;
+}
+
+input,select{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    outline:none;
+    font-size:15px;
+    background:white;
+    color:#333;
+}
+
+input:focus,select:focus{
+    border-color:#d71920;
+    box-shadow:0 0 0 3px #d7192010;
+}
+
+select:disabled{
+    background:#f4f4f4;
+    cursor:not-allowed;
+}
+
+.submit-btn{
+    width:100%;
+    padding:15px;
+    margin-top:22px;
+    background:#d71920;
+    color:white;
+    border:0;
+    border-radius:9px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.submit-btn:hover{
+    background:#a90008;
+}
+
+.submit-btn:disabled{
+    opacity:.6;
+    cursor:not-allowed;
+}
+
+.message{
+    text-align:center;
+    margin-top:16px;
+    line-height:1.6;
+    font-size:14px;
+    overflow-wrap:anywhere;
+}
+
+.form-link{
+    text-align:center;
+    margin-top:20px;
+    color:#666;
+    font-size:14px;
+}
+
+.form-link button{
+    border:0;
+    background:none;
+    color:#d71920;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.hidden{
+    display:none;
+}
+
+.back-home{
+    display:block;
+    text-align:center;
+    margin-top:22px;
+    color:#777;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.back-home:hover{
+    color:#d71920;
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    color:#777;
+    font-size:13px;
+}
+
+@media(max-width:600px){
+
+    header{
+        padding:0 5%;
+    }
+
+    .logo{
+        font-size:20px;
+    }
+
+    .container{
+        margin:25px auto;
+    }
+
+    .form-card{
+        padding:24px 17px;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .field.full{
+        grid-column:auto;
+    }
+
+    .form-card h1{
+        font-size:25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🩸 Life<span>Drop</span></div>
+    <a href="index.html" class="home-btn">← Back to Home</a>
+</header>
+
+<main class="container">
+
+<div class="form-card">
+
+    <h1>Join LifeDrop ❤️</h1>
+
+    <p class="subtitle">
+        Become a blood donor and help save lives across Bangladesh.
+    </p>
+
+    <div class="tabs">
+
+        <button
+            type="button"
+            class="tab active"
+            id="registerTab"
+            onclick="showForm('register')">
+            Donor Registration
+        </button>
+
+        <button
+            type="button"
+            class="tab"
+            id="loginTab"
+            onclick="showForm('login')">
+            Member Login
+        </button>
+
+    </div>
+
+    <!-- REGISTRATION FORM -->
+
+    <section id="registerSection">
+
+        <form id="registerForm">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="name">Full Name *</label>
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required>
+                </div>
+
+                <div class="field">
+                    <label for="dob">Date of Birth *</label>
+                    <input
+                        type="date"
+                        id="dob"
+                        required>
+                </div>
+
+                <div class="field">
+                    <label for="gender">Gender *</label>
+                    <select id="gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="bloodGroup">Blood Group *</label>
+                    <select id="bloodGroup" required>
+                        <option value="">Select Blood Group</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="division">Division *</label>
+                    <select id="division" required>
+                        <option value="">Select Division</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="district">District *</label>
+                    <select id="district" required disabled>
+                        <option value="">Select Division First</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="upazila">Upazila *</label>
+                    <input
+                        type="text"
+                        id="upazila"
+                        placeholder="Enter your Upazila"
+                        required>
+                </div>
+
+                <div class="field">
+                    <label for="phone">Phone Number *</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="01XXXXXXXXX"
+                        maxlength="11"
+                        autocomplete="tel"
+                        required>
+                </div>
+
+                <div class="field full">
+                    <label for="email">Email Address *</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="example@gmail.com"
+                        autocomplete="email"
+                        required>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password *</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Minimum 6 characters"
+                        minlength="6"
+                        autocomplete="new-password"
+                        required>
+                </div>
+
+                <div class="field">
+                    <label for="confirmPassword">Confirm Password *</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Enter password again"
+                        minlength="6"
+                        autocomplete="new-password"
+                        required>
+                </div>
+
+            </div>
+
+            <button
+                type="submit"
+                class="submit-btn"
+                id="registerButton">
+                Register as Donor 🩸
+            </button>
+
+            <div class="message" id="registerMessage"></div>
+
+        </form>
+
+        <div class="form-link">
+            Already have an account?
+            <button type="button" onclick="showForm('login')">
+                Login here
+            </button>
+        </div>
+
+    </section>
+
+    <!-- LOGIN FORM -->
+
+    <section id="loginSection" class="hidden">
+
+        <form id="loginForm">
+
+            <div class="field">
+                <label for="loginEmail">Email Address *</label>
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required>
+            </div>
+
+            <div class="field" style="margin-top:18px">
+                <label for="loginPassword">Password *</label>
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required>
+            </div>
+
+            <button
+                type="submit"
+                class="submit-btn"
+                id="loginButton">
+                Login to Account
+            </button>
+
+            <div class="message" id="loginMessage"></div>
+
+        </form>
+
+        <div class="form-link">
+            Don't have an account?
+            <button type="button" onclick="showForm('register')">
+                Register now
+            </button>
+        </div>
+
+    </section>
+
+    <a href="index.html" class="back-home">
+        ← Return to LifeDrop Home
+    </a>
+
+</div>
+</main>
+
+<footer>
+    © 2026 LifeDrop - Blood Donation Bangladesh
+</footer>
+
+<script>
+
+// =====================================
+// 1. SUPABASE CONFIGURATION
+// =====================================
+
+// এখানে নিজের Supabase Project URL এবং Publishable Key বসাবে।
+
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+let supabaseClient = null;
+
+try {
+
+    if (
+        SUPABASE_URL.startsWith("https://") &&
+        !SUPABASE_URL.includes("YOUR_") &&
+        SUPABASE_KEY &&
+        !SUPABASE_KEY.includes("YOUR_")
+    ) {
+
+        supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
+
+    }
+
+} catch(error) {
+    console.error("Supabase initialization error:", error);
+}
+
+
+// =====================================
+// 2. FORM SWITCHING
+// =====================================
+
+function showForm(type){
+
+    const registerSection =
+        document.getElementById("registerSection");
+
+    const loginSection =
+        document.getElementById("loginSection");
+
+    const registerTab =
+        document.getElementById("registerTab");
+
+    const loginTab =
+        document.getElementById("loginTab");
+
+    if(type === "login"){
+
+        registerSection.classList.add("hidden");
+        loginSection.classList.remove("hidden");
+
+        registerTab.classList.remove("active");
+        loginTab.classList.add("active");
+
+    }else{
+
+        loginSection.classList.add("hidden");
+        registerSection.classList.remove("hidden");
+
+        loginTab.classList.remove("active");
+        registerTab.classList.add("active");
+
+    }
+
+    document.getElementById("registerMessage").textContent = "";
+    document.getElementById("loginMessage").textContent = "";
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+// =====================================
+// 3. BANGLADESH DIVISIONS & DISTRICTS
+// =====================================
+
+const districts = {
+
+    "Dhaka":[
+        "Dhaka","Gazipur","Narayanganj","Narsingdi",
+        "Manikganj","Munshiganj","Tangail","Kishoreganj",
+        "Faridpur","Gopalganj","Madaripur","Rajbari",
+        "Shariatpur"
+    ],
+
+    "Chattogram":[
+        "Chattogram","Cox's Bazar","Cumilla",
+        "Brahmanbaria","Chandpur","Feni",
+        "Lakshmipur","Noakhali","Rangamati",
+        "Bandarban","Khagrachhari"
+    ],
+
+    "Rajshahi":[
+        "Rajshahi","Bogura","Pabna","Sirajganj",
+        "Natore","Joypurhat","Naogaon",
+        "Chapainawabganj"
+    ],
+
+    "Khulna":[
+        "Khulna","Jashore","Satkhira","Bagerhat",
+        "Narail","Magura","Jhenaidah","Kushtia",
+        "Chuadanga","Meherpur"
+    ],
+
+    "Barishal":[
+        "Barishal","Patuakhali","Bhola",
+        "Pirojpur","Barguna","Jhalokathi"
+    ],
+
+    "Sylhet":[
+        "Sylhet","Moulvibazar","Habiganj","Sunamganj"
+    ],
+
+    "Rangpur":[
+        "Rangpur","Dinajpur","Gaibandha","Kurigram",
+        "Lalmonirhat","Nilphamari","Panchagarh",
+        "Thakurgaon"
+    ],
+
+    "Mymensingh":[
+        "Mymensingh","Jamalpur","Sherpur","Netrokona"
+    ]
+
+};
+
+const divisionSelect =
+    document.getElementById("division");
+
+const districtSelect =
+    document.getElementById("district");
+
+Object.keys(districts).forEach(division => {
+
+    const option = document.createElement("option");
+
+    option.value = division;
+    option.textContent = division;
+
+    divisionSelect.appendChild(option);
+
+});
+
+divisionSelect.addEventListener("change",function(){
+
+    districtSelect.innerHTML =
+        '<option value="">Select District</option>';
+
+    if(!this.value){
+
+        districtSelect.disabled = true;
+        return;
+
+    }
+
+    districts[this.value].forEach(district => {
+
+        const option = document.createElement("option");
+
+        option.value = district;
+        option.textContent = district;
+
+        districtSelect.appendChild(option);
+
+    });
+
+    districtSelect.disabled = false;
+
+});
+
+
+// =====================================
+// 4. REGISTRATION
+// =====================================
+
+document.getElementById("registerForm")
+.addEventListener("submit",async function(event){
+
+    event.preventDefault();
+
+    const message =
+        document.getElementById("registerMessage");
+
+    const button =
+        document.getElementById("registerButton");
+
+    if(!supabaseClient){
+
+        message.style.color = "red";
+
+        message.textContent =
+            "Supabase configuration missing. Please add your Project URL and Publishable Key.";
+
+        return;
+
+    }
+
+    const name =
+        document.getElementById("name").value.trim();
+
+    const dob =
+        document.getElementById("dob").value;
+
+    const gender =
+        document.getElementById("gender").value;
+
+    const bloodGroup =
+        document.getElementById("bloodGroup").value;
+
+    const division =
+        divisionSelect.value;
+
+    const district =
+        districtSelect.value;
+
+    const upazila =
+        document.getElementById("upazila").value.trim();
+
+    const phone =
+        document.getElementById("phone").value.trim();
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    const confirmPassword =
+        document.getElementById("confirmPassword").value;
+
+
+    // Password matching
+
+    if(password !== confirmPassword){
+
+        message.style.color = "red";
+        message.textContent = "Passwords do not match!";
+
+        return;
+
+    }
+
+
+    // Bangladesh mobile validation
+
+    if(!/^01[3-9]\d{8}$/.test(phone)){
+
+        message.style.color = "red";
+
+        message.textContent =
+            "Please enter a valid Bangladesh mobile number.";
+
+        return;
+
+    }
+
+
+    button.disabled = true;
+    button.textContent = "Please wait...";
+
+    message.textContent = "";
+
+    try{
+
+        const {data,error} =
+        await supabaseClient.auth.signUp({
+
+            email:email,
+
+            password:password,
+
+            options:{
+
+                data:{
+
+                    name:name,
+
+                    date_of_birth:dob,
+
+                    gender:gender,
+
+                    blood_group:bloodGroup,
+
+                    division:division,
+
+                    district:district,
+
+                    upazila:upazila,
+
+                    phone:phone
+
+                }
+
+            }
+
+        });
+
+        if(error) throw error;
+
+        message.style.color = "green";
+
+        if(data.session){
+
+            message.textContent =
+                "Registration successful! You are now registered.";
+
+            document.getElementById("registerForm").reset();
+
+            districtSelect.disabled = true;
+
+            districtSelect.innerHTML =
+                '<option value="">Select Division First</option>';
+
+        }else{
+
+            message.textContent =
+                "Registration successful! Please check your email and verify your account before login.";
+
+            document.getElementById("registerForm").reset();
+
+            districtSelect.disabled = true;
+
+            districtSelect.innerHTML =
+                '<option value="">Select Division First</option>';
+
+        }
+
+    }catch(error){
+
+        message.style.color = "red";
+        message.textContent = error.message;
+
+    }
+
+    button.disabled = false;
+    button.textContent = "Register as Donor 🩸";
+
+});
+
+
+// =====================================
+// 5. LOGIN
+// =====================================
+
+document.getElementById("loginForm")
+.addEventListener("submit",async function(event){
+
+    event.preventDefault();
+
+    const message =
+        document.getElementById("loginMessage");
+
+    const button =
+        document.getElementById("loginButton");
+
+    if(!supabaseClient){
+
+        message.style.color = "red";
+
+        message.textContent =
+            "Supabase configuration missing. Please add your Project URL and Publishable Key.";
+
+        return;
+
+    }
+
+    const email =
+        document.getElementById("loginEmail").value.trim();
+
+    const password =
+        document.getElementById("loginPassword").value;
+
+    button.disabled = true;
+    button.textContent = "Logging in...";
+
+    message.textContent = "";
+
+    try{
+
+        const {data,error} =
+        await supabaseClient.auth.signInWithPassword({
+
+            email:email,
+
+            password:password
+
+        });
+
+        if(error) throw error;
+
+        message.style.color = "green";
+
+        message.textContent =
+            "Login successful! Your account is ready. Dashboard will be added next.";
+
+        // পরবর্তীতে এখানে dashboard page-এ redirect করা হবে।
+
+    }catch(error){
+
+        message.style.color = "red";
+        message.textContent = error.message;
+
+    }
+
+    button.disabled = false;
+    button.textContent = "Login to Account";
+
+});
+
+</script>
+
+</body>
+</html>
