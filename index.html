@@ -1,12 +1,70 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blood Donation Website</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b91c1c">
+  <title>রক্তবন্ধু — Blood Donation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-    <h1>Welcome to Blood Donation Website</h1>
-    <p>Our website is coming soon!</p>
+  <main class="shell">
+    <header class="brand">
+      <div class="brand-mark">♥</div>
+      <div><h1>রক্তবন্ধু</h1><p>এক ফোঁটা রক্ত, বাঁচাতে পারে একটি জীবন</p></div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="eyebrow">BLOOD DONATION COMMUNITY</span>
+        <h2>মানবতার প্রয়োজনে<br><em>পাশে দাঁড়াই</em></h2>
+        <p>সদস্য হিসেবে যুক্ত হোন, রক্তদানের মাধ্যমে মানুষের পাশে দাঁড়ান।</p>
+      </div>
+      <div class="hero-drop">♥</div>
+    </section>
+
+    <section class="auth-card">
+      <div class="tabs" role="tablist">
+        <button class="tab active" id="registerTab" type="button">নতুন সদস্য নিবন্ধন</button>
+        <button class="tab" id="loginTab" type="button">লগইন</button>
+      </div>
+
+      <form id="registerForm">
+        <h3>সদস্য নিবন্ধন</h3>
+        <p class="muted">নিচের তথ্যগুলো দিয়ে অ্যাকাউন্ট তৈরি করুন।</p>
+        <div class="grid">
+          <label>পূর্ণ নাম<input name="full_name" required maxlength="100" autocomplete="name" placeholder="আপনার নাম"></label>
+          <label>জন্ম তারিখ<input name="date_of_birth" type="date" required></label>
+          <label>লিঙ্গ<select name="gender" required><option value="">নির্বাচন করুন</option><option>পুরুষ</option><option>নারী</option><option>অন্যান্য</option><option>বলতে অনিচ্ছুক</option></select></label>
+          <label>রক্তের গ্রুপ<select name="blood_group" required><option value="">নির্বাচন করুন</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></label>
+          <label>বিভাগ<select name="division" id="division" required><option value="">বিভাগ নির্বাচন করুন</option></select></label>
+          <label>জেলা<select name="district" id="district" required disabled><option value="">আগে বিভাগ নির্বাচন করুন</option></select></label>
+          <label>উপজেলা<input name="upazila" required maxlength="100" placeholder="নিজে লিখুন"></label>
+          <label>মোবাইল নম্বর<input name="phone" type="tel" required maxlength="20" autocomplete="tel" placeholder="01XXXXXXXXX"></label>
+          <label class="full">ইমেইল<input name="email" type="email" required autocomplete="email" placeholder="name@example.com"></label>
+          <label>পাসওয়ার্ড<input name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="কমপক্ষে ৮ অক্ষর"></label>
+          <label>পাসওয়ার্ড নিশ্চিত করুন<input name="confirm_password" type="password" required minlength="8" autocomplete="new-password" placeholder="আবার লিখুন"></label>
+        </div>
+        <button class="primary" type="submit">অ্যাকাউন্ট তৈরি করুন</button>
+      </form>
+
+      <form id="loginForm" class="hidden">
+        <h3>আপনার অ্যাকাউন্টে প্রবেশ করুন</h3>
+        <p class="muted">নিবন্ধিত ইমেইল ও পাসওয়ার্ড ব্যবহার করুন।</p>
+        <label>ইমেইল<input name="email" type="email" required autocomplete="email" placeholder="name@example.com"></label>
+        <label>পাসওয়ার্ড<input name="password" type="password" required autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড"></label>
+        <button class="primary" type="submit">লগইন</button>
+      </form>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+      <p class="setup-note" id="setupNote">প্রথমে Supabase URL ও anon key কনফিগার করুন।</p>
+    </section>
+    <footer>© <span id="year"></span> রক্তবন্ধু · মানবতার সেবায়</footer>
+  </main>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
