@@ -593,6 +593,505 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
     *,*::before,*::after{animation:none!important;transition:none!important;}
     .hero-bg{display:none;}
 }
+
+
+/* =========================================
+   LIFEDROP — MOBILE UI IMPROVEMENTS
+   Desktop layout remains unchanged
+========================================= */
+
+@media (max-width: 640px) {
+
+    html {
+        scroll-padding-top: 68px;
+    }
+
+    body {
+        font-size: 14px;
+        padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .wrap {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    /* HEADER */
+    .header-inner {
+        height: 60px;
+    }
+
+    nav {
+        gap: 0;
+    }
+
+    nav a {
+        display: none;
+    }
+
+    .logo {
+        font-size: 19px;
+        letter-spacing: -.5px;
+    }
+
+    /* HERO */
+    .hero {
+        padding: 34px 0 30px;
+        background:
+            radial-gradient(
+                340px 240px at 100% 0%,
+                #fbe6e8 0%,
+                transparent 75%
+            ),
+            #fff;
+    }
+
+    .hero-grid {
+        display: block;
+        text-align: left;
+    }
+
+    .hero-text {
+        max-width: none;
+    }
+
+    .pill {
+        margin-bottom: 20px;
+        font-size: 11.5px;
+        padding: 7px 11px;
+    }
+
+    .hero h1 {
+        font-size: clamp(40px, 11vw, 48px);
+        line-height: 1.08;
+        letter-spacing: -1.8px;
+        margin-bottom: 15px;
+    }
+
+    .hero-copy {
+        font-size: 14.5px;
+        line-height: 1.75;
+        margin-bottom: 24px;
+        max-width: 420px;
+        color: #535967;
+    }
+
+    .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+        min-height: 52px;
+        border-radius: 13px;
+        font-size: 14px;
+    }
+
+    .hero-note {
+        display: none;
+    }
+
+    /* HERO ANIMATION */
+    .hero-bg {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1.45 / 1;
+        margin-top: 28px;
+        border-radius: 18px;
+        overflow: hidden;
+        opacity: 1;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(18,20,26,.06),
+                    0 12px 30px -18px rgba(18,20,26,.25);
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .hero-bg svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+
+    .hero-caption {
+        display: none;
+    }
+
+    /* STATS */
+    .stats {
+        padding: 0 0 8px;
+    }
+
+    .stats-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(18,20,26,.06),
+                    0 10px 25px -18px rgba(18,20,26,.2);
+    }
+
+    .stat {
+        padding: 17px 5px;
+        min-width: 0;
+    }
+
+    .stat strong {
+        font-size: clamp(12px, 3.4vw, 15px);
+        letter-spacing: -.4px;
+        white-space: nowrap;
+    }
+
+    .stat span {
+        font-size: 10.5px;
+        line-height: 1.4;
+    }
+
+    /* SECTIONS */
+    .section {
+        padding-top: 56px;
+    }
+
+    .section-head {
+        margin-bottom: 25px;
+    }
+
+    .section-head h2 {
+        font-size: 25px;
+        line-height: 1.25;
+        letter-spacing: -.85px;
+        margin-bottom: 11px;
+    }
+
+    .section-head p {
+        font-size: 13.5px;
+        line-height: 1.75;
+    }
+
+    /* HOW IT WORKS */
+    .steps {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .step-panel {
+        padding: 23px 19px;
+        border-radius: 17px;
+    }
+
+    .step-panel h3 {
+        font-size: 17px;
+        margin-bottom: 20px;
+    }
+
+    .step-list {
+        gap: 19px;
+    }
+
+    .step-list li {
+        padding-left: 43px;
+    }
+
+    .step-list li::before {
+        width: 29px;
+        height: 29px;
+        font-size: 12px;
+    }
+
+    .step-list strong {
+        font-size: 13.5px;
+    }
+
+    .step-list span {
+        font-size: 12.5px;
+        line-height: 1.7;
+    }
+
+    /* INFO CARDS */
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .info-card {
+        display: grid;
+        grid-template-columns: 43px minmax(0, 1fr);
+        column-gap: 14px;
+        padding: 18px;
+        border-radius: 16px;
+    }
+
+    .info-icon {
+        width: 43px;
+        height: 43px;
+        grid-row: 1 / span 2;
+        margin: 0;
+        border-radius: 12px;
+    }
+
+    .info-card h3 {
+        font-size: 15px;
+        margin: 1px 0 5px;
+    }
+
+    .info-card p {
+        font-size: 12.5px;
+        line-height: 1.65;
+    }
+
+    /* CTA */
+    .cta-wrap {
+        padding: 52px 0 12px;
+    }
+
+    .cta {
+        padding: 30px 22px;
+        border-radius: 19px;
+    }
+
+    .cta h2 {
+        font-size: 25px;
+        line-height: 1.25;
+        letter-spacing: -.8px;
+    }
+
+    .cta p {
+        font-size: 13.5px;
+        line-height: 1.7;
+    }
+
+    .cta .btn {
+        width: 100%;
+        min-height: 51px;
+        border-radius: 12px;
+    }
+
+    /* FOOTER */
+    footer {
+        padding: 37px 0 95px;
+    }
+
+    .footer-top {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        padding-bottom: 24px;
+    }
+
+    .footer-brand p {
+        max-width: 290px;
+        font-size: 12.5px;
+    }
+
+    .footer-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 17px 12px;
+    }
+
+    .footer-links a,
+    .footer-links button {
+        text-align: left;
+        font-size: 12.5px;
+    }
+
+    .footer-bottom {
+        font-size: 11.5px;
+    }
+
+    /* MOBILE BOTTOM BAR */
+    .mobile-bar {
+        display: flex;
+        gap: 9px;
+        padding: 10px 13px calc(10px + env(safe-area-inset-bottom, 0px));
+        background: rgba(255,255,255,.97);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-top: 1px solid #e9eaf0;
+    }
+
+    .mobile-bar .btn {
+        flex: 1;
+        min-width: 0;
+        min-height: 49px;
+        padding: 11px 7px;
+        border-radius: 12px;
+        font-size: 12.5px;
+        white-space: nowrap;
+    }
+
+    .mobile-bar .btn-primary {
+        box-shadow: 0 5px 14px -8px rgba(179,18,31,.7);
+    }
+
+    /* DONOR SEARCH MODAL */
+    .recipient-overlay,
+    .connect-overlay {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .recipient-modal,
+    .connect-modal {
+        width: 100%;
+        max-width: none;
+        max-height: 91dvh;
+        overflow-y: auto;
+        padding: 23px 19px calc(24px + env(safe-area-inset-bottom, 0px));
+        border-radius: 23px 23px 0 0;
+        animation: sheet .25s ease;
+    }
+
+    .recipient-modal::before,
+    .connect-modal::before {
+        content: "";
+        display: block;
+        width: 38px;
+        height: 4px;
+        margin: -8px auto 18px;
+        border-radius: 10px;
+        background: #dfe2e8;
+    }
+
+    .recipient-heading h2,
+    .connect-heading h2 {
+        font-size: 19px;
+    }
+
+    .recipient-description,
+    .connect-description {
+        font-size: 12.5px;
+        line-height: 1.7;
+    }
+
+    .recipient-fields {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .recipient-field label,
+    .connect-field label {
+        font-size: 12.5px;
+        margin-bottom: 7px;
+    }
+
+    .recipient-field select,
+    .connect-field input,
+    .connect-field textarea {
+        font-size: 16px;
+        border-radius: 11px;
+    }
+
+    .recipient-field select,
+    .connect-field input {
+        height: 49px;
+    }
+
+    .recipient-search,
+    .connect-submit {
+        height: 51px;
+        border-radius: 12px;
+        font-size: 13.5px;
+    }
+
+    .recipient-status {
+        font-size: 12px;
+    }
+
+    /* DONOR RESULTS */
+    .recipient-results {
+        gap: 9px;
+    }
+
+    .recipient-card {
+        padding: 12px;
+        gap: 9px;
+        border-radius: 13px;
+    }
+
+    .donor-info {
+        gap: 10px;
+    }
+
+    .donor-avatar {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+    }
+
+    .recipient-card h3 {
+        font-size: 12.5px;
+    }
+
+    .recipient-card p {
+        font-size: 10.5px;
+    }
+
+    .connect-btn {
+        padding: 9px 11px;
+        font-size: 11.5px;
+        border-radius: 9px;
+    }
+
+    .recipient-empty {
+        padding: 21px 15px;
+        font-size: 12.5px;
+    }
+
+    /* CONNECT FORM */
+    .connect-donor {
+        padding: 13px;
+        border-radius: 12px;
+    }
+
+    .connect-field {
+        margin-bottom: 14px;
+    }
+
+    .connect-field textarea {
+        min-height: 90px;
+    }
+}
+
+/* VERY SMALL PHONES */
+@media(max-width:380px) {
+    .wrap {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+    }
+
+    .stat {
+        padding: 15px 3px;
+    }
+
+    .stat strong {
+        font-size: 12px;
+    }
+
+    .stat span {
+        font-size: 9.5px;
+    }
+
+    .mobile-bar {
+        gap: 7px;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .mobile-bar .btn {
+        font-size: 11.5px;
+    }
+}
+    
+    
+    
 </style>
 </head>
 
