@@ -4,53 +4,292 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
 <title>Donor Registration & Login - LifeDrop</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{min-height:100vh;color:#252535;background:radial-gradient(circle at 20% 10%,#7a0f1c 0,#4a0710 45%,#1f0206 100%);background-attachment:fixed;overflow-x:hidden}
-#bloodCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+body{
+    min-height:100vh;
+    color:#252535;
+    background:radial-gradient(circle at 20% 10%,#7a0f1c 0,#4a0710 45%,#1f0206 100%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+}
+
+#bloodCanvas{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:0;
+    pointer-events:none;
+}
+
 header,main,footer{position:relative;z-index:1}
-header{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#1f02068c;backdrop-filter:blur(8px);border-bottom:1px solid #ff4d5a22}
-.logo{font-size:23px;font-weight:900;color:#ff4d5a;display:flex;align-items:center;gap:8px}
+
+header{
+    height:75px;
+    padding:0 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#1f02068c;
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid #ff4d5a22;
+}
+
+.logo{
+    font-size:23px;
+    font-weight:900;
+    color:#ff4d5a;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
 .logo span{color:#fff}
 .logo i{font-style:normal;display:inline-block;animation:beat 1.4s infinite}
-.home-btn{text-decoration:none;color:#ffd7da;font-weight:bold;padding:9px 16px;border-radius:30px;border:1px solid #ff4d5a55;transition:.25s}
-.home-btn:hover{background:#d71920;color:#fff;transform:translateX(-3px)}
-.container{width:100%;max-width:850px;margin:45px auto;padding:0 18px}
-.form-card{position:relative;background:#fffffff2;padding:35px;border-radius:20px;box-shadow:0 20px 60px #00000066,0 0 0 1px #ffffff40,0 0 80px #d7192040;overflow:hidden;animation:cardIn .8s cubic-bezier(.2,.8,.2,1) both}
-.form-card::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#8d0f1c,#ff3b47,#8d0f1c);background-size:200% 100%;animation:flow 4s linear infinite}
-.form-card h1{text-align:center;color:#d71920;font-size:29px;margin-bottom:6px}
-.form-card h1 em{font-style:normal;display:inline-block;animation:beat 1.4s infinite}
-.ecg{display:block;margin:0 auto 12px;width:210px;height:34px}
-.ecg path{fill:none;stroke:#d71920;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:260;stroke-dashoffset:260;animation:ecg 2.6s linear infinite}
-.subtitle{text-align:center;color:#777;margin-bottom:27px;line-height:1.6}
-.tabs{position:relative;display:flex;background:#fff0f1;border-radius:10px;padding:5px;margin-bottom:27px}
-.tabs::before{content:"";position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);background:linear-gradient(135deg,#ff3b47,#c30f1a);border-radius:8px;box-shadow:0 4px 14px #d7192050;transition:transform .45s cubic-bezier(.65,0,.25,1)}
-.tabs[data-t=login]::before{transform:translateX(100%)}
-.tab{position:relative;flex:1;padding:13px;border:0;border-radius:8px;background:transparent;color:#555;font-weight:bold;cursor:pointer;font-size:15px;transition:color .3s}
-.tab.active{color:#fff}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.field.full{grid-column:1/-1}
-label{display:block;font-size:14px;font-weight:bold;margin-bottom:8px;color:#333}
-input,select{width:100%;padding:14px;border:1px solid #ddd;border-radius:8px;outline:none;font-size:15px;background:white;color:#333;transition:border-color .25s,box-shadow .25s,transform .25s}
-input:focus,select:focus{border-color:#d71920;box-shadow:0 0 0 4px #d7192018;transform:translateY(-1px)}
-select:disabled{background:#f4f4f4;cursor:not-allowed}
-.submit-btn{position:relative;overflow:hidden;width:100%;padding:15px;margin-top:22px;background:linear-gradient(135deg,#e32029,#a90008);color:white;border:0;border-radius:9px;font-size:16px;font-weight:bold;cursor:pointer;transition:.25s;box-shadow:0 8px 20px #d7192040}
-.submit-btn::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-20deg)}
-.submit-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px #d7192060}
-.submit-btn:hover::after{left:130%;transition:left .7s}
-.submit-btn:disabled{opacity:.6;cursor:not-allowed}
-.message{text-align:center;margin-top:16px;line-height:1.6;font-size:14px;overflow-wrap:anywhere}
-.form-link{text-align:center;margin-top:20px;color:#666;font-size:14px}
-.form-link button{border:0;background:none;color:#d71920;font-weight:bold;cursor:pointer;font-size:14px}
 
-/* FORGOT PASSWORD STYLES */
+.home-btn{
+    text-decoration:none;
+    color:#ffd7da;
+    font-weight:bold;
+    padding:9px 16px;
+    border-radius:30px;
+    border:1px solid #ff4d5a55;
+    transition:.25s;
+}
+
+.home-btn:hover{
+    background:#d71920;
+    color:#fff;
+    transform:translateX(-3px);
+}
+
+.container{
+    width:100%;
+    max-width:850px;
+    margin:45px auto;
+    padding:0 18px;
+}
+
+.form-card{
+    position:relative;
+    background:#fffffff2;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 20px 60px #00000066,0 0 0 1px #ffffff40,0 0 80px #d7192040;
+    overflow:hidden;
+    animation:cardIn .8s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.form-card::before{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    top:0;
+    height:5px;
+    background:linear-gradient(90deg,#8d0f1c,#ff3b47,#8d0f1c);
+    background-size:200% 100%;
+    animation:flow 4s linear infinite;
+}
+
+.form-card h1{
+    text-align:center;
+    color:#d71920;
+    font-size:29px;
+    margin-bottom:6px;
+}
+
+.form-card h1 em{
+    font-style:normal;
+    display:inline-block;
+    animation:beat 1.4s infinite;
+}
+
+.ecg{
+    display:block;
+    margin:0 auto 12px;
+    width:210px;
+    height:34px;
+}
+
+.ecg path{
+    fill:none;
+    stroke:#d71920;
+    stroke-width:2.5;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    stroke-dasharray:260;
+    stroke-dashoffset:260;
+    animation:ecg 2.6s linear infinite;
+}
+
+.subtitle{
+    text-align:center;
+    color:#777;
+    margin-bottom:27px;
+    line-height:1.6;
+}
+
+.tabs{
+    position:relative;
+    display:flex;
+    background:#fff0f1;
+    border-radius:10px;
+    padding:5px;
+    margin-bottom:27px;
+}
+
+.tabs::before{
+    content:"";
+    position:absolute;
+    top:5px;
+    bottom:5px;
+    left:5px;
+    width:calc(50% - 5px);
+    background:linear-gradient(135deg,#ff3b47,#c30f1a);
+    border-radius:8px;
+    box-shadow:0 4px 14px #d7192050;
+    transition:transform .45s cubic-bezier(.65,0,.25,1);
+}
+
+.tabs[data-t=login]::before{transform:translateX(100%)}
+
+.tab{
+    position:relative;
+    flex:1;
+    padding:13px;
+    border:0;
+    border-radius:8px;
+    background:transparent;
+    color:#555;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:15px;
+    transition:color .3s;
+}
+
+.tab.active{color:#fff}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.field.full{grid-column:1/-1}
+
+label{
+    display:block;
+    font-size:14px;
+    font-weight:bold;
+    margin-bottom:8px;
+    color:#333;
+}
+
+input,select{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    outline:none;
+    font-size:15px;
+    background:white;
+    color:#333;
+    transition:border-color .25s,box-shadow .25s,transform .25s;
+}
+
+input:focus,select:focus{
+    border-color:#d71920;
+    box-shadow:0 0 0 4px #d7192018;
+    transform:translateY(-1px);
+}
+
+select:disabled{
+    background:#f4f4f4;
+    cursor:not-allowed;
+}
+
+.submit-btn{
+    position:relative;
+    overflow:hidden;
+    width:100%;
+    padding:15px;
+    margin-top:22px;
+    background:linear-gradient(135deg,#e32029,#a90008);
+    color:white;
+    border:0;
+    border-radius:9px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.25s;
+    box-shadow:0 8px 20px #d7192040;
+}
+
+.submit-btn::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-70%;
+    width:45%;
+    height:100%;
+    background:linear-gradient(100deg,transparent,#ffffff55,transparent);
+    transform:skewX(-20deg);
+}
+
+.submit-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 26px #d7192060;
+}
+
+.submit-btn:hover::after{
+    left:130%;
+    transition:left .7s;
+}
+
+.submit-btn:disabled{
+    opacity:.6;
+    cursor:not-allowed;
+}
+
+.message{
+    text-align:center;
+    margin-top:16px;
+    line-height:1.6;
+    font-size:14px;
+    overflow-wrap:anywhere;
+}
+
+.form-link{
+    text-align:center;
+    margin-top:20px;
+    color:#666;
+    font-size:14px;
+}
+
+.form-link button{
+    border:0;
+    background:none;
+    color:#d71920;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:14px;
+}
+
+/* FORGOT PASSWORD BUTTON */
+
 .forgot-password-wrap{
     text-align:right;
     margin-top:13px;
 }
+
 .forgot-password-btn{
     border:0;
     background:transparent;
@@ -61,48 +300,212 @@ select:disabled{background:#f4f4f4;cursor:not-allowed}
     padding:5px 0;
     transition:.2s;
 }
+
 .forgot-password-btn:hover{
     color:#a90008;
     text-decoration:underline;
 }
-.forgot-password-btn:disabled{
+
+/* FORGOT PASSWORD MODAL */
+
+.forgot-modal{
+    position:fixed;
+    inset:0;
+    z-index:99990;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:rgba(15,0,3,.78);
+    backdrop-filter:blur(7px);
+}
+
+.forgot-modal.hidden{display:none}
+
+.forgot-modal-card{
+    width:100%;
+    max-width:420px;
+    padding:32px 25px;
+    background:#fff;
+    border-radius:17px;
+    box-shadow:0 20px 60px #0008;
+    position:relative;
+    animation:cardIn .35s ease both;
+}
+
+.forgot-modal-card h2{
+    color:#d71920;
+    text-align:center;
+    font-size:23px;
+    margin-bottom:10px;
+}
+
+.modal-description{
+    color:#777;
+    text-align:center;
+    font-size:14px;
+    line-height:1.7;
+    margin-bottom:24px;
+}
+
+.forgot-modal-close{
+    position:absolute;
+    top:12px;
+    right:16px;
+    border:0;
+    background:transparent;
+    font-size:27px;
+    color:#888;
+    cursor:pointer;
+    line-height:1;
+}
+
+.forgot-modal-close:hover{color:#d71920}
+
+.forgot-modal-actions{
+    display:flex;
+    gap:10px;
+    margin-top:18px;
+}
+
+.forgot-modal-actions button{
+    flex:1;
+    padding:13px 10px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.forgot-cancel-btn{
+    background:#f3f3f3;
+    border:1px solid #ddd;
+    color:#555;
+}
+
+.forgot-cancel-btn:hover{background:#e8e8e8}
+
+.forgot-confirm-btn{
+    background:linear-gradient(135deg,#e32029,#a90008);
+    border:0;
+    color:white;
+}
+
+.forgot-confirm-btn:hover{
+    transform:translateY(-1px);
+    box-shadow:0 5px 15px #d7192030;
+}
+
+.forgot-confirm-btn:disabled{
     opacity:.6;
     cursor:not-allowed;
+    transform:none;
 }
+
 #forgotPasswordMessage{
     text-align:center;
     font-size:13px;
-    line-height:1.6;
-    margin-top:10px;
+    line-height:1.7;
+    margin-top:15px;
     overflow-wrap:anywhere;
 }
 
-.otp-box{max-width:420px;margin:0 auto;text-align:center}
-.otp-box p{color:#666;line-height:1.7;margin:12px 0 22px}
-.otp-input{text-align:center;font-size:25px;font-weight:800;letter-spacing:6px}
-.otp-actions{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:18px}
-.otp-actions button{border:0;background:none;color:#d71920;font-weight:bold;cursor:pointer;font-size:14px}
+.otp-box{
+    max-width:420px;
+    margin:0 auto;
+    text-align:center;
+}
+
+.otp-box p{
+    color:#666;
+    line-height:1.7;
+    margin:12px 0 22px;
+}
+
+.otp-input{
+    text-align:center;
+    font-size:25px;
+    font-weight:800;
+    letter-spacing:6px;
+}
+
+.otp-actions{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    flex-wrap:wrap;
+    margin-top:18px;
+}
+
+.otp-actions button{
+    border:0;
+    background:none;
+    color:#d71920;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:14px;
+}
+
 section:not(.hidden){animation:swap .5s ease both}
 .hidden{display:none}
-.back-home{display:block;text-align:center;margin-top:22px;color:#777;text-decoration:none;font-size:14px;transition:.2s}
-.back-home:hover{color:#d71920}
-footer{text-align:center;padding:25px;color:#ffb9bd;font-size:13px}
-@keyframes beat{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(.96)}}
-@keyframes ecg{0%{stroke-dashoffset:260}60%,100%{stroke-dashoffset:0}}
-@keyframes flow{to{background-position:200% 0}}
-@keyframes cardIn{from{opacity:0;transform:translateY(40px) scale(.97)}}
-@keyframes swap{from{opacity:0;transform:translateY(14px)}}
-@media(max-width:600px){
-header{padding:0 5%}
-.logo{font-size:20px}
-.home-btn{padding:8px 12px;font-size:14px}
-.container{margin:25px auto}
-.form-card{padding:24px 17px}
-.form-grid{grid-template-columns:1fr}
-.field.full{grid-column:auto}
-.form-card h1{font-size:25px}
+
+.back-home{
+    display:block;
+    text-align:center;
+    margin-top:22px;
+    color:#777;
+    text-decoration:none;
+    font-size:14px;
+    transition:.2s;
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ecg path{stroke-dashoffset:0}}
+
+.back-home:hover{color:#d71920}
+
+footer{
+    text-align:center;
+    padding:25px;
+    color:#ffb9bd;
+    font-size:13px;
+}
+
+@keyframes beat{
+    0%,40%,100%{transform:scale(1)}
+    15%{transform:scale(1.22)}
+    30%{transform:scale(.96)}
+}
+
+@keyframes ecg{
+    0%{stroke-dashoffset:260}
+    60%,100%{stroke-dashoffset:0}
+}
+
+@keyframes flow{to{background-position:200% 0}}
+
+@keyframes cardIn{
+    from{opacity:0;transform:translateY(40px) scale(.97)}
+}
+
+@keyframes swap{
+    from{opacity:0;transform:translateY(14px)}
+}
+
+@media(max-width:600px){
+    header{padding:0 5%}
+    .logo{font-size:20px}
+    .home-btn{padding:8px 12px;font-size:14px}
+    .container{margin:25px auto}
+    .form-card{padding:24px 17px}
+    .form-grid{grid-template-columns:1fr}
+    .field.full{grid-column:auto}
+    .form-card h1{font-size:25px}
+    .forgot-modal-card{padding:30px 19px}
+}
+
+@media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .ecg path{stroke-dashoffset:0}
+}
 </style>
 </head>
 
@@ -111,173 +514,285 @@ header{padding:0 5%}
 <canvas id="bloodCanvas" aria-hidden="true"></canvas>
 
 <header>
-<div class="logo"><i>🩸</i> <b>Life<span>Drop</span></b></div>
-<a href="index.html" class="home-btn">Back to Home</a>
+    <div class="logo"><i>🩸</i> <b>Life<span>Drop</span></b></div>
+    <a href="index.html" class="home-btn">Back to Home</a>
 </header>
 
 <main class="container">
 <div class="form-card">
 
 <h1>Join LifeDrop <em>❤️</em></h1>
-<svg class="ecg" viewBox="0 0 210 34" aria-hidden="true"><path d="M0 18H60L70 18L78 4L88 30L97 10L103 18H210"/></svg>
-<p class="subtitle">Become a blood donor and help save lives across Bangladesh.</p>
+
+<svg class="ecg" viewBox="0 0 210 34" aria-hidden="true">
+    <path d="M0 18H60L70 18L78 4L88 30L97 10L103 18H210"/>
+</svg>
+
+<p class="subtitle">
+    Become a blood donor and help save lives across Bangladesh.
+</p>
 
 <div class="tabs" data-t="register">
-<button type="button" class="tab active" id="registerTab" onclick="showForm('register')">Donor Registration</button>
-<button type="button" class="tab" id="loginTab" onclick="showForm('login')">Member Login</button>
+    <button type="button" class="tab active" id="registerTab" onclick="showForm('register')">
+        Donor Registration
+    </button>
+
+    <button type="button" class="tab" id="loginTab" onclick="showForm('login')">
+        Member Login
+    </button>
 </div>
+
+<!-- REGISTRATION SECTION -->
 
 <section id="registerSection">
+
 <form id="registerForm">
+
 <div class="form-grid">
 
-<div class="field">
-<label for="name">Full Name *</label>
-<input type="text" id="name" placeholder="Enter your full name" autocomplete="name" required>
+    <div class="field">
+        <label for="name">Full Name *</label>
+        <input type="text" id="name" placeholder="Enter your full name" autocomplete="name" required>
+    </div>
+
+    <div class="field">
+        <label for="dob">Date of Birth *</label>
+        <input type="date" id="dob" required>
+    </div>
+
+    <div class="field">
+        <label for="gender">Gender *</label>
+        <select id="gender" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label for="bloodGroup">Blood Group *</label>
+        <select id="bloodGroup" required>
+            <option value="">Select Blood Group</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label for="division">Division *</label>
+        <select id="division" required>
+            <option value="">Select Division</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label for="district">District *</label>
+        <select id="district" required disabled>
+            <option value="">Select Division First</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label for="upazila">Upazila *</label>
+        <select id="upazila" required disabled>
+            <option value="">Select District First</option>
+        </select>
+    </div>
+
+    <div class="field">
+        <label for="phone">Phone Number *</label>
+        <input type="tel" id="phone" placeholder="01XXXXXXXXX" maxlength="11" autocomplete="tel" required>
+    </div>
+
+    <div class="field full">
+        <label for="email">Email Address *</label>
+        <input type="email" id="email" placeholder="example@gmail.com" autocomplete="email" required>
+    </div>
+
+    <div class="field">
+        <label for="password">Password *</label>
+        <input type="password" id="password" placeholder="Minimum 6 characters" minlength="6" autocomplete="new-password" required>
+    </div>
+
+    <div class="field">
+        <label for="confirmPassword">Confirm Password *</label>
+        <input type="password" id="confirmPassword" placeholder="Enter password again" minlength="6" autocomplete="new-password" required>
+    </div>
+
 </div>
 
-<div class="field">
-<label for="dob">Date of Birth *</label>
-<input type="date" id="dob" required>
-</div>
+<button type="submit" class="submit-btn" id="registerButton">
+    Register as Donor
+</button>
 
-<div class="field">
-<label for="gender">Gender *</label>
-<select id="gender" required>
-<option value="">Select Gender</option>
-<option value="Male">Male</option>
-<option value="Female">Female</option>
-<option value="Other">Other</option>
-</select>
-</div>
-
-<div class="field">
-<label for="bloodGroup">Blood Group *</label>
-<select id="bloodGroup" required>
-<option value="">Select Blood Group</option>
-<option value="A+">A+</option>
-<option value="A-">A-</option>
-<option value="B+">B+</option>
-<option value="B-">B-</option>
-<option value="AB+">AB+</option>
-<option value="AB-">AB-</option>
-<option value="O+">O+</option>
-<option value="O-">O-</option>
-</select>
-</div>
-
-<div class="field">
-<label for="division">Division *</label>
-<select id="division" required>
-<option value="">Select Division</option>
-</select>
-</div>
-
-<div class="field">
-<label for="district">District *</label>
-<select id="district" required disabled>
-<option value="">Select Division First</option>
-</select>
-</div>
-
-<div class="field">
-<label for="upazila">Upazila *</label>
-<select id="upazila" required disabled>
-<option value="">Select District First</option>
-</select>
-</div>
-
-<div class="field">
-<label for="phone">Phone Number *</label>
-<input type="tel" id="phone" placeholder="01XXXXXXXXX" maxlength="11" autocomplete="tel" required>
-</div>
-
-<div class="field full">
-<label for="email">Email Address *</label>
-<input type="email" id="email" placeholder="example@gmail.com" autocomplete="email" required>
-</div>
-
-<div class="field">
-<label for="password">Password *</label>
-<input type="password" id="password" placeholder="Minimum 6 characters" minlength="6" autocomplete="new-password" required>
-</div>
-
-<div class="field">
-<label for="confirmPassword">Confirm Password *</label>
-<input type="password" id="confirmPassword" placeholder="Enter password again" minlength="6" autocomplete="new-password" required>
-</div>
-
-</div>
-
-<button type="submit" class="submit-btn" id="registerButton">Register as Donor</button>
 <div class="message" id="registerMessage"></div>
+
 </form>
 
 <div class="form-link">
-Already have an account?
-<button type="button" onclick="showForm('login')">Login here</button>
+    Already have an account?
+    <button type="button" onclick="showForm('login')">Login here</button>
 </div>
+
 </section>
+
+<!-- OTP SECTION -->
 
 <section id="otpSection" class="hidden">
+
 <div class="otp-box">
-<h1>Verify Your Email</h1>
-<p>We have sent an 8-digit verification code to <strong id="otpEmailLabel"></strong>. Enter the code below to activate your LifeDrop account.</p>
 
-<form id="otpForm">
-<div class="field">
-<label for="otpCode">8-Digit Email Verification Code *</label>
-<input type="text" id="otpCode" class="otp-input"
-inputmode="numeric" autocomplete="one-time-code"
-maxlength="8" pattern="[0-9]{8}"
-placeholder="00000000" required>
+    <h1>Verify Your Email</h1>
+
+    <p>
+        We have sent an 8-digit verification code to
+        <strong id="otpEmailLabel"></strong>.
+        Enter the code below to activate your LifeDrop account.
+    </p>
+
+    <form id="otpForm">
+
+        <div class="field">
+            <label for="otpCode">8-Digit Email Verification Code *</label>
+
+            <input
+                type="text"
+                id="otpCode"
+                class="otp-input"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                maxlength="8"
+                pattern="[0-9]{8}"
+                placeholder="00000000"
+                required
+            >
+        </div>
+
+        <button type="submit" class="submit-btn" id="verifyOtpButton">
+            Verify Email
+        </button>
+
+        <div class="message" id="otpMessage" aria-live="polite"></div>
+
+    </form>
+
+    <div class="otp-actions">
+        <button type="button" id="resendOtpButton">Resend OTP</button>
+        <button type="button" id="backToRegisterButton">Back to Registration</button>
+    </div>
+
 </div>
 
-<button type="submit" class="submit-btn" id="verifyOtpButton">Verify Email</button>
-<div class="message" id="otpMessage" aria-live="polite"></div>
-</form>
-
-<div class="otp-actions">
-<button type="button" id="resendOtpButton">Resend OTP</button>
-<button type="button" id="backToRegisterButton">Back to Registration</button>
-</div>
-</div>
 </section>
 
+<!-- LOGIN SECTION -->
+
 <section id="loginSection" class="hidden">
+
 <form id="loginForm">
-<div class="field">
-<label for="loginEmail">Email Address *</label>
-<input type="email" id="loginEmail" placeholder="Enter your email" autocomplete="email" required>
-</div>
 
-<div class="field" style="margin-top:18px">
-<label for="loginPassword">Password *</label>
-<input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required>
-</div>
+    <div class="field">
+        <label for="loginEmail">Email Address *</label>
+        <input type="email" id="loginEmail" placeholder="Enter your email" autocomplete="email" required>
+    </div>
 
-<button type="submit" class="submit-btn" id="loginButton">Login to Account</button>
+    <div class="field" style="margin-top:18px">
+        <label for="loginPassword">Password *</label>
+        <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required>
+    </div>
 
-<div class="forgot-password-wrap">
-<button type="button" class="forgot-password-btn" id="forgotPasswordButton">
-Forgot Password?
-</button>
-</div>
+    <button type="submit" class="submit-btn" id="loginButton">
+        Login to Account
+    </button>
 
-<div class="message" id="loginMessage"></div>
-<div id="forgotPasswordMessage" aria-live="polite"></div>
+    <div class="forgot-password-wrap">
+        <button type="button" class="forgot-password-btn" id="forgotPasswordButton">
+            Forgot Password?
+        </button>
+    </div>
+
+    <div class="message" id="loginMessage"></div>
+
 </form>
 
 <div class="form-link">
-Don't have an account?
-<button type="button" onclick="showForm('register')">Register now</button>
+    Don't have an account?
+    <button type="button" onclick="showForm('register')">Register now</button>
 </div>
+
 </section>
 
 <a href="index.html" class="back-home"></a>
 
 </div>
 </main>
+
+<!-- FORGOT PASSWORD MODAL -->
+
+<div class="forgot-modal hidden" id="forgotPasswordModal">
+
+    <div class="forgot-modal-card">
+
+        <button
+            type="button"
+            class="forgot-modal-close"
+            id="closeForgotModal"
+            aria-label="Close">
+            &times;
+        </button>
+
+        <h2>Forgot Password?</h2>
+
+        <p class="modal-description">
+            Enter the email address associated with your LifeDrop account.
+            We will send you a password reset link if an account exists.
+        </p>
+
+        <form id="forgotPasswordForm">
+
+            <div class="field">
+                <label for="forgotPasswordEmail">Email Address *</label>
+
+                <input
+                    type="email"
+                    id="forgotPasswordEmail"
+                    placeholder="Enter your registered email"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="forgot-modal-actions">
+
+                <button
+                    type="button"
+                    class="forgot-cancel-btn"
+                    id="cancelForgotPassword">
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="forgot-confirm-btn"
+                    id="confirmForgotPassword">
+                    Confirm
+                </button>
+
+            </div>
+
+            <div id="forgotPasswordMessage" aria-live="polite"></div>
+
+        </form>
+
+    </div>
+
+</div>
 
 <footer>© 2026 LifeDrop - Blood Donation Bangladesh</footer>
 
@@ -292,7 +807,10 @@ let supabaseClient = null;
 
 try {
     if (SUPABASE_URL.startsWith("https://") && SUPABASE_KEY) {
-        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
     }
 } catch (error) {
     console.error("Supabase initialization error:", error);
@@ -301,11 +819,13 @@ try {
 // POPUP SYSTEM
 
 function showNotice(title, message, buttonText = "OK", callback = null) {
+
     const oldPopup = document.getElementById("lifedropNotice");
     if (oldPopup) oldPopup.remove();
 
     const overlay = document.createElement("div");
     overlay.id = "lifedropNotice";
+
     overlay.style.cssText = `
         position:fixed;
         inset:0;
@@ -319,6 +839,7 @@ function showNotice(title, message, buttonText = "OK", callback = null) {
     `;
 
     const card = document.createElement("div");
+
     card.style.cssText = `
         width:100%;
         max-width:420px;
@@ -332,6 +853,7 @@ function showNotice(title, message, buttonText = "OK", callback = null) {
 
     const symbol = document.createElement("div");
     symbol.textContent = "!";
+
     symbol.style.cssText = `
         width:55px;height:55px;margin:0 auto 16px;
         border-radius:50%;background:#fff0f1;color:#d71920;
@@ -350,6 +872,7 @@ function showNotice(title, message, buttonText = "OK", callback = null) {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = buttonText;
+
     button.style.cssText = `
         width:100%;padding:13px;background:linear-gradient(135deg,#e32029,#a90008);
         color:white;border:0;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;
@@ -368,12 +891,22 @@ function showNotice(title, message, buttonText = "OK", callback = null) {
 // FORM SWITCHING
 
 function setTab(type) {
+
     document.querySelector(".tabs").dataset.t = type;
-    document.getElementById("registerTab").classList.toggle("active", type === "register");
-    document.getElementById("loginTab").classList.toggle("active", type === "login");
+
+    document.getElementById("registerTab").classList.toggle(
+        "active",
+        type === "register"
+    );
+
+    document.getElementById("loginTab").classList.toggle(
+        "active",
+        type === "login"
+    );
 }
 
 function showForm(type) {
+
     const registerSection = document.getElementById("registerSection");
     const loginSection = document.getElementById("loginSection");
     const otpSection = document.getElementById("otpSection");
@@ -392,22 +925,25 @@ function showForm(type) {
 
     document.getElementById("registerMessage").textContent = "";
     document.getElementById("loginMessage").textContent = "";
-    document.getElementById("forgotPasswordMessage").textContent = "";
 
     window.scrollTo({top:0, behavior:"smooth"});
 }
 
 // OTP STATE
 
-let pendingVerificationEmail = sessionStorage.getItem("lifedrop_pending_email") || "";
+let pendingVerificationEmail =
+    sessionStorage.getItem("lifedrop_pending_email") || "";
 
 function setOtpMessage(text, color = "red") {
+
     const el = document.getElementById("otpMessage");
+
     el.style.color = color;
     el.textContent = text;
 }
 
 function showOtpScreen(email) {
+
     document.getElementById("registerSection").classList.add("hidden");
     document.getElementById("loginSection").classList.add("hidden");
     document.getElementById("otpSection").classList.remove("hidden");
@@ -416,9 +952,15 @@ function showOtpScreen(email) {
     document.getElementById("loginTab").classList.remove("active");
 
     pendingVerificationEmail = String(email || "").trim().toLowerCase();
-    sessionStorage.setItem("lifedrop_pending_email", pendingVerificationEmail);
 
-    document.getElementById("otpEmailLabel").textContent = pendingVerificationEmail;
+    sessionStorage.setItem(
+        "lifedrop_pending_email",
+        pendingVerificationEmail
+    );
+
+    document.getElementById("otpEmailLabel").textContent =
+        pendingVerificationEmail;
+
     document.getElementById("otpCode").value = "";
     document.getElementById("otpMessage").textContent = "";
 
@@ -428,14 +970,23 @@ function showOtpScreen(email) {
 // BANGLADESH DISTRICTS
 
 const districts = {
+
 "Dhaka":["Dhaka","Gazipur","Narayanganj","Narsingdi","Manikganj","Munshiganj","Tangail","Kishoreganj","Faridpur","Gopalganj","Madaripur","Rajbari","Shariatpur"],
+
 "Chattogram":["Chattogram","Cox's Bazar","Cumilla","Brahmanbaria","Chandpur","Feni","Lakshmipur","Noakhali","Rangamati","Bandarban","Khagrachhari"],
+
 "Rajshahi":["Rajshahi","Bogura","Pabna","Sirajganj","Natore","Joypurhat","Naogaon","Chapainawabganj"],
+
 "Khulna":["Khulna","Jashore","Satkhira","Bagerhat","Narail","Magura","Jhenaidah","Kushtia","Chuadanga","Meherpur"],
+
 "Barishal":["Barishal","Patuakhali","Bhola","Pirojpur","Barguna","Jhalokathi"],
+
 "Sylhet":["Sylhet","Moulvibazar","Habiganj","Sunamganj"],
+
 "Rangpur":["Rangpur","Dinajpur","Gaibandha","Kurigram","Lalmonirhat","Nilphamari","Panchagarh","Thakurgaon"],
+
 "Mymensingh":["Mymensingh","Jamalpur","Sherpur","Netrokona"]
+
 };
 
 const divisionSelect = document.getElementById("division");
@@ -443,88 +994,163 @@ const districtSelect = document.getElementById("district");
 const upazilaSelect = document.getElementById("upazila");
 
 Object.keys(districts).forEach(division => {
+
     const option = document.createElement("option");
+
     option.value = division;
     option.textContent = division;
+
     divisionSelect.appendChild(option);
+
 });
 
 // BANGLADESH UPAZILAS
 
 const upazilaData = {
+
 "Dhaka":"Dhamrai,Dohar,Keraniganj,Nawabganj,Savar",
+
 "Gazipur":"Gazipur Sadar,Kaliakair,Kaliganj,Kapasia,Sreepur",
+
 "Narayanganj":"Araihazar,Bandar,Narayanganj Sadar,Rupganj,Sonargaon",
+
 "Narsingdi":"Belabo,Monohardi,Narsingdi Sadar,Palash,Raipura,Shibpur",
+
 "Manikganj":"Daulatpur,Ghior,Harirampur,Manikganj Sadar,Saturia,Shivalaya,Singair",
+
 "Munshiganj":"Gazaria,Lohajang,Munshiganj Sadar,Sirajdikhan,Sreenagar,Tongibari",
+
 "Tangail":"Basail,Bhuapur,Delduar,Dhanbari,Ghatail,Gopalpur,Kalihati,Madhupur,Mirzapur,Nagarpur,Sakhipur,Tangail Sadar",
+
 "Kishoreganj":"Austagram,Bajitpur,Bhairab,Hossainpur,Itna,Karimganj,Katiadi,Kishoreganj Sadar,Kuliarchar,Mithamain,Nikli,Pakundia,Tarail",
+
 "Faridpur":"Alfadanga,Bhanga,Boalmari,Charbhadrasan,Faridpur Sadar,Madhukhali,Nagarkanda,Sadarpur,Saltha",
+
 "Gopalganj":"Gopalganj Sadar,Kashiani,Kotalipara,Muksudpur,Tungipara",
+
 "Madaripur":"Kalkini,Madaripur Sadar,Rajoir,Shibchar",
+
 "Rajbari":"Baliakandi,Goalanda,Kalukhali,Pangsha,Rajbari Sadar",
+
 "Shariatpur":"Bhedarganj,Damudya,Gosairhat,Naria,Shariatpur Sadar,Zajira",
+
 "Chattogram":"Anwara,Banshkhali,Boalkhali,Chandanaish,Fatikchhari,Hathazari,Karnaphuli,Lohagara,Mirsharai,Patiya,Rangunia,Raozan,Sandwip,Satkania,Sitakunda",
+
 "Cox's Bazar":"Chakaria,Cox's Bazar Sadar,Kutubdia,Maheshkhali,Pekua,Ramu,Teknaf,Ukhia",
+
 "Cumilla":"Barura,Brahmanpara,Burichang,Chandina,Chauddagram,Daudkandi,Debidwar,Homna,Laksam,Lalmai,Meghna,Monohargonj,Muradnagar,Nangalkot,Cumilla Sadar,Cumilla Sadar Dakshin,Titas",
+
 "Brahmanbaria":"Akhaura,Ashuganj,Bancharampur,Bijoynagar,Brahmanbaria Sadar,Kasba,Nabinagar,Nasirnagar,Sarail",
+
 "Chandpur":"Faridganj,Haimchar,Haziganj,Kachua,Matlab Dakshin,Matlab Uttar,Chandpur Sadar,Shahrasti",
+
 "Feni":"Chhagalnaiya,Daganbhuiyan,Feni Sadar,Fulgazi,Parshuram,Sonagazi",
+
 "Lakshmipur":"Kamalnagar,Lakshmipur Sadar,Raipur,Ramganj,Ramgati",
+
 "Noakhali":"Begumganj,Chatkhil,Companiganj,Hatiya,Kabirhat,Noakhali Sadar,Senbagh,Sonaimuri,Subarnachar",
+
 "Rangamati":"Baghaichhari,Barkal,Belaichhari,Juraichhari,Kaptai,Kawkhali,Langadu,Naniarchar,Rajasthali,Rangamati Sadar",
+
 "Bandarban":"Alikadam,Bandarban Sadar,Lama,Naikhongchhari,Rowangchhari,Ruma,Thanchi",
+
 "Khagrachhari":"Dighinala,Guimara,Khagrachhari Sadar,Lakshmichhari,Mahalchhari,Manikchhari,Matiranga,Panchhari,Ramgarh",
+
 "Rajshahi":"Bagha,Bagmara,Charghat,Durgapur,Godagari,Mohanpur,Paba,Puthia,Tanore",
+
 "Bogura":"Adamdighi,Bogura Sadar,Dhunat,Dhupchanchia,Gabtali,Kahaloo,Nandigram,Sariakandi,Shajahanpur,Sherpur,Shibganj,Sonatala",
+
 "Pabna":"Atgharia,Bera,Bhangura,Chatmohar,Faridpur,Ishwardi,Pabna Sadar,Santhia,Sujanagar",
+
 "Sirajganj":"Belkuchi,Chauhali,Kamarkhanda,Kazipur,Raiganj,Shahjadpur,Sirajganj Sadar,Tarash,Ullahpara",
+
 "Natore":"Bagatipara,Baraigram,Gurudaspur,Lalpur,Naldanga,Natore Sadar,Singra",
+
 "Joypurhat":"Akkelpur,Joypurhat Sadar,Kalai,Khetlal,Panchbibi",
+
 "Naogaon":"Atrai,Badalgachhi,Dhamoirhat,Manda,Mohadevpur,Naogaon Sadar,Niamatpur,Patnitala,Porsha,Raninagar,Sapahar",
+
 "Chapainawabganj":"Bholahat,Gomastapur,Nachole,Nawabganj Sadar,Shibganj",
+
 "Khulna":"Batiaghata,Dacope,Dighalia,Dumuria,Koyra,Paikgachha,Phultala,Rupsha,Terokhada",
+
 "Jashore":"Abhaynagar,Bagherpara,Chaugachha,Jashore Sadar,Jhikargachha,Keshabpur,Manirampur,Sharsha",
+
 "Satkhira":"Assasuni,Debhata,Kalaroa,Kaliganj,Satkhira Sadar,Shyamnagar,Tala",
+
 "Bagerhat":"Bagerhat Sadar,Chitalmari,Fakirhat,Kachua,Mollahat,Mongla,Morrelganj,Rampal,Sarankhola",
+
 "Narail":"Kalia,Lohagara,Narail Sadar",
+
 "Magura":"Magura Sadar,Mohammadpur,Shalikha,Sreepur",
+
 "Jhenaidah":"Harinakunda,Jhenaidah Sadar,Kaliganj,Kotchandpur,Maheshpur,Shailkupa",
+
 "Kushtia":"Bheramara,Daulatpur,Khoksa,Kumarkhali,Kushtia Sadar,Mirpur",
+
 "Chuadanga":"Alamdanga,Chuadanga Sadar,Damurhuda,Jibannagar",
+
 "Meherpur":"Gangni,Meherpur Sadar,Mujibnagar",
+
 "Barishal":"Agailjhara,Babuganj,Bakerganj,Banaripara,Barishal Sadar,Gournadi,Hizla,Mehendiganj,Muladi,Wazirpur",
+
 "Patuakhali":"Bauphal,Dashmina,Dumki,Galachipa,Kalapara,Mirzaganj,Patuakhali Sadar,Rangabali",
+
 "Bhola":"Bhola Sadar,Burhanuddin,Char Fasson,Daulatkhan,Lalmohan,Manpura,Tazumuddin",
+
 "Pirojpur":"Bhandaria,Kawkhali,Mathbaria,Nazirpur,Nesarabad,Pirojpur Sadar,Zianagar",
+
 "Barguna":"Amtali,Bamna,Barguna Sadar,Betagi,Patharghata,Taltali",
+
 "Jhalokathi":"Jhalokathi Sadar,Kathalia,Nalchity,Rajapur",
+
 "Sylhet":"Balaganj,Beanibazar,Bishwanath,Companiganj,Dakshin Surma,Fenchuganj,Golapganj,Gowainghat,Jaintiapur,Kanaighat,Osmani Nagar,Sylhet Sadar,Zakiganj",
+
 "Moulvibazar":"Barlekha,Juri,Kamalganj,Kulaura,Moulvibazar Sadar,Rajnagar,Sreemangal",
+
 "Habiganj":"Ajmiriganj,Bahubal,Baniachong,Chunarughat,Habiganj Sadar,Lakhai,Madhabpur,Nabiganj,Shayestaganj",
+
 "Sunamganj":"Bishwamvarpur,Chhatak,Dakshin Sunamganj,Derai,Dharampasha,Dowarabazar,Jagannathpur,Jamalganj,Sullah,Sunamganj Sadar,Tahirpur",
+
 "Rangpur":"Badarganj,Gangachara,Kaunia,Mithapukur,Pirgachha,Pirganj,Rangpur Sadar,Taraganj",
+
 "Dinajpur":"Birampur,Birganj,Biral,Bochaganj,Chirirbandar,Dinajpur Sadar,Fulbari,Ghoraghat,Hakimpur,Kaharole,Khansama,Nawabganj,Parbatipur",
+
 "Gaibandha":"Fulchhari,Gaibandha Sadar,Gobindaganj,Palashbari,Sadullapur,Saghata,Sundarganj",
+
 "Kurigram":"Bhurungamari,Char Rajibpur,Chilmari,Kurigram Sadar,Nageshwari,Phulbari,Rajarhat,Raomari,Ulipur",
+
 "Lalmonirhat":"Aditmari,Hatibandha,Kaliganj,Lalmonirhat Sadar,Patgram",
+
 "Nilphamari":"Dimla,Domar,Jaldhaka,Kishoreganj,Nilphamari Sadar,Saidpur",
+
 "Panchagarh":"Atwari,Boda,Debiganj,Panchagarh Sadar,Tetulia",
+
 "Thakurgaon":"Baliadangi,Haripur,Pirganj,Ranisankail,Thakurgaon Sadar",
+
 "Mymensingh":"Bhaluka,Dhobaura,Fulbaria,Gaffargaon,Gauripur,Haluaghat,Ishwarganj,Mymensingh Sadar,Muktagachha,Nandail,Phulpur,Tarakanda,Trishal",
+
 "Jamalpur":"Bakshiganj,Dewanganj,Islampur,Jamalpur Sadar,Madarganj,Melandaha,Sarishabari",
+
 "Sherpur":"Jhenaigati,Nakla,Nalitabari,Sherpur Sadar,Sreebardi",
+
 "Netrokona":"Atpara,Barhatta,Durgapur,Kalmakanda,Kendua,Khaliajuri,Madan,Mohanganj,Netrokona Sadar,Purbadhala"
+
 };
 
 function resetUpazila() {
-    upazilaSelect.innerHTML = '<option value="">Select District First</option>';
+
+    upazilaSelect.innerHTML =
+        '<option value="">Select District First</option>';
+
     upazilaSelect.disabled = true;
 }
 
 divisionSelect.addEventListener("change", function () {
-    districtSelect.innerHTML = '<option value="">Select District</option>';
+
+    districtSelect.innerHTML =
+        '<option value="">Select District</option>';
+
     resetUpazila();
 
     if (!this.value) {
@@ -533,54 +1159,79 @@ divisionSelect.addEventListener("change", function () {
     }
 
     districts[this.value].forEach(district => {
+
         const option = document.createElement("option");
+
         option.value = district;
         option.textContent = district;
+
         districtSelect.appendChild(option);
+
     });
 
     districtSelect.disabled = false;
+
 });
 
 districtSelect.addEventListener("change", function () {
+
     resetUpazila();
 
     if (!this.value) return;
 
-    upazilaSelect.innerHTML = '<option value="">Select Upazila</option>';
+    upazilaSelect.innerHTML =
+        '<option value="">Select Upazila</option>';
 
-    const list = (upazilaData[this.value] ? upazilaData[this.value].split(",") : []).concat(["Other"]);
+    const list = (
+        upazilaData[this.value]
+            ? upazilaData[this.value].split(",")
+            : []
+    ).concat(["Other"]);
 
     list.forEach(name => {
+
         const option = document.createElement("option");
+
         option.value = name;
         option.textContent = name;
+
         upazilaSelect.appendChild(option);
+
     });
 
     upazilaSelect.disabled = false;
+
 });
 
 // RESET REGISTRATION FORM AFTER SUCCESS
 
 function resetRegistrationForm() {
+
     document.getElementById("registerForm").reset();
+
     districtSelect.disabled = true;
-    districtSelect.innerHTML = '<option value="">Select Division First</option>';
+
+    districtSelect.innerHTML =
+        '<option value="">Select Division First</option>';
+
     resetUpazila();
 }
 
 // REGISTRATION
 
-document.getElementById("registerForm").addEventListener("submit", async function(event) {
+document.getElementById("registerForm")
+.addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
     const message = document.getElementById("registerMessage");
     const button = document.getElementById("registerButton");
 
     if (!supabaseClient) {
+
         message.style.color = "red";
         message.textContent = "Supabase configuration is invalid.";
+
         return;
     }
 
@@ -597,14 +1248,18 @@ document.getElementById("registerForm").addEventListener("submit", async functio
     const confirmPassword = document.getElementById("confirmPassword").value;
 
     if (password !== confirmPassword) {
+
         message.style.color = "red";
         message.textContent = "Passwords do not match!";
+
         return;
     }
 
     if (!/^01[3-9]\d{8}$/.test(phone)) {
+
         message.style.color = "red";
         message.textContent = "Please enter a valid Bangladesh mobile number.";
+
         return;
     }
 
@@ -613,9 +1268,12 @@ document.getElementById("registerForm").addEventListener("submit", async functio
     message.textContent = "";
 
     try {
+
         const {data, error} = await supabaseClient.auth.signUp({
+
             email: email,
             password: password,
+
             options: {
                 data: {
                     name: name,
@@ -628,11 +1286,13 @@ document.getElementById("registerForm").addEventListener("submit", async functio
                     phone: phone
                 }
             }
+
         });
 
         if (error) throw error;
 
         if (data.session) {
+
             await supabaseClient.auth.signOut();
 
             resetRegistrationForm();
@@ -648,34 +1308,53 @@ document.getElementById("registerForm").addEventListener("submit", async functio
             );
 
         } else {
+
             showOtpScreen(email);
-            setOtpMessage("Verification code sent. Check your inbox and spam folder.", "green");
+
+            setOtpMessage(
+                "Verification code sent. Check your inbox and spam folder.",
+                "green"
+            );
+
         }
 
     } catch (error) {
+
         message.style.color = "red";
         message.textContent = error.message || "Registration failed.";
+
     } finally {
+
         button.disabled = false;
         button.textContent = "Register as Donor 🩸";
+
     }
+
 });
 
 // VERIFY 8-DIGIT OTP
 
-document.getElementById("otpForm").addEventListener("submit", async function(event) {
+document.getElementById("otpForm")
+.addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
-    const code = document.getElementById("otpCode").value.replace(/\D/g, "").slice(0, 8);
+    const code = document.getElementById("otpCode")
+        .value.replace(/\D/g, "").slice(0, 8);
+
     const button = document.getElementById("verifyOtpButton");
 
     if (!pendingVerificationEmail) {
+
         setOtpMessage("Registration email not found. Please register again.");
+
         return;
     }
 
     if (!/^\d{8}$/.test(code)) {
+
         setOtpMessage("Please enter the complete 8-digit OTP.");
+
         return;
     }
 
@@ -683,27 +1362,36 @@ document.getElementById("otpForm").addEventListener("submit", async function(eve
     button.textContent = "Verifying...";
 
     try {
+
         const {data, error} = await supabaseClient.auth.verifyOtp({
+
             email: pendingVerificationEmail,
             token: code,
             type: "signup"
+
         });
 
         if (error) throw error;
 
         if (!data || !data.user) {
-            throw new Error("Verification could not be completed. Please try again.");
+
+            throw new Error(
+                "Verification could not be completed. Please try again."
+            );
+
         }
 
         const verifiedEmail = pendingVerificationEmail;
 
-        const {error: signOutError} = await supabaseClient.auth.signOut();
+        const {error: signOutError} =
+            await supabaseClient.auth.signOut();
 
         if (signOutError) {
             console.error("Sign out after OTP verification:", signOutError);
         }
 
         pendingVerificationEmail = "";
+
         sessionStorage.removeItem("lifedrop_pending_email");
 
         resetRegistrationForm();
@@ -713,6 +1401,7 @@ document.getElementById("otpForm").addEventListener("submit", async function(eve
 
         document.getElementById("otpSection").classList.add("hidden");
         document.getElementById("loginSection").classList.remove("hidden");
+
         setTab("login");
 
         window.scrollTo({top:0, behavior:"smooth"});
@@ -724,27 +1413,41 @@ document.getElementById("otpForm").addEventListener("submit", async function(eve
         );
 
     } catch (error) {
+
         const raw = error.message || "";
 
         if (/expired|invalid/i.test(raw)) {
-            setOtpMessage("এই OTP-টি ভুল অথবা মেয়াদ শেষ। Resend OTP চাপুন এবং সর্বশেষ ৮-সংখ্যার OTP দিন।");
+
+            setOtpMessage(
+                "This OTP is incorrect or has expired. Please click Resend OTP and enter the latest 8-digit OTP."
+            );
+
         } else {
+
             setOtpMessage(raw || "Verification failed. Please try again.");
+
         }
 
     } finally {
+
         button.disabled = false;
         button.textContent = "Verify Email";
+
     }
+
 });
 
 // RESEND OTP
 
-document.getElementById("resendOtpButton").addEventListener("click", async function() {
+document.getElementById("resendOtpButton")
+.addEventListener("click", async function() {
+
     const button = this;
 
     if (!pendingVerificationEmail) {
+
         setOtpMessage("No pending registration found. Please register again.");
+
         return;
     }
 
@@ -752,28 +1455,43 @@ document.getElementById("resendOtpButton").addEventListener("click", async funct
     button.textContent = "Sending...";
 
     try {
+
         const {error} = await supabaseClient.auth.resend({
+
             type: "signup",
             email: pendingVerificationEmail
+
         });
 
         if (error) throw error;
 
         document.getElementById("otpCode").value = "";
-        setOtpMessage("নতুন OTP পাঠানো হয়েছে। সর্বশেষ ইমেইলের ৮-সংখ্যার কোডটি দিন।", "green");
+
+        setOtpMessage(
+            "A new OTP has been sent. Enter the 8-digit code from the latest email.",
+            "green"
+        );
 
     } catch (error) {
+
         setOtpMessage(error.message || "Could not resend OTP.");
+
     } finally {
+
         button.disabled = false;
         button.textContent = "Resend OTP";
+
     }
+
 });
 
 // OTP INPUT: ONLY 8 DIGITS
 
-document.getElementById("otpCode").addEventListener("input", function() {
+document.getElementById("otpCode")
+.addEventListener("input", function() {
+
     this.value = this.value.replace(/\D/g, "").slice(0, 8);
+
 });
 
 // RESTORE OTP SCREEN AFTER REFRESH
@@ -784,86 +1502,209 @@ if (pendingVerificationEmail) {
 
 // BACK TO REGISTRATION
 
-document.getElementById("backToRegisterButton").addEventListener("click", function() {
+document.getElementById("backToRegisterButton")
+.addEventListener("click", function() {
+
     document.getElementById("otpSection").classList.add("hidden");
     document.getElementById("registerSection").classList.remove("hidden");
+
     setTab("register");
+
     window.scrollTo({top:0, behavior:"smooth"});
+
 });
 
-// FORGOT PASSWORD
+// FORGOT PASSWORD MODAL SYSTEM
 
-document.getElementById("forgotPasswordButton").addEventListener("click", async function() {
+const forgotPasswordModal =
+    document.getElementById("forgotPasswordModal");
 
-    const button = this;
-    const emailInput = document.getElementById("loginEmail");
-    const email = emailInput.value.trim().toLowerCase();
-    const message = document.getElementById("forgotPasswordMessage");
+const forgotPasswordButton =
+    document.getElementById("forgotPasswordButton");
 
-    message.textContent = "";
-    message.style.color = "red";
+const forgotPasswordForm =
+    document.getElementById("forgotPasswordForm");
+
+const forgotPasswordEmail =
+    document.getElementById("forgotPasswordEmail");
+
+const forgotPasswordMessage =
+    document.getElementById("forgotPasswordMessage");
+
+const confirmForgotPassword =
+    document.getElementById("confirmForgotPassword");
+
+function openForgotPasswordModal() {
+
+    forgotPasswordForm.reset();
+
+    forgotPasswordMessage.textContent = "";
+    forgotPasswordMessage.style.color = "red";
+
+    confirmForgotPassword.disabled = false;
+    confirmForgotPassword.textContent = "Confirm";
+
+    forgotPasswordModal.classList.remove("hidden");
+
+    // Copy email from login form if already entered
+
+    const loginEmail =
+        document.getElementById("loginEmail").value.trim();
+
+    if (loginEmail) {
+        forgotPasswordEmail.value = loginEmail;
+    }
+
+    setTimeout(function() {
+        forgotPasswordEmail.focus();
+    }, 150);
+
+}
+
+function closeForgotPasswordModal() {
+
+    // Do not close while request is processing
+
+    if (confirmForgotPassword.disabled) return;
+
+    forgotPasswordModal.classList.add("hidden");
+
+    forgotPasswordForm.reset();
+
+    forgotPasswordMessage.textContent = "";
+
+    confirmForgotPassword.textContent = "Confirm";
+
+}
+
+// OPEN MODAL
+
+forgotPasswordButton.addEventListener("click", function() {
+
+    openForgotPasswordModal();
+
+});
+
+// CLOSE BUTTON
+
+document.getElementById("closeForgotModal")
+.addEventListener("click", closeForgotPasswordModal);
+
+// CANCEL BUTTON
+
+document.getElementById("cancelForgotPassword")
+.addEventListener("click", closeForgotPasswordModal);
+
+// CLICK OUTSIDE TO CLOSE
+
+forgotPasswordModal.addEventListener("click", function(event) {
+
+    if (event.target === forgotPasswordModal) {
+        closeForgotPasswordModal();
+    }
+
+});
+
+// SEND PASSWORD RESET REQUEST
+
+forgotPasswordForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const email = forgotPasswordEmail.value.trim().toLowerCase();
+
+    forgotPasswordMessage.textContent = "";
+    forgotPasswordMessage.style.color = "red";
 
     if (!supabaseClient) {
-        message.textContent = "Supabase configuration is missing.";
+
+        forgotPasswordMessage.textContent =
+            "Unable to connect to the server. Please try again later.";
+
         return;
     }
 
     if (!email) {
-        message.textContent = "Please enter your registered email address first.";
-        emailInput.focus();
+
+        forgotPasswordMessage.textContent =
+            "Please enter your email address.";
+
+        forgotPasswordEmail.focus();
+
         return;
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        message.textContent = "Please enter a valid email address.";
-        emailInput.focus();
+
+        forgotPasswordMessage.textContent =
+            "Please enter a valid email address.";
+
+        forgotPasswordEmail.focus();
+
         return;
     }
 
-    button.disabled = true;
-    button.textContent = "Sending Reset Link...";
+    confirmForgotPassword.disabled = true;
+    confirmForgotPassword.textContent = "Please Wait...";
 
     try {
 
-        const {error} = await supabaseClient.auth.resetPasswordForEmail(email, {
-            redirectTo: window.location.origin + "/reset-password.html"
-        });
+        const {error} =
+            await supabaseClient.auth.resetPasswordForEmail(email, {
 
-        if (error) throw error;
+                redirectTo:
+                    window.location.origin + "/reset-password.html"
 
-        message.style.color = "green";
-        message.textContent = "If an account exists with this email, a password reset link has been sent. Please check your inbox and spam folder.";
+            });
+
+        if (error) {
+            throw error;
+        }
+
+        forgotPasswordMessage.style.color = "#16803d";
+
+        forgotPasswordMessage.textContent =
+            "If an account exists with this email address, a password reset link has been sent. Please check your inbox and spam folder.";
+
+        confirmForgotPassword.textContent = "Request Submitted";
 
     } catch (error) {
 
         console.error("Password reset error:", error);
 
-        message.style.color = "red";
-        message.textContent = error.message || "Unable to send password reset link. Please try again.";
+        forgotPasswordMessage.style.color = "red";
 
-    } finally {
+        forgotPasswordMessage.textContent =
+            "Unable to process your request right now. Please try again later.";
 
-        button.disabled = false;
-        button.textContent = "Forgot Password?";
+        confirmForgotPassword.disabled = false;
+        confirmForgotPassword.textContent = "Confirm";
 
     }
+
 });
 
 // LOGIN WITH ADMIN APPROVAL CHECK
 
-document.getElementById("loginForm").addEventListener("submit", async function(event) {
+document.getElementById("loginForm")
+.addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
     const message = document.getElementById("loginMessage");
     const button = document.getElementById("loginButton");
 
     if (!supabaseClient) {
+
         message.style.color = "red";
         message.textContent = "Supabase configuration missing.";
+
         return;
     }
 
-    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const email = document.getElementById("loginEmail")
+        .value.trim().toLowerCase();
+
     const password = document.getElementById("loginPassword").value;
 
     button.disabled = true;
@@ -871,32 +1712,44 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
     message.textContent = "";
 
     try {
-        const {data, error} = await supabaseClient.auth.signInWithPassword({
-            email: email,
-            password: password
-        });
+
+        const {data, error} =
+            await supabaseClient.auth.signInWithPassword({
+
+                email: email,
+                password: password
+
+            });
 
         if (error) throw error;
 
         if (!data.session || !data.user) {
-            throw new Error("Login session could not be created. Please try again.");
+
+            throw new Error(
+                "Login session could not be created. Please try again."
+            );
+
         }
 
-        const {data: profile, error: profileError} = await supabaseClient
-            .from("profiles")
-            .select("donor_approval_status,is_restricted")
-            .eq("id", data.user.id)
-            .single();
+        const {data: profile, error: profileError} =
+            await supabaseClient
+                .from("profiles")
+                .select("donor_approval_status,is_restricted")
+                .eq("id", data.user.id)
+                .single();
 
         if (profileError || !profile) {
+
             await supabaseClient.auth.signOut();
 
             throw new Error(
                 "Your donor profile could not be found. Please contact LifeDrop administration."
             );
+
         }
 
         if (profile.is_restricted === true) {
+
             await supabaseClient.auth.signOut();
 
             button.disabled = false;
@@ -913,6 +1766,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
         const approvalStatus = profile.donor_approval_status;
 
         if (approvalStatus === "Pending") {
+
             await supabaseClient.auth.signOut();
 
             button.disabled = false;
@@ -927,6 +1781,7 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
         }
 
         if (approvalStatus === "Rejected") {
+
             await supabaseClient.auth.signOut();
 
             button.disabled = false;
@@ -941,13 +1796,18 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
         }
 
         if (approvalStatus === "Approved") {
+
             message.style.color = "green";
-            message.textContent = "Login successful! Redirecting to your dashboard...";
+
+            message.textContent =
+                "Login successful! Redirecting to your dashboard...";
 
             button.textContent = "Login Successful";
 
             setTimeout(function() {
+
                 window.location.href = "member-dashboard.html";
+
             }, 800);
 
             return;
@@ -964,97 +1824,173 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
         );
 
     } catch (error) {
+
         message.style.color = "red";
+
         message.textContent = error.message || "Login failed.";
 
         button.disabled = false;
         button.textContent = "Login to Account";
+
     }
+
 });
 
 // BLOOD BACKGROUND ANIMATION
 
 (function() {
+
     const cv = document.getElementById("bloodCanvas");
     const g = cv.getContext("2d");
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const still =
+        matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let W, H, drips = [], drops = [], sp = [], rip = [], pool = 26, t = 0;
+
     const R = (a, b) => a + Math.random() * b;
 
     function resize() {
+
         const d = Math.min(devicePixelRatio || 1, 2);
+
         W = innerWidth;
         H = innerHeight;
 
         cv.width = W * d;
         cv.height = H * d;
+
         g.setTransform(d, 0, 0, d, 0, 0);
 
         const n = Math.max(6, Math.round(W / 120));
+
         drips = [];
 
         for (let i = 0; i < n; i++) {
+
             drips.push({
+
                 x:(i + .5) * W / n + R(-25, 50),
                 len:R(0, 30),
                 max:R(45, 110),
                 w:R(6, 7),
                 v:R(.25, .45),
                 wait:R(0, 120)
+
             });
+
         }
+
     }
 
     function tear(x, y, s) {
+
         g.beginPath();
+
         g.moveTo(x + s, y);
+
         g.arc(x, y, s, 0, Math.PI, false);
-        g.quadraticCurveTo(x - s * .2, y - s * 1.2, x, y - s * 2.7);
-        g.quadraticCurveTo(x + s * .2, y - s * 1.2, x + s, y);
+
+        g.quadraticCurveTo(
+            x - s * .2,
+            y - s * 1.2,
+            x,
+            y - s * 2.7
+        );
+
+        g.quadraticCurveTo(
+            x + s * .2,
+            y - s * 1.2,
+            x + s,
+            y
+        );
+
         g.fill();
+
     }
 
     function spawnDrop(x, y, s) {
-        drops.push({x:x, y:y, s:s || R(3, 5), v:R(1, 2), a:R(.55, .4)});
+
+        drops.push({
+            x:x,
+            y:y,
+            s:s || R(3, 5),
+            v:R(1, 2),
+            a:R(.55, .4)
+        });
+
     }
 
     function frame() {
+
         t++;
+
         g.clearRect(0, 0, W, H);
 
         const band = g.createLinearGradient(0, 0, 0, 20);
+
         band.addColorStop(0, "#5c0009");
         band.addColorStop(1, "#b3101c");
+
         g.fillStyle = band;
         g.fillRect(0, 0, W, 14);
 
         g.fillStyle = "#b3101c";
 
         drips.forEach(d => {
+
             if (d.wait > 0) {
+
                 d.wait--;
+
             } else {
+
                 d.len += d.v;
                 d.v += .0045;
 
                 if (d.len >= d.max) {
+
                     spawnDrop(d.x, d.len + d.w * .6, d.w * .55);
+
                     d.len = 6;
                     d.v = R(.25, .2);
                     d.max = R(45, 110);
                     d.wait = R(60, 260);
+
                 }
+
             }
 
             g.beginPath();
-            g.rect(d.x - d.w * .38, 0, d.w * .76, d.len);
-            g.arc(d.x, d.len, d.w * .55, 0, Math.PI * 2);
+
+            g.rect(
+                d.x - d.w * .38,
+                0,
+                d.w * .76,
+                d.len
+            );
+
+            g.arc(
+                d.x,
+                d.len,
+                d.w * .55,
+                0,
+                Math.PI * 2
+            );
+
             g.fill();
 
             g.fillStyle = "#ff6b74aa";
-            g.fillRect(d.x - d.w * .2, 2, 2, Math.max(0, d.len - 4));
+
+            g.fillRect(
+                d.x - d.w * .2,
+                2,
+                2,
+                Math.max(0, d.len - 4)
+            );
+
             g.fillStyle = "#b3101c";
+
         });
 
         if (!still && Math.random() < .035) {
@@ -1062,40 +1998,65 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
         }
 
         for (let i = drops.length - 1; i >= 0; i--) {
+
             const d = drops[i];
 
             d.v += .13;
             d.y += d.v;
 
-            g.fillStyle = "rgba(190,12,26," + d.a + ")";
+            g.fillStyle =
+                "rgba(190,12,26," + d.a + ")";
+
             tear(d.x, d.y, d.s);
 
             g.fillStyle = "rgba(255,255,255,.28)";
+
             g.beginPath();
-            g.arc(d.x - d.s * .35, d.y - d.s * .2, d.s * .22, 0, Math.PI * 2);
+
+            g.arc(
+                d.x - d.s * .35,
+                d.y - d.s * .2,
+                d.s * .22,
+                0,
+                Math.PI * 2
+            );
+
             g.fill();
 
             if (d.y > H - pool) {
-                rip.push({x:d.x, r:2, a:.7});
+
+                rip.push({
+                    x:d.x,
+                    r:2,
+                    a:.7
+                });
 
                 for (let k = 0; k < 5; k++) {
+
                     sp.push({
+
                         x:d.x,
                         y:H - pool,
                         vx:R(-1.8, 3.6),
                         vy:-R(1.5, 3),
                         s:R(1, 1.6)
+
                     });
+
                 }
 
                 pool = Math.min(pool + .35, 48);
+
                 drops.splice(i, 1);
+
             }
+
         }
 
         g.fillStyle = "#c4101d";
 
         for (let i = sp.length - 1; i >= 0; i--) {
+
             const p = sp[i];
 
             p.vy += .18;
@@ -1103,31 +2064,50 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
             p.y += p.vy;
 
             g.beginPath();
-            g.arc(p.x, p.y, p.s, 0, Math.PI * 2);
+
+            g.arc(
+                p.x,
+                p.y,
+                p.s,
+                0,
+                Math.PI * 2
+            );
+
             g.fill();
 
             if (p.y > H - pool + 4) {
                 sp.splice(i, 1);
             }
+
         }
 
         pool = Math.max(26, pool - .01);
 
         g.beginPath();
+
         g.moveTo(0, H);
 
         for (let x = 0; x <= W; x += 10) {
+
             g.lineTo(
                 x,
-                H - pool + Math.sin(x * .012 + t * .03) * 4 +
+                H - pool +
+                Math.sin(x * .012 + t * .03) * 4 +
                 Math.sin(x * .027 - t * .045) * 2.5
             );
+
         }
 
         g.lineTo(W, H);
         g.closePath();
 
-        const pg = g.createLinearGradient(0, H - pool - 8, 0, H);
+        const pg = g.createLinearGradient(
+            0,
+            H - pool - 8,
+            0,
+            H
+        );
+
         pg.addColorStop(0, "#c4101d");
         pg.addColorStop(1, "#4d0008");
 
@@ -1135,39 +2115,63 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
         g.fill();
 
         for (let i = rip.length - 1; i >= 0; i--) {
+
             const r = rip[i];
 
             r.r += 1.4;
             r.a -= .02;
 
             if (r.a <= 0) {
+
                 rip.splice(i, 1);
                 continue;
+
             }
 
-            g.strokeStyle = "rgba(255,120,128," + r.a + ")";
+            g.strokeStyle =
+                "rgba(255,120,128," + r.a + ")";
+
             g.lineWidth = 1.5;
+
             g.beginPath();
-            g.ellipse(r.x, H - pool + 2, r.r, r.r * .22, 0, 0, Math.PI * 2);
+
+            g.ellipse(
+                r.x,
+                H - pool + 2,
+                r.r,
+                r.r * .22,
+                0,
+                0,
+                Math.PI * 2
+            );
+
             g.stroke();
+
         }
 
         if (!still) {
             requestAnimationFrame(frame);
         }
+
     }
 
     addEventListener("resize", resize);
+
     resize();
 
     if (still) {
+
         drips.forEach(d => {
+
             d.wait = 0;
             d.len = d.max * .6;
+
         });
+
     }
 
     frame();
+
 })();
 
 </script>
