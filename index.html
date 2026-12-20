@@ -172,29 +172,55 @@ nav a:hover{color:var(--crimson);}
 .art-chip strong{display:block;font-size:13px;font-weight:700;line-height:1.3;}
 .art-chip span{display:block;color:var(--muted);font-size:12px;line-height:1.3;}
 
-/* HERO BACKGROUND ANIMATION */
+/* HERO BACKGROUND ANIMATION (realistic) */
 .hero .wrap{position:relative;z-index:1;}
 .hero-bg{
-    position:absolute;left:0;right:0;bottom:0;height:100%;
-    z-index:0;pointer-events:none;opacity:.55;
-    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 35%,#000 100%);
-    mask-image:linear-gradient(to bottom,transparent 0%,#000 35%,#000 100%);
+    position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.6;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 30%,#000 100%);
+    mask-image:linear-gradient(to bottom,transparent 0%,#000 30%,#000 100%);
 }
 .hero-bg svg{width:100%;height:100%;display:block;}
-.flow-line{stroke-dasharray:6 14;animation:flowDash 1.2s linear infinite;}
-@keyframes flowDash{to{stroke-dashoffset:-40;}}
-.glow{transform-box:fill-box;transform-origin:center;animation:glowPulse 2.4s ease-in-out infinite;}
-.glow.two{animation-delay:1.2s;}
-@keyframes glowPulse{0%,100%{transform:scale(.92);opacity:.55;}50%{transform:scale(1.08);opacity:1;}}
-.bag-fill{transform-box:fill-box;transform-origin:50% 100%;animation:bagFill 9s ease-in-out infinite alternate;}
-@keyframes bagFill{from{transform:scaleY(.3);}to{transform:scaleY(1);}}
-.ecg{stroke-dasharray:700;stroke-dashoffset:700;animation:ecgDraw 3s linear infinite;}
-@keyframes ecgDraw{to{stroke-dashoffset:0;}}
-.spark{opacity:0;animation:sparkUp 6s ease-in infinite;}
-.spark.s2{animation-delay:2s;}
-.spark.s3{animation-delay:4s;}
-@keyframes sparkUp{0%{transform:translateY(0);opacity:0;}20%{opacity:.7;}100%{transform:translateY(-140px);opacity:0;}}
-@media(max-width:960px){.hero-bg{opacity:.3;}}
+
+.rv-glow{transform-box:fill-box;transform-origin:center;animation:rvGlow 3s ease-in-out infinite;}
+.rv-glow.b{animation-delay:1.5s;}
+@keyframes rvGlow{0%,100%{transform:scale(.9);opacity:.5}50%{transform:scale(1.1);opacity:1}}
+
+.rv-breath{transform-box:fill-box;transform-origin:50% 100%;animation:rvBreath 4.2s ease-in-out infinite;}
+@keyframes rvBreath{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.025)}}
+
+.rv-level{transform-box:fill-box;transform-origin:50% 100%;animation:rvFill 11s ease-in-out infinite alternate;}
+@keyframes rvFill{from{transform:scaleY(.32)}to{transform:scaleY(1)}}
+
+.rv-drip{animation:rvDrip 1.4s ease-in infinite;}
+.rv-drip.b{animation-delay:.7s;}
+@keyframes rvDrip{
+    0%{transform:translateY(0);opacity:0}
+    15%{opacity:1}
+    80%{transform:translateY(22px);opacity:1}
+    100%{transform:translateY(30px) scale(.5);opacity:0}
+}
+
+.rv-flow{stroke-dasharray:3 13;animation:rvFlow 1s linear infinite;}
+@keyframes rvFlow{to{stroke-dashoffset:-16}}
+
+.rv-ecg{stroke-dasharray:16 84;animation:rvEcg 2.4s linear infinite;}
+@keyframes rvEcg{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+
+.rv-heart{transform-box:fill-box;transform-origin:center;animation:rvHeart 2.4s ease-in-out infinite;}
+@keyframes rvHeart{
+    0%,100%{transform:scale(1)}
+    10%{transform:scale(1.18)}
+    20%{transform:scale(1)}
+    30%{transform:scale(1.1)}
+    40%{transform:scale(1)}
+}
+
+.rv-spark{opacity:0;animation:rvSpark 6s ease-in infinite;}
+.rv-spark.b{animation-delay:2s;}
+.rv-spark.c{animation-delay:4s;}
+@keyframes rvSpark{0%{transform:translateY(0);opacity:0}20%{opacity:.7}100%{transform:translateY(-120px);opacity:0}}
+
+@media(max-width:960px){.hero-bg{opacity:.35;}}
 
 /* STATS */
 .stats{padding:0 0 12px;}
@@ -526,72 +552,139 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
 
 <section class="hero">
 
-    <!-- HERO LIVE ANIMATION: donor → blood bag → tube → patient -->
+    <!-- HERO LIVE ANIMATION: donor → blood bag → tube → patient + monitor -->
     <div class="hero-bg" aria-hidden="true">
     <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
-            <linearGradient id="bagG" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#d3202e"/>
-                <stop offset="1" stop-color="#7a0c16"/>
+            <linearGradient id="skinG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f6d2b6"/>
+                <stop offset="1" stop-color="#e0a27f"/>
             </linearGradient>
-            <radialGradient id="glowG">
+            <linearGradient id="bagG2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e0303d"/>
+                <stop offset=".6" stop-color="#b3121f"/>
+                <stop offset="1" stop-color="#6e0a13"/>
+            </linearGradient>
+            <radialGradient id="glowG2">
                 <stop offset="0" stop-color="#ff6b75" stop-opacity=".35"/>
                 <stop offset="1" stop-color="#ff6b75" stop-opacity="0"/>
             </radialGradient>
+            <radialGradient id="cellG" cx=".35" cy=".35" r=".7">
+                <stop offset="0" stop-color="#ff7a85"/>
+                <stop offset=".6" stop-color="#c81d2b"/>
+                <stop offset="1" stop-color="#7a0c16"/>
+            </radialGradient>
+            <clipPath id="bagClip"><rect x="440" y="150" width="60" height="112" rx="16"/></clipPath>
         </defs>
 
+        <!-- Floor -->
+        <line x1="0" y1="470" x2="1200" y2="470" stroke="#e8eaee" stroke-width="2"/>
+
         <!-- Glows -->
-        <circle class="glow" cx="200" cy="260" r="130" fill="url(#glowG)"/>
-        <circle class="glow two" cx="1000" cy="270" r="150" fill="url(#glowG)"/>
+        <circle class="rv-glow" cx="470" cy="210" r="130" fill="url(#glowG2)"/>
+        <circle class="rv-glow b" cx="1120" cy="300" r="150" fill="url(#glowG2)"/>
 
-        <!-- Donor (seated) -->
-        <path d="M140 470 L165 330 H255 L275 470 Z" fill="#434957" opacity=".5"/>
-        <path d="M165 330 C160 270 185 228 210 224 C236 228 252 270 252 330 Z" fill="#434957"/>
-        <circle cx="210" cy="180" r="36" fill="#434957"/>
-        <path d="M238 256 L300 294 L295 308 L232 276 Z" fill="#434957"/>
-        <circle cx="300" cy="300" r="4" fill="#b3121f"/>
+        <!-- DONOR: chair + legs -->
+        <rect x="150" y="372" width="130" height="14" rx="6" fill="#9aa1ae"/>
+        <rect x="168" y="386" width="22" height="84" rx="6" fill="#343a46"/>
+        <rect x="240" y="386" width="22" height="84" rx="6" fill="#343a46"/>
+        <rect x="160" y="470" width="40" height="6" rx="3" fill="#5a616e"/>
+        <rect x="232" y="470" width="40" height="6" rx="3" fill="#5a616e"/>
 
-        <!-- Blood bag stand -->
-        <line x1="530" y1="110" x2="670" y2="110" stroke="#b9bcc6" stroke-width="4" stroke-linecap="round"/>
-        <line x1="600" y1="110" x2="600" y2="155" stroke="#b9bcc6" stroke-width="3"/>
-        <rect x="570" y="155" width="60" height="100" rx="14" fill="#ffffff" stroke="#e6b3b8" stroke-width="2"/>
-        <rect class="bag-fill" x="572" y="157" width="56" height="96" rx="12" fill="url(#bagG)"/>
+        <!-- DONOR: torso (breathing) -->
+        <g class="rv-breath">
+            <path d="M168 372 C162 302 178 246 214 236 C250 246 264 302 260 372 Z" fill="#434957"/>
+            <path d="M190 262 C200 270 228 270 240 262" fill="none" stroke="#5a6170" stroke-width="2" stroke-linecap="round"/>
+        </g>
 
-        <!-- IV tube -->
-        <path id="tubePath" d="M300 300 C400 300 480 255 600 255 C720 255 800 300 900 300"
-              fill="none" stroke="#e9aeb4" stroke-width="5" stroke-linecap="round"/>
-        <path class="flow-line hero-drop" d="M300 300 C400 300 480 255 600 255 C720 255 800 300 900 300"
-              fill="none" stroke="#ff6b75" stroke-width="2" stroke-linecap="round"/>
+        <!-- DONOR: neck + head + hair -->
+        <rect x="203" y="206" width="20" height="26" rx="6" fill="url(#skinG)"/>
+        <circle cx="214" cy="184" r="30" fill="url(#skinG)"/>
+        <path d="M184 180 C182 150 246 146 246 180 C238 164 200 160 184 180 Z" fill="#1d2028"/>
+        <circle cx="224" cy="186" r="2" fill="#4a2c20"/>
 
-        <!-- Moving blood drops -->
-        <circle class="hero-drop" r="6" fill="#d3202e">
-            <animateMotion dur="4.2s" repeatCount="indefinite" begin="0s"><mpath href="#tubePath"/></animateMotion>
-        </circle>
-        <circle class="hero-drop" r="6" fill="#d3202e">
-            <animateMotion dur="4.2s" repeatCount="indefinite" begin="1.4s"><mpath href="#tubePath"/></animateMotion>
-        </circle>
-        <circle class="hero-drop" r="6" fill="#d3202e">
-            <animateMotion dur="4.2s" repeatCount="indefinite" begin="2.8s"><mpath href="#tubePath"/></animateMotion>
-        </circle>
+        <!-- DONOR: arm (sleeve + forearm + hand) -->
+        <path d="M250 252 L290 318" stroke="#434957" stroke-width="24" stroke-linecap="round"/>
+        <path d="M292 320 L340 304" stroke="#e8b08a" stroke-width="14" stroke-linecap="round"/>
+        <ellipse cx="352" cy="298" rx="14" ry="9" transform="rotate(-18 352 298)" fill="#e8b08a"/>
+        <rect x="280" y="306" width="18" height="10" rx="3" fill="#ffffff" transform="rotate(-30 289 311)"/>
+        <circle cx="326" cy="304" r="3" fill="#b3121f"/>
 
-        <!-- Patient (lying on bed) -->
-        <rect x="830" y="330" width="340" height="26" rx="10" fill="#cfd3db"/>
-        <rect x="860" y="282" width="160" height="48" rx="20" fill="#cfd3db"/>
-        <rect x="1020" y="290" width="40" height="36" rx="14" fill="#f5f6f8"/>
-        <circle cx="1078" cy="292" r="30" fill="#434957"/>
-        <path d="M870 300 L905 300" stroke="#434957" stroke-width="10" stroke-linecap="round"/>
-        <circle cx="905" cy="300" r="5" fill="#434957"/>
+        <!-- TUBE 1: donor -> bag -->
+        <path id="tubeIn" d="M344 302 C390 300 420 262 446 250" fill="none" stroke="#e9aeb4" stroke-width="4" stroke-linecap="round"/>
+        <path class="rv-flow" d="M344 302 C390 300 420 262 446 250" fill="none" stroke="#ff8a93" stroke-width="2" stroke-linecap="round"/>
 
-        <!-- Heartbeat line -->
-        <path class="ecg" d="M60 430 H150 L170 400 L185 450 L200 418 L215 430 H300"
-              fill="none" stroke="#b3121f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path class="ecg" d="M900 440 H980 L995 415 L1010 455 L1025 425 L1040 440 H1140"
-              fill="none" stroke="#b3121f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:.6s"/>
+        <!-- BLOOD BAG STAND -->
+        <line x1="440" y1="110" x2="500" y2="110" stroke="#b9bcc6" stroke-width="4" stroke-linecap="round"/>
+        <line x1="470" y1="110" x2="470" y2="150" stroke="#b9bcc6" stroke-width="3"/>
+        <line x1="512" y1="100" x2="512" y2="466" stroke="#b9bcc6" stroke-width="5" stroke-linecap="round"/>
+        <rect x="490" y="464" width="60" height="8" rx="4" fill="#b9bcc6"/>
+
+        <!-- Bag: glass outline + blood level -->
+        <rect x="440" y="150" width="60" height="112" rx="16" fill="#ffffff" fill-opacity=".35" stroke="#e6b3b8" stroke-width="2"/>
+        <g clip-path="url(#bagClip)">
+            <rect class="rv-level" x="440" y="150" width="60" height="112" fill="url(#bagG2)"/>
+        </g>
+        <rect x="446" y="158" width="6" height="96" rx="3" fill="#ffffff" fill-opacity=".35"/>
+        <rect x="490" y="150" width="8" height="112" rx="4" fill="#ffffff" fill-opacity=".15"/>
+
+        <!-- Drip chamber -->
+        <rect x="466" y="264" width="8" height="22" rx="3" fill="#f5f6f8" stroke="#cfd3db" stroke-width="1.5"/>
+        <circle class="rv-drip" cx="470" cy="278" r="3.5" fill="#d3202e"/>
+        <circle class="rv-drip b" cx="470" cy="278" r="3.5" fill="#d3202e"/>
+
+        <!-- TUBE 2: bag -> patient -->
+        <path id="tubeOut" d="M470 288 C470 330 500 332 540 332 C640 332 700 340 790 338" fill="none" stroke="#e9aeb4" stroke-width="4" stroke-linecap="round"/>
+        <path class="rv-flow" d="M470 288 C470 330 500 332 540 332 C640 332 700 340 790 338" fill="none" stroke="#ff8a93" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- Blood cells moving: donor -> bag -->
+        <circle r="5" fill="url(#cellG)"><animateMotion dur="3.6s" repeatCount="indefinite" begin="0s"><mpath href="#tubeIn"/></animateMotion></circle>
+        <circle r="5" fill="url(#cellG)"><animateMotion dur="3.6s" repeatCount="indefinite" begin="1.2s"><mpath href="#tubeIn"/></animateMotion></circle>
+        <circle r="5" fill="url(#cellG)"><animateMotion dur="3.6s" repeatCount="indefinite" begin="2.4s"><mpath href="#tubeIn"/></animateMotion></circle>
+
+        <!-- Blood cells moving: bag -> patient -->
+        <circle r="5" fill="url(#cellG)"><animateMotion dur="4.8s" repeatCount="indefinite" begin="0s"><mpath href="#tubeOut"/></animateMotion></circle>
+        <circle r="5" fill="url(#cellG)"><animateMotion dur="4.8s" repeatCount="indefinite" begin="1.6s"><mpath href="#tubeOut"/></animateMotion></circle>
+        <circle r="5" fill="url(#cellG)"><animateMotion dur="4.8s" repeatCount="indefinite" begin="3.2s"><mpath href="#tubeOut"/></animateMotion></circle>
+
+        <!-- PATIENT: bed -->
+        <rect x="740" y="340" width="420" height="34" rx="12" fill="#e8ecf2"/>
+        <rect x="730" y="372" width="440" height="16" rx="6" fill="#b9c0cc"/>
+        <rect x="750" y="388" width="10" height="82" rx="4" fill="#9aa1ae"/>
+        <rect x="1150" y="388" width="10" height="82" rx="4" fill="#9aa1ae"/>
+
+        <!-- PATIENT: pillow -->
+        <rect x="1118" y="300" width="56" height="34" rx="14" fill="#ffffff"/>
+
+        <!-- PATIENT: blanket (breathing) -->
+        <g class="rv-breath">
+            <rect x="852" y="316" width="258" height="26" rx="12" fill="#cfe0f0"/>
+        </g>
+
+        <!-- PATIENT: head + hair -->
+        <circle cx="1142" cy="290" r="24" fill="url(#skinG)"/>
+        <path d="M1118 284 C1118 258 1164 256 1166 284 C1158 272 1130 270 1118 284 Z" fill="#3a2a22"/>
+
+        <!-- PATIENT: arm + hand + cannula -->
+        <path d="M852 330 L802 338" stroke="#e8b08a" stroke-width="15" stroke-linecap="round"/>
+        <ellipse cx="792" cy="339" rx="12" ry="8" fill="#e8b08a"/>
+        <rect x="812" y="330" width="14" height="10" rx="3" fill="#ffffff"/>
+        <circle cx="800" cy="338" r="2.5" fill="#b3121f"/>
+
+        <!-- HEART MONITOR -->
+        <rect x="900" y="56" width="256" height="126" rx="14" fill="#0f1117" fill-opacity=".92"/>
+        <rect x="900" y="56" width="256" height="126" rx="14" fill="none" stroke="#2a2f3a" stroke-width="2"/>
+        <text x="916" y="82" fill="#8f95a4" font-size="11" font-family="Manrope,Arial,sans-serif" font-weight="700">HR · BPM</text>
+        <path class="rv-heart" d="M1098 70 C1098 64 1104 62 1107 66 C1110 62 1116 64 1116 70 C1116 76 1107 82 1107 82 C1107 82 1098 76 1098 70 Z" fill="#ff5a66"/>
+        <text x="1040" y="100" fill="#ff5a66" font-size="30" font-family="Sora,Arial,sans-serif" font-weight="600" text-anchor="end">76</text>
+        <path class="rv-ecg" pathLength="100" d="M916 150 H972 L980 128 L990 168 L998 110 L1008 150 H1080 L1088 143 L1096 150 H1140"
+              fill="none" stroke="#ff5a66" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="1024" y="176" width="12" height="30" rx="3" fill="#6b7280"/>
 
         <!-- Floating sparks -->
-        <circle class="spark" cx="260" cy="420" r="4" fill="#ff6b75"/>
-        <circle class="spark s2" cx="640" cy="400" r="3" fill="#ff6b75"/>
-        <circle class="spark s3" cx="1120" cy="380" r="4" fill="#ff6b75"/>
+        <circle class="rv-spark" cx="300" cy="430" r="3.5" fill="#ff6b75"/>
+        <circle class="rv-spark b" cx="640" cy="410" r="3" fill="#ff6b75"/>
+        <circle class="rv-spark c" cx="1080" cy="420" r="3.5" fill="#ff6b75"/>
     </svg>
     </div>
 
