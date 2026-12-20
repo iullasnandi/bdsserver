@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,172 +7,257 @@
 <title>Admin Dashboard | LifeDrop</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
-    --red:#cf2028;
-    --red-dark:#a9151d;
-    --red-light:#fff1f2;
-    --ink:#20232d;
-    --muted:#858b99;
-    --line:#eceef2;
-    --surface:#fff;
-    --background:#f6f7f9;
-    --green:#168451;
-    --green-bg:#eaf7f0;
-    --orange:#a86d12;
-    --orange-bg:#fff5e5;
-    --sidebar:#20232d;
-    --sidebar-muted:#a8adba;
-    --shadow:0 4px 18px rgba(24,30,45,.035);
+    --crimson:#b3121f;
+    --crimson-deep:#7d0d17;
+    --crimson-soft:#fdeef0;
+    --crimson-line:#f4cdd1;
+
+    --ink:#171a22;
+    --ink-2:#444a58;
+    --muted:#7b8190;
+    --faint:#a3a8b5;
+
+    --bg:#f3f4f7;
+    --surface:#ffffff;
+    --line:#e7e9ee;
+    --line-soft:#f0f1f5;
+
+    --green:#12805a;
+    --green-bg:#e6f5ee;
+    --amber:#9a640c;
+    --amber-bg:#fdf2dc;
+    --slate:#5b6272;
+    --slate-bg:#eceef3;
+
+    --side:#14161d;
+    --side-2:#1d2029;
+    --side-text:#9ca2b1;
+
+    --shadow-sm:0 1px 2px rgba(20,22,29,.04);
+    --shadow-md:0 10px 30px -12px rgba(20,22,29,.18);
+    --shadow-lg:0 30px 80px -20px rgba(20,22,29,.35);
+
+    --font-body:'Manrope','Segoe UI',Arial,sans-serif;
+    --font-display:'Sora','Manrope','Segoe UI',Arial,sans-serif;
 }
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'DM Sans',Arial,sans-serif;
-}
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{-webkit-text-size-adjust:100%;}
 
 body{
-    background:var(--background);
+    font-family:var(--font-body);
+    background:var(--bg);
     color:var(--ink);
     min-height:100vh;
+    font-size:14px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
 }
 
-button,input,select,textarea{font:inherit;}
+button,input,select,textarea{font:inherit;color:inherit;}
 button{cursor:pointer;}
 button:disabled{opacity:.55;cursor:not-allowed;}
 .hidden{display:none!important;}
 
-/* ACCESS SCREENS */
+:focus-visible{
+    outline:2px solid var(--crimson);
+    outline-offset:2px;
+}
+
+svg.i{
+    width:18px;
+    height:18px;
+    flex-shrink:0;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+/* ---------- ACCESS SCREENS ---------- */
 
 .center-screen{
     min-height:100vh;
     display:flex;
     justify-content:center;
     align-items:center;
-    padding:22px;
+    padding:24px;
     text-align:center;
+    background:
+        radial-gradient(700px 360px at 50% -10%,#fbe3e5 0%,transparent 70%),
+        var(--bg);
 }
 
 .center-card{
     width:100%;
-    max-width:420px;
-    padding:38px 30px;
-    background:white;
+    max-width:410px;
+    padding:40px 34px 36px;
+    background:var(--surface);
     border:1px solid var(--line);
-    border-radius:16px;
-    box-shadow:var(--shadow);
+    border-radius:20px;
+    box-shadow:var(--shadow-md);
 }
 
-.center-brand{
-    font-family:'Outfit',sans-serif;
-    font-size:25px;
-    font-weight:800;
-    margin-bottom:25px;
+.logo{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--font-display);
+    font-size:22px;
+    font-weight:700;
+    letter-spacing:-.5px;
 }
 
-.center-brand span{color:var(--red);}
+.logo-mark{
+    width:32px;
+    height:32px;
+    display:grid;
+    place-items:center;
+    border-radius:10px;
+    background:linear-gradient(145deg,#d3202e,#8e0f1a);
+    color:#fff;
+    box-shadow:0 6px 14px -6px rgba(179,18,31,.7);
+}
+
+.logo-mark svg{width:17px;height:17px;fill:currentColor;stroke:none;}
+
+.center-card .logo{margin-bottom:28px;}
 
 .center-card h2{
-    font-family:'Outfit',sans-serif;
-    font-size:22px;
-    margin-bottom:10px;
+    font-family:var(--font-display);
+    font-size:20px;
+    font-weight:600;
+    letter-spacing:-.3px;
+    margin-bottom:8px;
 }
 
 .center-card p{
     color:var(--muted);
-    font-size:13px;
+    font-size:13.5px;
     line-height:1.7;
 }
 
 .center-card button{
-    margin-top:22px;
-    padding:12px 22px;
+    margin-top:24px;
+    padding:12px 24px;
     border:0;
-    border-radius:8px;
-    color:white;
-    background:var(--red);
+    border-radius:10px;
+    color:#fff;
+    background:var(--crimson);
     font-weight:700;
+    transition:background .2s;
 }
 
-/* LAYOUT */
+.center-card button:hover{background:var(--crimson-deep);}
+
+.spinner{
+    width:26px;
+    height:26px;
+    margin:0 auto 20px;
+    border:3px solid var(--crimson-line);
+    border-top-color:var(--crimson);
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+}
+
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ---------- LAYOUT ---------- */
 
 .layout{min-height:100vh;}
 
 .sidebar{
-    width:250px;
+    width:256px;
     position:fixed;
     inset:0 auto 0 0;
     z-index:40;
-    background:var(--sidebar);
-    color:white;
-    padding:27px 17px 18px;
     display:flex;
     flex-direction:column;
+    padding:26px 16px 18px;
+    background:var(--side);
+    color:#fff;
     transition:transform .25s ease;
 }
 
-.brand{
-    padding:0 12px 35px;
-    font-family:'Outfit',sans-serif;
-    font-size:25px;
-    font-weight:800;
-    letter-spacing:-.8px;
+.sidebar .logo{
+    color:#fff;
+    padding:0 10px 30px;
 }
 
-.brand span{color:#ff7278;}
-
-.sidebar-label{
-    color:#7f8594;
-    padding:0 12px 12px;
-    font-size:10px;
-    font-weight:800;
-    letter-spacing:1.6px;
+.side-label{
+    padding:0 12px 10px;
+    color:#6c7282;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.2px;
 }
 
 .nav-link{
+    position:relative;
     width:100%;
     display:flex;
     align-items:center;
-    gap:13px;
-    padding:13px 14px;
-    margin-bottom:5px;
+    gap:12px;
+    padding:11px 12px;
+    margin-bottom:4px;
     border:0;
-    border-radius:8px;
-    color:var(--sidebar-muted);
+    border-radius:10px;
+    color:var(--side-text);
     background:transparent;
-    font-size:13px;
+    font-size:13.5px;
     font-weight:600;
     text-align:left;
-    transition:.2s;
+    transition:background .18s,color .18s;
 }
 
-.nav-link:hover{color:white;background:#ffffff0d;}
-.nav-link.active{background:var(--red);color:white;}
+.nav-link:hover{color:#fff;background:var(--side-2);}
 
-.nav-symbol{
-    width:19px;
-    height:19px;
-    display:grid;
-    place-items:center;
-    font-size:16px;
+.nav-link.active{
+    color:#fff;
+    background:var(--side-2);
+}
+
+.nav-link.active::before{
+    content:"";
+    position:absolute;
+    left:-16px;
+    top:9px;
+    bottom:9px;
+    width:4px;
+    border-radius:0 4px 4px 0;
+    background:#e5333f;
+}
+
+.nav-link.active svg.i{color:#ff6b75;}
+
+.nav-link .badge{margin-left:auto;}
+
+.sidebar .badge.orange{
+    color:#ffd48a;
+    background:rgba(255,200,110,.14);
 }
 
 .sidebar-bottom{margin-top:auto;}
+
 .sidebar-divider{
     height:1px;
-    background:#ffffff17;
-    margin:16px 0;
+    margin:14px 0;
+    background:#ffffff14;
 }
 
 .admin-mini{
     display:flex;
     align-items:center;
     gap:11px;
-    padding:13px 10px 3px;
+    padding:6px 8px 0;
 }
 
 .admin-avatar{
@@ -182,27 +266,31 @@ button:disabled{opacity:.55;cursor:not-allowed;}
     flex-shrink:0;
     display:grid;
     place-items:center;
-    border-radius:50%;
-    background:#343946;
-    color:white;
-    font-size:13px;
+    border-radius:12px;
+    background:var(--side-2);
+    border:1px solid #ffffff14;
+    color:#fff;
+    font-size:12px;
     font-weight:800;
 }
 
-.admin-mini strong{display:block;font-size:12px;}
-.admin-mini small{
-    display:block;
-    margin-top:4px;
-    color:#9ca2af;
-    font-size:10px;
+.admin-mini strong{display:block;font-size:13px;font-weight:700;}
+.admin-mini small{display:block;margin-top:2px;color:#7f8595;font-size:11.5px;}
+
+.scrim{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:30;
+    background:rgba(14,16,22,.5);
 }
 
-/* MAIN */
+/* ---------- MAIN ---------- */
 
-.main{margin-left:250px;min-height:100vh;}
+.main{margin-left:256px;min-height:100vh;}
 
 .topbar{
-    height:72px;
+    height:70px;
     position:sticky;
     top:0;
     z-index:20;
@@ -210,114 +298,194 @@ button:disabled{opacity:.55;cursor:not-allowed;}
     align-items:center;
     justify-content:space-between;
     gap:15px;
-    padding:0 32px;
-    background:white;
+    padding:0 36px;
+    background:rgba(255,255,255,.86);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
     border-bottom:1px solid var(--line);
 }
 
-.topbar-left{display:flex;align-items:center;gap:13px;}
+.topbar-left{display:flex;align-items:center;gap:12px;}
 
 .topbar h2{
-    font-family:'Outfit',sans-serif;
-    font-size:19px;
-    font-weight:700;
+    font-family:var(--font-display);
+    font-size:17px;
+    font-weight:600;
+    letter-spacing:-.3px;
 }
 
-.topbar-right{display:flex;align-items:center;gap:15px;}
-.admin-email{color:var(--muted);font-size:12px;}
+.topbar-right{display:flex;align-items:center;gap:14px;}
+
+.admin-email{
+    padding:7px 12px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:var(--bg);
+    color:var(--ink-2);
+    font-size:12.5px;
+    font-weight:600;
+}
 
 .logout-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
     padding:9px 14px;
-    border:1px solid #f1dadd;
-    border-radius:7px;
-    background:var(--red-light);
-    color:var(--red);
-    font-size:12px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:#fff;
+    color:var(--ink);
+    font-size:12.5px;
     font-weight:700;
+    transition:border-color .2s,color .2s,background .2s;
 }
+
+.logout-btn svg.i{width:16px;height:16px;}
+.logout-btn:hover{border-color:var(--crimson-line);color:var(--crimson);background:var(--crimson-soft);}
 
 .mobile-menu{
     display:none;
-    width:38px;
-    height:38px;
+    width:40px;
+    height:40px;
+    place-items:center;
     border:1px solid var(--line);
-    border-radius:8px;
-    background:white;
-    color:var(--ink);
-    font-size:19px;
+    border-radius:10px;
+    background:#fff;
 }
 
 .content{
     width:100%;
-    max-width:1550px;
-    padding:29px 32px 45px;
+    max-width:1560px;
     margin:auto;
+    padding:32px 36px 56px;
 }
 
 .page{display:none;}
 .page.active{display:block;}
 
-.page-heading{margin-bottom:23px;}
+.page-heading{margin-bottom:24px;}
+
 .page-heading h1{
-    font-family:'Outfit',sans-serif;
-    font-size:25px;
+    font-family:var(--font-display);
+    font-size:26px;
+    font-weight:700;
+    letter-spacing:-.7px;
     margin-bottom:6px;
 }
+
 .page-heading p{
+    max-width:620px;
     color:var(--muted);
-    font-size:13px;
-    line-height:1.6;
+    font-size:14px;
+    line-height:1.65;
 }
 
-/* OVERVIEW */
+/* ---------- OVERVIEW HERO ---------- */
 
 .welcome{
+    position:relative;
+    overflow:hidden;
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:20px;
-    padding:27px 30px;
+    gap:24px;
+    padding:34px 38px;
     margin-bottom:22px;
-    border-radius:12px;
-    color:white;
-    background:linear-gradient(110deg,#c91d27,#a5151d);
+    border-radius:20px;
+    color:#fff;
+    background:var(--crimson-deep);
+    isolation:isolate;
+}
+
+.welcome::before{
+    content:"";
+    position:absolute;
+    right:-60px;
+    top:-90px;
+    width:420px;
+    height:420px;
+    z-index:-1;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6s6.6 6.8 6.6 11.6a6.6 6.6 0 0 1-13.2 0C5.4 9.4 12 2.6 12 2.6z' fill='%23b3121f'/%3E%3C/svg%3E") center/contain no-repeat;
+    opacity:.75;
+}
+
+.welcome::after{
+    content:"";
+    position:absolute;
+    right:60px;
+    top:-10px;
+    width:230px;
+    height:230px;
+    z-index:-1;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.12);
 }
 
 .welcome h1{
-    font-family:'Outfit',sans-serif;
-    font-size:24px;
+    font-family:var(--font-display);
+    font-size:27px;
+    font-weight:700;
+    letter-spacing:-.8px;
     margin-bottom:8px;
 }
 
 .welcome p{
-    color:#ffe4e5;
-    font-size:13px;
+    max-width:460px;
+    color:#f6d3d6;
+    font-size:14px;
     line-height:1.7;
 }
 
-.welcome-tag{
+.welcome-action{
     flex-shrink:0;
-    padding:9px 13px;
-    border:1px solid #ffffff45;
-    border-radius:7px;
-    color:white;
-    font-size:11px;
-    font-weight:700;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:12px;
+    padding:18px 20px;
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:14px;
+    background:rgba(20,10,12,.28);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    max-width:270px;
 }
+
+.welcome-action span{
+    font-size:13px;
+    font-weight:600;
+    line-height:1.5;
+    color:#fff;
+}
+
+.welcome-action button{
+    padding:9px 15px;
+    border:0;
+    border-radius:9px;
+    background:#fff;
+    color:var(--crimson-deep);
+    font-size:12.5px;
+    font-weight:800;
+    transition:transform .15s;
+}
+
+.welcome-action button:hover{transform:translateY(-1px);}
+
+/* ---------- STATS ---------- */
 
 .stats{
     display:grid;
     grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:15px;
-    margin-bottom:23px;
+    gap:16px;
+    margin-bottom:22px;
 }
 
 .stat-card{
-    padding:20px;
-    background:white;
+    padding:20px 22px 22px;
+    background:var(--surface);
     border:1px solid var(--line);
-    border-radius:11px;
-    box-shadow:var(--shadow);
+    border-radius:16px;
+    box-shadow:var(--shadow-sm);
 }
 
 .stat-top{
@@ -325,210 +493,269 @@ button:disabled{opacity:.55;cursor:not-allowed;}
     align-items:center;
     justify-content:space-between;
     gap:10px;
-    margin-bottom:18px;
+    margin-bottom:20px;
 }
 
-.stat-title{color:var(--muted);font-size:12px;font-weight:600;}
+.stat-title{color:var(--ink-2);font-size:13px;font-weight:600;}
 
 .stat-mark{
-    width:34px;
-    height:34px;
+    width:36px;
+    height:36px;
     display:grid;
     place-items:center;
-    border-radius:8px;
-    background:var(--red-light);
-    color:var(--red);
-    font-size:16px;
-    font-weight:800;
+    border-radius:11px;
+    background:var(--crimson-soft);
+    color:var(--crimson);
 }
+
+.stat-card:nth-child(2) .stat-mark{background:var(--green-bg);color:var(--green);}
+.stat-card:nth-child(3) .stat-mark{background:var(--slate-bg);color:var(--slate);}
+.stat-card:nth-child(4) .stat-mark{background:var(--amber-bg);color:var(--amber);}
 
 .stat-card strong{
     display:block;
-    font-family:'Outfit',sans-serif;
-    font-size:28px;
-    line-height:1.2;
+    font-family:var(--font-display);
+    font-size:32px;
+    font-weight:700;
+    letter-spacing:-1.2px;
+    line-height:1.1;
 }
 
 .stat-card small{
     display:block;
-    margin-top:7px;
-    color:#9a9eaa;
-    font-size:11px;
+    margin-top:8px;
+    color:var(--muted);
+    font-size:12.5px;
 }
 
 .security-note{
     display:flex;
-    gap:12px;
-    padding:15px 17px;
+    align-items:flex-start;
+    gap:13px;
+    padding:15px 18px;
     margin-bottom:22px;
-    background:#fff8ed;
-    border:1px solid #f4e7d1;
-    border-radius:9px;
-    color:#76531f;
-    font-size:12px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-left:3px solid var(--amber);
+    border-radius:12px;
+    color:var(--ink-2);
+    font-size:13px;
     line-height:1.7;
 }
 
-.security-note strong{color:#65420d;}
+.security-note svg.i{color:var(--amber);margin-top:2px;}
+.security-note strong{color:var(--ink);}
 
-/* PANELS */
+/* ---------- PANELS & TABLES ---------- */
 
 .panel{
-    background:white;
-    border:1px solid var(--line);
-    border-radius:11px;
+    margin-bottom:22px;
     overflow:hidden;
-    margin-bottom:21px;
-    box-shadow:var(--shadow);
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:var(--shadow-sm);
 }
 
 .panel-head{
-    min-height:76px;
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:15px;
     flex-wrap:wrap;
-    padding:17px 20px;
+    gap:14px;
+    padding:20px 24px;
     border-bottom:1px solid var(--line);
 }
 
-.panel-head h3{font-family:'Outfit',sans-serif;font-size:15px;}
-.panel-head p{margin-top:5px;color:var(--muted);font-size:11px;}
-
-.panel-action{
-    padding:9px 12px;
-    border:1px solid #f1dadd;
-    border-radius:7px;
-    background:var(--red-light);
-    color:var(--red);
-    font-size:11px;
-    font-weight:700;
+.panel-head h3{
+    font-family:var(--font-display);
+    font-size:15.5px;
+    font-weight:600;
+    letter-spacing:-.3px;
 }
 
+.panel-head p{margin-top:4px;color:var(--muted);font-size:12.5px;}
+
+.panel-action{
+    padding:9px 14px;
+    border:1px solid var(--crimson-line);
+    border-radius:9px;
+    background:var(--crimson-soft);
+    color:var(--crimson);
+    font-size:12.5px;
+    font-weight:700;
+    transition:background .2s,color .2s;
+}
+
+.panel-action:hover{background:var(--crimson);color:#fff;}
+
 .table-wrap{width:100%;overflow-x:auto;}
-table{width:100%;border-collapse:collapse;min-width:720px;}
+
+table{width:100%;min-width:760px;border-collapse:collapse;}
 
 th{
-    padding:13px 16px;
+    padding:12px 20px;
     background:#fafbfc;
-    color:#858b98;
+    border-bottom:1px solid var(--line);
+    color:var(--muted);
     text-align:left;
-    font-size:10px;
-    font-weight:800;
-    letter-spacing:.65px;
-    text-transform:uppercase;
+    font-size:12px;
+    font-weight:700;
     white-space:nowrap;
 }
 
 td{
-    padding:14px 16px;
-    border-top:1px solid #f0f1f4;
-    color:#4c5260;
-    font-size:12px;
+    padding:15px 20px;
+    border-top:1px solid var(--line-soft);
+    color:var(--ink-2);
+    font-size:13px;
     vertical-align:middle;
 }
 
-tbody tr:hover{background:#fcfcfd;}
+tbody tr:first-child td{border-top:0;}
+tbody tr{transition:background .15s;}
+tbody tr:hover{background:#fafafc;}
 
 .member-cell{
-    min-width:165px;
+    min-width:190px;
     display:flex;
     align-items:center;
-    gap:10px;
+    gap:12px;
 }
 
 .avatar{
-    width:36px;
-    height:36px;
+    width:38px;
+    height:38px;
     flex-shrink:0;
-    border:1px solid #eee;
-    border-radius:50%;
+    border-radius:12px;
     object-fit:cover;
-    background:#f4f4f5;
+    background:#f1f2f5;
 }
 
 .avatar-fallback{
     display:grid;
     place-items:center;
-    color:var(--red);
-    background:var(--red-light);
-    font-weight:800;
-    font-size:13px;
+    border-radius:12px;
+    color:var(--crimson);
+    background:var(--crimson-soft);
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:14px;
 }
 
-.member-cell strong{display:block;color:var(--ink);font-size:12px;}
-.member-cell small{display:block;margin-top:4px;color:#999eaa;font-size:10px;}
+.member-cell strong{display:block;color:var(--ink);font-size:13px;font-weight:700;}
+.member-cell small{display:block;margin-top:2px;color:var(--muted);font-size:12px;}
 
 .badge{
     display:inline-flex;
     align-items:center;
-    padding:5px 8px;
-    border-radius:5px;
-    font-size:10px;
-    font-weight:800;
+    gap:6px;
+    padding:4px 10px;
+    border-radius:999px;
+    font-size:11.5px;
+    font-weight:700;
     white-space:nowrap;
+}
+
+td .badge::before,
+.detail-hero .badge::before{
+    content:"";
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:currentColor;
 }
 
 .badge.green{color:var(--green);background:var(--green-bg);}
-.badge.red{color:var(--red);background:var(--red-light);}
-.badge.orange{color:var(--orange);background:var(--orange-bg);}
-.badge.gray{color:#747987;background:#f0f1f4;}
+.badge.red{color:var(--crimson);background:var(--crimson-soft);}
+.badge.orange{color:var(--amber);background:var(--amber-bg);}
+.badge.gray{color:var(--slate);background:var(--slate-bg);}
 
 .action-btn{
-    padding:7px 10px;
+    padding:7px 12px;
+    margin-right:4px;
     border:0;
-    border-radius:6px;
-    font-size:10px;
-    font-weight:800;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:700;
     white-space:nowrap;
+    transition:filter .15s,transform .15s;
 }
 
-.view-btn{color:var(--red);background:var(--red-light);}
-.restrict-btn{color:white;background:#343844;}
+.action-btn:hover:not(:disabled){filter:brightness(.94);}
+
+.view-btn{color:var(--ink);background:var(--slate-bg);}
+.restrict-btn{color:#fff;background:var(--ink);}
 .unrestrict-btn{color:var(--green);background:var(--green-bg);}
-.approve-btn{color:white;background:var(--green);}
-.reject-btn{color:white;background:var(--red);}
+.approve-btn{color:#fff;background:var(--green);}
+.reject-btn{color:var(--crimson);background:var(--crimson-soft);}
 
 .empty{
-    padding:34px 15px;
+    padding:44px 16px;
     text-align:center;
-    color:#a0a4ae;
-    font-size:12px;
+    color:var(--faint);
+    font-size:13px;
 }
 
 .toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
 
-.toolbar input,.toolbar select{
-    min-width:145px;
-    max-width:230px;
-    height:36px;
-    padding:0 11px;
-    border:1px solid #e5e7eb;
-    border-radius:7px;
-    background:white;
-    color:#454a56;
+.toolbar input,
+.toolbar select{
+    min-width:150px;
+    max-width:250px;
+    height:38px;
+    padding:0 13px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:#fff;
+    color:var(--ink);
     outline:none;
-    font-size:11px;
+    font-size:12.5px;
+    transition:border-color .2s,box-shadow .2s;
 }
 
-.toolbar input:focus,.toolbar select:focus{border-color:var(--red);}
+.toolbar input::placeholder{color:var(--faint);}
+
+.toolbar input:focus,
+.toolbar select:focus{
+    border-color:var(--crimson);
+    box-shadow:0 0 0 3px rgba(179,18,31,.1);
+}
 
 .refresh-btn{
-    height:36px;
-    padding:0 12px;
-    border:1px solid #e5e7eb;
-    border-radius:7px;
-    background:white;
-    color:#444956;
-    font-size:11px;
+    height:38px;
+    padding:0 15px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:#fff;
+    color:var(--ink);
+    font-size:12.5px;
     font-weight:700;
+    transition:background .2s;
 }
 
-.refresh-btn:hover{background:#f8f8fa;}
-.loading-row{padding:35px;text-align:center;color:var(--muted);font-size:12px;}
+.refresh-btn:hover{background:var(--bg);}
 
-/* MODALS */
+.loading-row{padding:44px;text-align:center;color:var(--muted);font-size:13px;}
+
+.status-select{
+    width:100%;
+    height:38px;
+    padding:0 10px;
+    border:1px solid var(--line);
+    border-radius:9px;
+    background:#fff;
+    outline:none;
+    font-size:12.5px;
+    transition:border-color .2s,box-shadow .2s;
+}
+
+.status-select:focus{
+    border-color:var(--crimson);
+    box-shadow:0 0 0 3px rgba(179,18,31,.1);
+}
+
+/* ---------- MODALS ---------- */
 
 .modal-overlay{
     position:fixed;
@@ -537,8 +764,10 @@ tbody tr:hover{background:#fcfcfd;}
     display:none;
     align-items:center;
     justify-content:center;
-    padding:17px;
-    background:rgba(19,22,30,.55);
+    padding:18px;
+    background:rgba(14,16,22,.55);
+    backdrop-filter:blur(3px);
+    -webkit-backdrop-filter:blur(3px);
     overflow-y:auto;
 }
 
@@ -546,13 +775,19 @@ tbody tr:hover{background:#fcfcfd;}
 
 .modal{
     width:100%;
-    max-width:630px;
+    max-width:640px;
     max-height:92vh;
     overflow-y:auto;
-    padding:24px;
-    border-radius:13px;
-    background:white;
-    box-shadow:0 18px 60px #0002;
+    padding:26px;
+    border-radius:20px;
+    background:var(--surface);
+    box-shadow:var(--shadow-lg);
+    animation:rise .22s ease;
+}
+
+@keyframes rise{
+    from{opacity:0;transform:translateY(10px) scale(.985);}
+    to{opacity:1;transform:none;}
 }
 
 .modal-head{
@@ -560,52 +795,69 @@ tbody tr:hover{background:#fcfcfd;}
     align-items:center;
     justify-content:space-between;
     gap:12px;
-    margin-bottom:19px;
+    margin-bottom:20px;
 }
 
-.modal-head h2{font-family:'Outfit',sans-serif;font-size:19px;}
+.modal-head h2{
+    font-family:var(--font-display);
+    font-size:18px;
+    font-weight:600;
+    letter-spacing:-.4px;
+}
 
 .close-btn{
-    width:32px;
-    height:32px;
+    width:34px;
+    height:34px;
+    display:grid;
+    place-items:center;
     border:0;
-    border-radius:7px;
-    background:#f2f3f5;
-    color:#555b67;
-    font-size:21px;
+    border-radius:10px;
+    background:var(--bg);
+    color:var(--ink-2);
+    transition:background .2s;
 }
+
+.close-btn:hover{background:var(--slate-bg);}
 
 .detail-hero{
     display:flex;
     align-items:center;
-    gap:15px;
-    padding:16px;
-    margin-bottom:17px;
-    border:1px solid #f1e1e3;
-    border-radius:10px;
-    background:#fff8f8;
+    gap:16px;
+    padding:18px;
+    margin-bottom:18px;
+    border:1px solid var(--crimson-line);
+    border-radius:14px;
+    background:linear-gradient(180deg,#fff6f7,#fff);
 }
 
 .detail-avatar{
     width:68px;
     height:68px;
     flex-shrink:0;
-    border-radius:50%;
+    border-radius:18px;
     object-fit:cover;
-    border:2px solid #f0d9dc;
-    background:#f5f5f5;
+    background:#f3f3f5;
 }
 
 .detail-avatar-fallback{
     display:grid;
     place-items:center;
-    color:var(--red);
-    font-size:22px;
-    font-weight:800;
+    color:var(--crimson);
+    background:var(--crimson-soft);
+    font-family:var(--font-display);
+    font-size:24px;
+    font-weight:700;
 }
 
-.detail-hero h3{font-family:'Outfit',sans-serif;font-size:18px;margin-bottom:5px;}
-.detail-hero p{color:var(--muted);font-size:12px;}
+.detail-hero h3{
+    font-family:var(--font-display);
+    font-size:18px;
+    font-weight:600;
+    letter-spacing:-.3px;
+    margin-bottom:3px;
+}
+
+.detail-hero p{color:var(--muted);font-size:13px;}
 
 .detail-grid{
     display:grid;
@@ -615,148 +867,174 @@ tbody tr:hover{background:#fcfcfd;}
 
 .detail-item{
     min-width:0;
-    padding:12px;
+    padding:13px 14px;
     border:1px solid var(--line);
-    border-radius:8px;
+    border-radius:12px;
+    background:#fcfcfd;
 }
 
-.detail-item small{display:block;margin-bottom:6px;color:#969ba6;font-size:10px;}
+.detail-item small{display:block;margin-bottom:5px;color:var(--muted);font-size:12px;font-weight:600;}
+
 .detail-item strong{
     display:block;
     overflow-wrap:anywhere;
-    color:#343946;
-    font-size:12px;
+    color:var(--ink);
+    font-size:13px;
+    font-weight:700;
     line-height:1.5;
 }
 
-.reason-box{margin-top:17px;}
-.reason-box label{display:block;margin-bottom:7px;font-size:12px;font-weight:700;}
+.reason-box{margin-top:18px;}
+.reason-box label{display:block;margin-bottom:8px;font-size:13px;font-weight:700;}
 
 .reason-box textarea{
     width:100%;
-    min-height:75px;
+    min-height:84px;
     resize:vertical;
-    padding:11px;
-    border:1px solid #e1e3e8;
-    border-radius:7px;
+    padding:12px 13px;
+    border:1px solid var(--line);
+    border-radius:11px;
     outline:none;
-    font-size:12px;
+    font-size:13px;
+    transition:border-color .2s,box-shadow .2s;
 }
 
-.modal-actions{display:flex;gap:9px;margin-top:18px;}
-.modal-actions button{flex:1;min-height:39px;padding:9px 12px;border-radius:7px;}
+.reason-box textarea:focus{
+    border-color:var(--crimson);
+    box-shadow:0 0 0 3px rgba(179,18,31,.1);
+}
+
+.modal-actions{display:flex;gap:10px;margin-top:18px;}
+
+.modal-actions button{
+    flex:1;
+    min-height:42px;
+    padding:10px 14px;
+    margin:0;
+    border-radius:11px;
+    font-size:13px;
+}
 
 .modal-message{
     margin-top:12px;
-    color:var(--red);
-    font-size:11px;
+    color:var(--ink-2);
+    font-size:12.5px;
     line-height:1.6;
 }
 
-.status-select{
-    width:100%;
-    height:36px;
-    padding:0 9px;
-    border:1px solid #e1e3e8;
-    border-radius:7px;
-    background:white;
-    outline:none;
-    font-size:11px;
-}
+.modal-message.error{color:var(--crimson);}
 
-.status-select:focus{border-color:var(--red);}
-
-/* RESPONSIVE */
+/* ---------- RESPONSIVE ---------- */
 
 @media(max-width:1100px){
     .stats{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .welcome-action{max-width:230px;}
 }
 
-@media(max-width:760px){
+@media(max-width:860px){
     .sidebar{
         transform:translateX(-100%);
-        box-shadow:8px 0 25px #0002;
+        box-shadow:12px 0 40px rgba(0,0,0,.3);
     }
     .sidebar.open{transform:translateX(0);}
+    .sidebar.open ~ .scrim{display:block;}
     .main{margin-left:0;}
-    .mobile-menu{display:block;}
-    .topbar{height:64px;padding:0 15px;}
-    .topbar h2{font-size:16px;}
+    .mobile-menu{display:grid;}
+    .topbar{height:64px;padding:0 16px;}
     .admin-email{display:none;}
-    .content{padding:21px 14px 35px;}
-    .welcome{padding:22px;}
-    .welcome h1{font-size:20px;}
-    .page-heading h1{font-size:22px;}
-    .panel-head{align-items:flex-start;}
+    .content{padding:22px 16px 40px;}
+    .welcome{flex-direction:column;align-items:flex-start;padding:26px 24px;}
+    .welcome-action{max-width:none;width:100%;}
+    .welcome h1{font-size:23px;}
+    .panel-head{padding:18px;align-items:flex-start;}
     .toolbar{width:100%;}
     .toolbar input{flex:1;max-width:none;}
+    th,td{padding-left:16px;padding-right:16px;}
 }
 
-@media(max-width:460px){
-    .stats{gap:9px;}
-    .stat-card{padding:14px;}
-    .stat-card strong{font-size:23px;}
-    .stat-title{font-size:10px;}
-    .welcome-tag{display:none;}
+@media(max-width:480px){
+    .stats{gap:10px;}
+    .stat-card{padding:15px;}
+    .stat-card strong{font-size:25px;}
+    .stat-title{font-size:12px;}
+    .stat-mark{width:32px;height:32px;}
     .detail-grid{grid-template-columns:1fr;}
-    .modal{padding:18px;}
+    .modal{padding:20px;}
     .modal-actions{flex-direction:column;}
-    .logout-btn{padding:8px 10px;font-size:10px;}
+    .page-heading h1{font-size:23px;}
+    .logout-btn span{display:none;}
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;}
 }
 </style>
 </head>
 
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <symbol id="ic-drop" viewBox="0 0 24 24"><path d="M12 2.6s6.6 6.8 6.6 11.6a6.6 6.6 0 0 1-13.2 0C5.4 9.4 12 2.6 12 2.6z"/></symbol>
+    </defs>
+</svg>
+
 <div id="loadingScreen" class="center-screen">
     <div class="center-card">
-        <div class="center-brand">Life<span>Drop</span></div>
-        <h2>Verifying access</h2>
-        <p>Please wait while we securely verify your administrator account.</p>
+        <div class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24"><use href="#ic-drop"/></svg></span>LifeDrop</div>
+        <div class="spinner"></div>
+        <h2>Verifying your access</h2>
+        <p>One moment while we confirm your administrator account.</p>
     </div>
 </div>
 
 <div id="deniedScreen" class="center-screen hidden">
     <div class="center-card">
-        <div class="center-brand">Life<span>Drop</span></div>
-        <h2 id="deniedTitle">Access Denied</h2>
+        <div class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24"><use href="#ic-drop"/></svg></span>LifeDrop</div>
+        <h2 id="deniedTitle">Access denied</h2>
         <p id="deniedMessage">You are not authorized to access this dashboard.</p>
-        <button onclick="logout()">Return to Login</button>
+        <button onclick="logout()">Back to sign in</button>
     </div>
 </div>
 
 <div class="layout hidden" id="adminLayout">
 
     <aside class="sidebar" id="sidebar">
-        <div class="brand">Life<span>Drop</span></div>
-        <div class="sidebar-label">WORKSPACE</div>
+        <div class="logo"><span class="logo-mark"><svg viewBox="0 0 24 24"><use href="#ic-drop"/></svg></span>LifeDrop</div>
+        <div class="side-label">Workspace</div>
 
         <button class="nav-link active" data-page="overview">
-            <span class="nav-symbol">▦</span> Overview
+            <svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg>
+            Overview
         </button>
 
         <button class="nav-link" data-page="members">
-            <span class="nav-symbol">◉</span> All Members
+            <svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.3"/><path d="M3.2 19c0-3.2 2.6-5.4 5.8-5.4s5.8 2.2 5.8 5.4"/><path d="M16 5.6a3.2 3.2 0 0 1 0 5.8M18.2 14c1.6.7 2.6 2.4 2.6 5"/></svg>
+            All Members
         </button>
 
         <button class="nav-link" data-page="donor-requests">
-            <span class="nav-symbol">▤</span> Donor Requests
-            <span id="pendingDonorBadge" class="badge orange" style="margin-left:auto">0</span>
+            <svg class="i" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16" rx="2.4"/><path d="M9 4.5V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v.5"/><path d="M9 13l2.2 2.2L15.2 11"/></svg>
+            Donor Requests
+            <span id="pendingDonorBadge" class="badge orange">0</span>
         </button>
 
         <button class="nav-link" data-page="requests">
-            <span class="nav-symbol">▤</span> Blood Requests
+            <svg class="i" viewBox="0 0 24 24"><path d="M12 3.4s6 6.2 6 10.6a6 6 0 0 1-12 0C6 9.6 12 3.4 12 3.4z"/></svg>
+            Blood Requests
         </button>
 
         <div class="sidebar-bottom">
-            <div class="sidebar-label">GENERAL</div>
+            <div class="side-label">General</div>
 
             <button class="nav-link" onclick="window.open('index.html','_blank')">
-                <span class="nav-symbol">↗</span> Visit Website
+                <svg class="i" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                Visit Website
             </button>
 
             <button class="nav-link" onclick="logout()">
-                <span class="nav-symbol">⇥</span> Sign Out
+                <svg class="i" viewBox="0 0 24 24"><path d="M10 5H6.5A1.5 1.5 0 0 0 5 6.5v11A1.5 1.5 0 0 0 6.5 19H10M15 8l4 4-4 4M19 12H9.5"/></svg>
+                Sign Out
             </button>
 
             <div class="sidebar-divider"></div>
@@ -765,22 +1043,29 @@ tbody tr:hover{background:#fcfcfd;}
                 <div class="admin-avatar">AD</div>
                 <div>
                     <strong>Administrator</strong>
-                    <small>LifeDrop Management</small>
+                    <small>LifeDrop management</small>
                 </div>
             </div>
         </div>
     </aside>
 
+    <div class="scrim" id="scrim"></div>
+
     <main class="main">
         <header class="topbar">
             <div class="topbar-left">
-                <button class="mobile-menu" id="mobileMenu">☰</button>
+                <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">
+                    <svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </button>
                 <h2 id="topTitle">Overview</h2>
             </div>
 
             <div class="topbar-right">
                 <span class="admin-email" id="adminEmail">Administrator</span>
-                <button class="logout-btn" onclick="logout()">Sign Out</button>
+                <button class="logout-btn" onclick="logout()">
+                    <svg class="i" viewBox="0 0 24 24"><path d="M10 5H6.5A1.5 1.5 0 0 0 5 6.5v11A1.5 1.5 0 0 0 6.5 19H10M15 8l4 4-4 4M19 12H9.5"/></svg>
+                    <span>Sign out</span>
+                </button>
             </div>
         </header>
 
@@ -790,17 +1075,20 @@ tbody tr:hover{background:#fcfcfd;}
             <section class="page active" id="page-overview">
                 <div class="welcome">
                     <div>
-                        <h1>Welcome to LifeDrop</h1>
-                        <p>Manage members, monitor blood requests and oversee your donation community.</p>
+                        <h1>Welcome back</h1>
+                        <p>Here is how the LifeDrop community looks today. Review new members, approve donors and keep blood requests moving.</p>
                     </div>
-                    <div class="welcome-tag">ADMINISTRATION</div>
+                    <div class="welcome-action">
+                        <span id="heroPending">Checking donor applications...</span>
+                        <button onclick="showPage('donor-requests')">Review applications</button>
+                    </div>
                 </div>
 
                 <div class="stats">
                     <div class="stat-card">
                         <div class="stat-top">
-                            <span class="stat-title">Total Members</span>
-                            <span class="stat-mark">M</span>
+                            <span class="stat-title">Total members</span>
+                            <span class="stat-mark"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.3"/><path d="M3.2 19c0-3.2 2.6-5.4 5.8-5.4s5.8 2.2 5.8 5.4"/><path d="M16 5.6a3.2 3.2 0 0 1 0 5.8M18.2 14c1.6.7 2.6 2.4 2.6 5"/></svg></span>
                         </div>
                         <strong id="totalMembers">0</strong>
                         <small>Registered accounts</small>
@@ -808,47 +1096,47 @@ tbody tr:hover{background:#fcfcfd;}
 
                     <div class="stat-card">
                         <div class="stat-top">
-                            <span class="stat-title">Willing Donors</span>
-                            <span class="stat-mark">D</span>
+                            <span class="stat-title">Willing donors</span>
+                            <span class="stat-mark"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
                         </div>
                         <strong id="totalDonors">0</strong>
-                        <small>Approved donation volunteers</small>
+                        <small>Approved and ready to donate</small>
                     </div>
 
                     <div class="stat-card">
                         <div class="stat-top">
-                            <span class="stat-title">Blood Requests</span>
-                            <span class="stat-mark">R</span>
+                            <span class="stat-title">Blood requests</span>
+                            <span class="stat-mark"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.4s6 6.2 6 10.6a6 6 0 0 1-12 0C6 9.6 12 3.4 12 3.4z"/></svg></span>
                         </div>
                         <strong id="totalRequests">0</strong>
-                        <small>Total submitted requests</small>
+                        <small>Total requests received</small>
                     </div>
 
                     <div class="stat-card">
                         <div class="stat-top">
-                            <span class="stat-title">Restricted Accounts</span>
-                            <span class="stat-mark">!</span>
+                            <span class="stat-title">Restricted accounts</span>
+                            <span class="stat-mark"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M6.4 6.4l11.2 11.2"/></svg></span>
                         </div>
                         <strong id="totalRestricted">0</strong>
-                        <small>Accounts restricted by admin</small>
+                        <small>Currently restricted by admin</small>
                     </div>
                 </div>
 
                 <div class="security-note">
+                    <svg class="i" viewBox="0 0 24 24"><path d="M12 3l7 3v5.2c0 4.4-3 7.8-7 9.8-4-2-7-5.4-7-9.8V6l7-3z"/><path d="M12 8.5v4M12 15.6v.1"/></svg>
                     <div>
-                        <strong>Administrator security notice</strong><br>
-                        Member profiles, contact details and blood request information are confidential.
-                        Access and manage this information responsibly.
+                        <strong>Handle with care.</strong>
+                        Member profiles, contact details and blood request information are confidential. Only access what you need and manage it responsibly.
                     </div>
                 </div>
 
                 <div class="panel">
                     <div class="panel-head">
                         <div>
-                            <h3>Recently Joined Members</h3>
+                            <h3>Recently joined members</h3>
                             <p>The latest registered accounts</p>
                         </div>
-                        <button class="panel-action" onclick="showPage('members')">View Members</button>
+                        <button class="panel-action" onclick="showPage('members')">View all members</button>
                     </div>
 
                     <div class="table-wrap">
@@ -856,7 +1144,7 @@ tbody tr:hover{background:#fcfcfd;}
                             <thead>
                                 <tr>
                                     <th>Member</th>
-                                    <th>Blood Group</th>
+                                    <th>Blood group</th>
                                     <th>Location</th>
                                     <th>Joined</th>
                                     <th>Account</th>
@@ -872,10 +1160,10 @@ tbody tr:hover{background:#fcfcfd;}
                 <div class="panel">
                     <div class="panel-head">
                         <div>
-                            <h3>Latest Blood Requests</h3>
+                            <h3>Latest blood requests</h3>
                             <p>Recently submitted requests</p>
                         </div>
-                        <button class="panel-action" onclick="showPage('requests')">View Requests</button>
+                        <button class="panel-action" onclick="showPage('requests')">View all requests</button>
                     </div>
 
                     <div class="table-wrap">
@@ -884,7 +1172,7 @@ tbody tr:hover{background:#fcfcfd;}
                                 <tr>
                                     <th>Requester</th>
                                     <th>Donor</th>
-                                    <th>Blood Group</th>
+                                    <th>Blood group</th>
                                     <th>Date</th>
                                     <th>Status</th>
                                 </tr>
@@ -900,21 +1188,21 @@ tbody tr:hover{background:#fcfcfd;}
             <!-- MEMBERS -->
             <section class="page" id="page-members">
                 <div class="page-heading">
-                    <h1>Member Management</h1>
-                    <p>View member information and manage account access and donation preferences.</p>
+                    <h1>Member management</h1>
+                    <p>View member details, manage account access and update donation preferences.</p>
                 </div>
 
                 <div class="panel">
                     <div class="panel-head">
                         <div>
-                            <h3>All Members</h3>
+                            <h3>All members</h3>
                             <p id="memberCountLabel">Loading member directory...</p>
                         </div>
 
                         <div class="toolbar">
-                            <input id="memberSearch" type="search" placeholder="Search members...">
+                            <input id="memberSearch" type="search" placeholder="Search by name, email or area">
                             <select id="memberStatusFilter">
-                                <option value="">All Accounts</option>
+                                <option value="">All accounts</option>
                                 <option value="active">Active</option>
                                 <option value="restricted">Restricted</option>
                             </select>
@@ -947,19 +1235,19 @@ tbody tr:hover{background:#fcfcfd;}
             <!-- DONOR REQUESTS -->
             <section class="page" id="page-donor-requests">
                 <div class="page-heading">
-                    <h1>Donor Requests</h1>
-                    <p>Review pending donor applications and approve or reject membership requests.</p>
+                    <h1>Donor requests</h1>
+                    <p>Review pending donor applications, then approve or reject them.</p>
                 </div>
 
                 <div class="panel">
                     <div class="panel-head">
                         <div>
-                            <h3>Pending Donor Applications</h3>
+                            <h3>Pending applications</h3>
                             <p id="donorRequestCountLabel">Loading pending applications...</p>
                         </div>
 
                         <div class="toolbar">
-                            <input id="donorSearch" type="search" placeholder="Search pending applications...">
+                            <input id="donorSearch" type="search" placeholder="Search applications">
                             <button class="refresh-btn" onclick="loadAll()">Refresh</button>
                         </div>
                     </div>
@@ -971,7 +1259,7 @@ tbody tr:hover{background:#fcfcfd;}
                                     <th>Applicant</th>
                                     <th>Email</th>
                                     <th>Phone</th>
-                                    <th>Blood Group</th>
+                                    <th>Blood group</th>
                                     <th>Location</th>
                                     <th>Submitted</th>
                                     <th>Status</th>
@@ -990,21 +1278,21 @@ tbody tr:hover{background:#fcfcfd;}
             <!-- BLOOD REQUESTS -->
             <section class="page" id="page-requests">
                 <div class="page-heading">
-                    <h1>Blood Request Management</h1>
-                    <p>Review requester details, contacted donors and request progress.</p>
+                    <h1>Blood request management</h1>
+                    <p>Check who is asking, which donor was contacted and how each request is progressing.</p>
                 </div>
 
                 <div class="panel">
                     <div class="panel-head">
                         <div>
-                            <h3>All Blood Requests</h3>
+                            <h3>All blood requests</h3>
                             <p id="requestCountLabel">Loading requests...</p>
                         </div>
 
                         <div class="toolbar">
-                            <input id="requestSearch" type="search" placeholder="Search requests...">
+                            <input id="requestSearch" type="search" placeholder="Search requests">
                             <select id="requestStatusFilter">
-                                <option value="">All Status</option>
+                                <option value="">All statuses</option>
                                 <option value="Pending">Pending</option>
                                 <option value="Contacted">Contacted</option>
                                 <option value="Completed">Completed</option>
@@ -1019,10 +1307,10 @@ tbody tr:hover{background:#fcfcfd;}
                             <thead>
                                 <tr>
                                     <th>Requester</th>
-                                    <th>Requester Phone</th>
+                                    <th>Requester phone</th>
                                     <th>Donor</th>
-                                    <th>Donor Phone</th>
-                                    <th>Blood Group</th>
+                                    <th>Donor phone</th>
+                                    <th>Blood group</th>
                                     <th>Date</th>
                                     <th>Status</th>
                                     <th>Details</th>
@@ -1045,15 +1333,17 @@ tbody tr:hover{background:#fcfcfd;}
 <div class="modal-overlay" id="memberModal" onclick="outsideClose(event,'memberModal')">
     <div class="modal">
         <div class="modal-head">
-            <h2>Member Profile</h2>
-            <button class="close-btn" onclick="closeModal('memberModal')">×</button>
+            <h2>Member profile</h2>
+            <button class="close-btn" onclick="closeModal('memberModal')" aria-label="Close">
+                <svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
         </div>
 
         <div class="detail-hero">
             <img id="detailAvatar" class="detail-avatar" alt="Member profile photo">
             <div>
-                <h3 id="detailName">Member Name</h3>
-                <p id="detailBlood">Blood Group</p>
+                <h3 id="detailName">Member name</h3>
+                <p id="detailBlood">Blood group</p>
                 <div id="detailStatus" style="margin-top:8px"></div>
             </div>
         </div>
@@ -1061,12 +1351,12 @@ tbody tr:hover{background:#fcfcfd;}
         <div class="detail-grid" id="memberDetails"></div>
 
         <div class="reason-box">
-            <label for="restrictionReason">Restriction Reason (Optional)</label>
-            <textarea id="restrictionReason" maxlength="500" placeholder="Enter a reason for restricting this account..."></textarea>
+            <label for="restrictionReason">Restriction reason (optional)</label>
+            <textarea id="restrictionReason" maxlength="500" placeholder="Add a short note explaining why this account is being restricted"></textarea>
         </div>
 
         <div class="modal-actions">
-            <button class="action-btn restrict-btn" id="modalRestrictButton" onclick="toggleRestrictionFromModal()">Restrict Member</button>
+            <button class="action-btn restrict-btn" id="modalRestrictButton" onclick="toggleRestrictionFromModal()">Restrict member</button>
             <button class="action-btn view-btn" onclick="closeModal('memberModal')">Close</button>
         </div>
 
@@ -1078,15 +1368,17 @@ tbody tr:hover{background:#fcfcfd;}
 <div class="modal-overlay" id="donorModal" onclick="outsideClose(event,'donorModal')">
     <div class="modal">
         <div class="modal-head">
-            <h2>Donor Application Details</h2>
-            <button class="close-btn" onclick="closeModal('donorModal')">×</button>
+            <h2>Donor application</h2>
+            <button class="close-btn" onclick="closeModal('donorModal')" aria-label="Close">
+                <svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
         </div>
 
         <div class="detail-hero">
             <div class="detail-avatar detail-avatar-fallback" id="donorDetailInitial">D</div>
             <div>
-                <h3 id="donorDetailName">Applicant Name</h3>
-                <p id="donorDetailBlood">Blood Group</p>
+                <h3 id="donorDetailName">Applicant name</h3>
+                <p id="donorDetailBlood">Blood group</p>
                 <div id="donorDetailStatus" style="margin-top:8px"></div>
             </div>
         </div>
@@ -1094,8 +1386,8 @@ tbody tr:hover{background:#fcfcfd;}
         <div class="detail-grid" id="donorDetails"></div>
 
         <div class="modal-actions" id="donorModalActions">
-            <button class="action-btn approve-btn" id="approveDonorButton" onclick="approveSelectedDonor()">Approve Application</button>
-            <button class="action-btn reject-btn" id="rejectDonorButton" onclick="rejectSelectedDonor()">Reject Application</button>
+            <button class="action-btn approve-btn" id="approveDonorButton" onclick="approveSelectedDonor()">Approve application</button>
+            <button class="action-btn reject-btn" id="rejectDonorButton" onclick="rejectSelectedDonor()">Reject application</button>
         </div>
 
         <div class="modal-actions">
@@ -1110,19 +1402,21 @@ tbody tr:hover{background:#fcfcfd;}
 <div class="modal-overlay" id="requestModal" onclick="outsideClose(event,'requestModal')">
     <div class="modal">
         <div class="modal-head">
-            <h2>Blood Request Details</h2>
-            <button class="close-btn" onclick="closeModal('requestModal')">×</button>
+            <h2>Blood request details</h2>
+            <button class="close-btn" onclick="closeModal('requestModal')" aria-label="Close">
+                <svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
         </div>
 
         <div class="detail-grid" id="requestDetails"></div>
 
         <div class="reason-box">
-            <label for="requestModalStatus">Update Request Status</label>
+            <label for="requestModalStatus">Update request status</label>
             <select id="requestModalStatus" class="status-select"></select>
         </div>
 
         <div class="modal-actions">
-            <button class="action-btn restrict-btn" id="saveRequestButton" onclick="saveRequestStatus()">Save Changes</button>
+            <button class="action-btn restrict-btn" id="saveRequestButton" onclick="saveRequestStatus()">Save changes</button>
             <button class="action-btn view-btn" onclick="closeModal('requestModal')">Close</button>
         </div>
 
@@ -1203,7 +1497,7 @@ function approvalBadge(status){
     return badge(status || "Pending",types[status] || "gray");
 }
 
-function showFatal(message,title="Access Denied"){
+function showFatal(message,title="Access denied"){
     $("loadingScreen").classList.add("hidden");
     $("adminLayout").classList.add("hidden");
     $("deniedScreen").classList.remove("hidden");
@@ -1258,7 +1552,7 @@ async function initializeAdmin(){
 
         showFatal(
             "Administrator verification failed. Please check your connection and permissions. " + error.message,
-            "Verification Failed"
+            "Verification failed"
         );
     }
 }
@@ -1397,6 +1691,12 @@ function renderOverview(){
 
     $("pendingDonorBadge").textContent = donorRequests.length;
 
+    $("heroPending").textContent = donorRequests.length
+        ? donorRequests.length + (donorRequests.length === 1
+            ? " donor application is waiting for your review"
+            : " donor applications are waiting for your review")
+        : "You are all caught up. No donor applications are waiting.";
+
     $("recentMembers").innerHTML = members.slice(0,5).map(member => `
         <tr>
             <td>${memberIdentity(member)}</td>
@@ -1410,7 +1710,7 @@ function renderOverview(){
             </td>
         </tr>
     `).join("") || `
-        <tr><td colspan="5" class="empty">No members registered yet.</td></tr>
+        <tr><td colspan="5" class="empty">No members have joined yet.</td></tr>
     `;
 
     $("recentRequests").innerHTML = requests.slice(0,5).map(request => `
@@ -1422,7 +1722,7 @@ function renderOverview(){
             <td>${requestBadge(request.request_status)}</td>
         </tr>
     `).join("") || `
-        <tr><td colspan="5" class="empty">No blood requests received yet.</td></tr>
+        <tr><td colspan="5" class="empty">No blood requests have come in yet.</td></tr>
     `;
 }
 
@@ -1454,7 +1754,7 @@ function renderMembers(){
     });
 
     $("memberCountLabel").textContent =
-        `${filtered.length} members shown out of ${members.length}`;
+        `Showing ${filtered.length} of ${members.length} members`;
 
     $("membersTable").innerHTML = filtered.map(member => `
         <tr>
@@ -1466,7 +1766,7 @@ function renderMembers(){
             <td>
                 <select
                     class="status-select"
-                    style="width:115px;height:32px;"
+                    style="width:96px;height:34px;"
                     data-willingness-member="${escapeHTML(member.member_id)}"
                     aria-label="Donation preference for ${escapeHTML(member.full_name || "member")}">
                     <option value="true" ${member.is_willing_to_donate === true ? "selected" : ""}>Yes</option>
@@ -1489,7 +1789,7 @@ function renderMembers(){
             </td>
         </tr>
     `).join("") || `
-        <tr><td colspan="8" class="empty">No matching members found.</td></tr>
+        <tr><td colspan="8" class="empty">No members match your search.</td></tr>
     `;
 }
 
@@ -1547,7 +1847,7 @@ function renderDonorRequests(){
     });
 
     $("donorRequestCountLabel").textContent =
-        `${filtered.length} pending applications shown out of ${donorRequests.length}`;
+        `Showing ${filtered.length} of ${donorRequests.length} pending applications`;
 
     $("donorRequestsTable").innerHTML = filtered.map(item => {
         const actions = `
@@ -1563,7 +1863,7 @@ function renderDonorRequests(){
 
         return `
             <tr>
-                <td><strong>${escapeHTML(item.full_name || "Member")}</strong></td>
+                <td><strong style="color:var(--ink)">${escapeHTML(item.full_name || "Member")}</strong></td>
                 <td>${escapeHTML(item.email || "—")}</td>
                 <td>${escapeHTML(item.phone || "—")}</td>
                 <td>${escapeHTML(item.blood_group || "—")}</td>
@@ -1574,7 +1874,7 @@ function renderDonorRequests(){
             </tr>
         `;
     }).join("") || `
-        <tr><td colspan="8" class="empty">No pending donor applications found.</td></tr>
+        <tr><td colspan="8" class="empty">No pending donor applications right now.</td></tr>
     `;
 }
 
@@ -1598,17 +1898,17 @@ function openDonor(memberId){
         approvalBadge(item.donor_approval_status || "Pending");
 
     const fields = [
-        ["Full Name",item.full_name],
-        ["Email Address",item.email],
-        ["Phone Number",item.phone],
-        ["Date of Birth",item.date_of_birth],
+        ["Full name",item.full_name],
+        ["Email address",item.email],
+        ["Phone number",item.phone],
+        ["Date of birth",item.date_of_birth],
         ["Gender",item.gender],
-        ["Blood Group",item.blood_group],
+        ["Blood group",item.blood_group],
         ["Division",item.division],
         ["District",item.district],
         ["Upazila",item.upazila],
-        ["Application Date",formatDate(item.created_at)],
-        ["Approval Status",item.donor_approval_status || "Pending"]
+        ["Application date",formatDate(item.created_at)],
+        ["Approval status",item.donor_approval_status || "Pending"]
     ];
 
     $("donorDetails").innerHTML = fields.map(([label,value]) => `
@@ -1802,11 +2102,11 @@ function renderRequests(){
     });
 
     $("requestCountLabel").textContent =
-        `${filtered.length} requests shown out of ${requests.length}`;
+        `Showing ${filtered.length} of ${requests.length} requests`;
 
     $("requestsTable").innerHTML = filtered.map(request => `
         <tr>
-            <td><strong>${escapeHTML(request.requester_name || "—")}</strong></td>
+            <td><strong style="color:var(--ink)">${escapeHTML(request.requester_name || "—")}</strong></td>
             <td>${escapeHTML(request.requester_phone || "—")}</td>
             <td>${escapeHTML(request.donor_name || "—")}</td>
             <td>${escapeHTML(request.donor_phone || "—")}</td>
@@ -1819,7 +2119,7 @@ function renderRequests(){
             </td>
         </tr>
     `).join("") || `
-        <tr><td colspan="8" class="empty">No matching blood requests found.</td></tr>
+        <tr><td colspan="8" class="empty">No blood requests match your search.</td></tr>
     `;
 }
 
@@ -1838,9 +2138,9 @@ function showPage(page){
 
     const titles = {
         overview:"Overview",
-        members:"Member Management",
-        "donor-requests":"Donor Requests",
-        requests:"Blood Requests"
+        members:"Member management",
+        "donor-requests":"Donor requests",
+        requests:"Blood requests"
     };
 
     $("topTitle").textContent = titles[page] || "Dashboard";
@@ -1855,6 +2155,10 @@ document.querySelectorAll(".nav-link[data-page]").forEach(button => {
 
 $("mobileMenu").addEventListener("click",() => {
     $("sidebar").classList.toggle("open");
+});
+
+$("scrim").addEventListener("click",() => {
+    $("sidebar").classList.remove("open");
 });
 
 /* MEMBER DETAILS */
@@ -1897,19 +2201,19 @@ function openMember(memberId){
         : badge("Active","green");
 
     const fields = [
-        ["Email Address",member.email],
-        ["Phone Number",member.phone],
-        ["Date of Birth",member.date_of_birth],
+        ["Email address",member.email],
+        ["Phone number",member.phone],
+        ["Date of birth",member.date_of_birth],
         ["Gender",member.gender],
-        ["Blood Group",member.blood_group],
+        ["Blood group",member.blood_group],
         ["Division",member.division],
         ["District",member.district],
         ["Upazila",member.upazila],
-        ["Donation Preference",member.is_willing_to_donate ? "Yes" : "No"],
-        ["Donor Approval",member.donor_approval_status || "Pending"],
-        ["Registration Date",formatDate(member.created_at)],
-        ["Restricted At",member.restricted_at ? formatDate(member.restricted_at) : "—"],
-        ["Restriction Reason",member.restriction_reason || "—"]
+        ["Donation preference",member.is_willing_to_donate ? "Yes" : "No"],
+        ["Donor approval",member.donor_approval_status || "Pending"],
+        ["Registration date",formatDate(member.created_at)],
+        ["Restricted at",member.restricted_at ? formatDate(member.restricted_at) : "—"],
+        ["Restriction reason",member.restriction_reason || "—"]
     ];
 
     $("memberDetails").innerHTML = fields.map(([label,value]) => `
@@ -1924,8 +2228,8 @@ function openMember(memberId){
     const button = $("modalRestrictButton");
 
     button.textContent = member.is_restricted
-        ? "Unrestrict Member"
-        : "Restrict Member";
+        ? "Unrestrict member"
+        : "Restrict member";
 
     button.className = "action-btn " +
         (member.is_restricted ? "unrestrict-btn" : "restrict-btn");
@@ -2040,16 +2344,16 @@ function openRequest(requestId){
     selectedRequest = request;
 
     const fields = [
-        ["Requester Name",request.requester_name],
-        ["Requester Address",request.requester_address],
-        ["Requester Phone",request.requester_phone],
-        ["Donor Name",request.donor_name],
-        ["Donor Email",request.donor_email],
-        ["Donor Phone",request.donor_phone],
-        ["Blood Group",request.donor_blood_group],
-        ["Request Date",formatDate(request.created_at)],
-        ["Additional Note",request.additional_note || "No additional note"],
-        ["Current Status",request.request_status]
+        ["Requester name",request.requester_name],
+        ["Requester address",request.requester_address],
+        ["Requester phone",request.requester_phone],
+        ["Donor name",request.donor_name],
+        ["Donor email",request.donor_email],
+        ["Donor phone",request.donor_phone],
+        ["Blood group",request.donor_blood_group],
+        ["Request date",formatDate(request.created_at)],
+        ["Additional note",request.additional_note || "No additional note"],
+        ["Current status",request.request_status]
     ];
 
     $("requestDetails").innerHTML = fields.map(([label,value]) => `
@@ -2189,6 +2493,14 @@ document.addEventListener("keydown",function(event){
         closeModal("donorModal");
         closeModal("requestModal");
     }
+});
+
+/* MODAL MESSAGE COLOR: errors red, progress and success neutral */
+
+document.querySelectorAll(".modal-message").forEach(element => {
+    new MutationObserver(() => {
+        element.classList.toggle("error",/^Could not/.test(element.textContent));
+    }).observe(element,{childList:true,characterData:true,subtree:true});
 });
 
 /* AUTH SESSION CHANGE */
