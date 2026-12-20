@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -172,6 +171,30 @@ nav a:hover{color:var(--crimson);}
 .chip-icon svg.i{width:17px;height:17px;}
 .art-chip strong{display:block;font-size:13px;font-weight:700;line-height:1.3;}
 .art-chip span{display:block;color:var(--muted);font-size:12px;line-height:1.3;}
+
+/* HERO BACKGROUND ANIMATION */
+.hero .wrap{position:relative;z-index:1;}
+.hero-bg{
+    position:absolute;left:0;right:0;bottom:0;height:100%;
+    z-index:0;pointer-events:none;opacity:.55;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 35%,#000 100%);
+    mask-image:linear-gradient(to bottom,transparent 0%,#000 35%,#000 100%);
+}
+.hero-bg svg{width:100%;height:100%;display:block;}
+.flow-line{stroke-dasharray:6 14;animation:flowDash 1.2s linear infinite;}
+@keyframes flowDash{to{stroke-dashoffset:-40;}}
+.glow{transform-box:fill-box;transform-origin:center;animation:glowPulse 2.4s ease-in-out infinite;}
+.glow.two{animation-delay:1.2s;}
+@keyframes glowPulse{0%,100%{transform:scale(.92);opacity:.55;}50%{transform:scale(1.08);opacity:1;}}
+.bag-fill{transform-box:fill-box;transform-origin:50% 100%;animation:bagFill 9s ease-in-out infinite alternate;}
+@keyframes bagFill{from{transform:scaleY(.3);}to{transform:scaleY(1);}}
+.ecg{stroke-dasharray:700;stroke-dashoffset:700;animation:ecgDraw 3s linear infinite;}
+@keyframes ecgDraw{to{stroke-dashoffset:0;}}
+.spark{opacity:0;animation:sparkUp 6s ease-in infinite;}
+.spark.s2{animation-delay:2s;}
+.spark.s3{animation-delay:4s;}
+@keyframes sparkUp{0%{transform:translateY(0);opacity:0;}20%{opacity:.7;}100%{transform:translateY(-140px);opacity:0;}}
+@media(max-width:960px){.hero-bg{opacity:.3;}}
 
 /* STATS */
 .stats{padding:0 0 12px;}
@@ -472,6 +495,7 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
 @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
     *,*::before,*::after{animation:none!important;transition:none!important;}
+    .hero-bg{display:none;}
 }
 </style>
 </head>
@@ -501,6 +525,76 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
 <main>
 
 <section class="hero">
+
+    <!-- HERO LIVE ANIMATION: donor → blood bag → tube → patient -->
+    <div class="hero-bg" aria-hidden="true">
+    <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="bagG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#d3202e"/>
+                <stop offset="1" stop-color="#7a0c16"/>
+            </linearGradient>
+            <radialGradient id="glowG">
+                <stop offset="0" stop-color="#ff6b75" stop-opacity=".35"/>
+                <stop offset="1" stop-color="#ff6b75" stop-opacity="0"/>
+            </radialGradient>
+        </defs>
+
+        <!-- Glows -->
+        <circle class="glow" cx="200" cy="260" r="130" fill="url(#glowG)"/>
+        <circle class="glow two" cx="1000" cy="270" r="150" fill="url(#glowG)"/>
+
+        <!-- Donor (seated) -->
+        <path d="M140 470 L165 330 H255 L275 470 Z" fill="#434957" opacity=".5"/>
+        <path d="M165 330 C160 270 185 228 210 224 C236 228 252 270 252 330 Z" fill="#434957"/>
+        <circle cx="210" cy="180" r="36" fill="#434957"/>
+        <path d="M238 256 L300 294 L295 308 L232 276 Z" fill="#434957"/>
+        <circle cx="300" cy="300" r="4" fill="#b3121f"/>
+
+        <!-- Blood bag stand -->
+        <line x1="530" y1="110" x2="670" y2="110" stroke="#b9bcc6" stroke-width="4" stroke-linecap="round"/>
+        <line x1="600" y1="110" x2="600" y2="155" stroke="#b9bcc6" stroke-width="3"/>
+        <rect x="570" y="155" width="60" height="100" rx="14" fill="#ffffff" stroke="#e6b3b8" stroke-width="2"/>
+        <rect class="bag-fill" x="572" y="157" width="56" height="96" rx="12" fill="url(#bagG)"/>
+
+        <!-- IV tube -->
+        <path id="tubePath" d="M300 300 C400 300 480 255 600 255 C720 255 800 300 900 300"
+              fill="none" stroke="#e9aeb4" stroke-width="5" stroke-linecap="round"/>
+        <path class="flow-line hero-drop" d="M300 300 C400 300 480 255 600 255 C720 255 800 300 900 300"
+              fill="none" stroke="#ff6b75" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- Moving blood drops -->
+        <circle class="hero-drop" r="6" fill="#d3202e">
+            <animateMotion dur="4.2s" repeatCount="indefinite" begin="0s"><mpath href="#tubePath"/></animateMotion>
+        </circle>
+        <circle class="hero-drop" r="6" fill="#d3202e">
+            <animateMotion dur="4.2s" repeatCount="indefinite" begin="1.4s"><mpath href="#tubePath"/></animateMotion>
+        </circle>
+        <circle class="hero-drop" r="6" fill="#d3202e">
+            <animateMotion dur="4.2s" repeatCount="indefinite" begin="2.8s"><mpath href="#tubePath"/></animateMotion>
+        </circle>
+
+        <!-- Patient (lying on bed) -->
+        <rect x="830" y="330" width="340" height="26" rx="10" fill="#cfd3db"/>
+        <rect x="860" y="282" width="160" height="48" rx="20" fill="#cfd3db"/>
+        <rect x="1020" y="290" width="40" height="36" rx="14" fill="#f5f6f8"/>
+        <circle cx="1078" cy="292" r="30" fill="#434957"/>
+        <path d="M870 300 L905 300" stroke="#434957" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="905" cy="300" r="5" fill="#434957"/>
+
+        <!-- Heartbeat line -->
+        <path class="ecg" d="M60 430 H150 L170 400 L185 450 L200 418 L215 430 H300"
+              fill="none" stroke="#b3121f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="ecg" d="M900 440 H980 L995 415 L1010 455 L1025 425 L1040 440 H1140"
+              fill="none" stroke="#b3121f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:.6s"/>
+
+        <!-- Floating sparks -->
+        <circle class="spark" cx="260" cy="420" r="4" fill="#ff6b75"/>
+        <circle class="spark s2" cx="640" cy="400" r="3" fill="#ff6b75"/>
+        <circle class="spark s3" cx="1120" cy="380" r="4" fill="#ff6b75"/>
+    </svg>
+    </div>
+
     <div class="wrap hero-grid">
         <div class="hero-text">
             <div class="pill"><span class="pill-dot"></span>Blood donation network across Bangladesh</div>
@@ -938,7 +1032,6 @@ divisionSelect.addEventListener("change",async function(){
 
         recipientStatus.textContent =
             "We could not load the districts. Please try again.";
-
     }
 });
 
@@ -962,7 +1055,6 @@ districtSelect.addEventListener("change",function(){
         item => item.district === selectedDistrict
     );
 
-    
     const upazilas = district && Array.isArray(district.upazilla)
         ? district.upazilla
         : [];
