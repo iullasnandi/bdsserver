@@ -1,475 +1,1070 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="description" content="LifeDrop connects voluntary blood donors with people in need across Bangladesh.">
 <title>LifeDrop - Blood Donation Bangladesh</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-html{scroll-behavior:smooth}
-body{color:#20212b;background:#fff;overflow-x:hidden}
+:root{
+    --crimson:#b3121f;
+    --crimson-deep:#7a0c16;
+    --crimson-soft:#fcf0f1;
+    --crimson-line:#f1d3d6;
+
+    --ink:#12141a;
+    --ink-2:#434957;
+    --muted:#7a808e;
+    --faint:#a4a9b5;
+
+    --bg:#f5f6f8;
+    --line:#e8eaee;
+    --line-soft:#f1f2f5;
+
+    --green:#117a54;
+    --green-bg:#e8f5ee;
+
+    --ring:0 0 0 1px rgba(18,20,26,.07);
+    --lift:0 1px 2px rgba(18,20,26,.04),0 14px 32px -18px rgba(18,20,26,.16);
+
+    --font-body:'Manrope','Segoe UI',Arial,sans-serif;
+    --font-display:'Sora','Manrope','Segoe UI',Arial,sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+
+body{
+    font-family:var(--font-body);
+    font-size:15px;
+    line-height:1.6;
+    color:var(--ink);
+    background:#fff;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+}
+
+button,input,select,textarea{font:inherit;color:inherit;}
+button{cursor:pointer;}
+a{color:inherit;}
+
+:focus-visible{outline:2px solid var(--crimson);outline-offset:3px;}
+
+svg.i{
+    width:20px;
+    height:20px;
+    flex-shrink:0;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.7;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 32px;}
+
+/* ---------- HEADER ---------- */
 
 header{
-    min-height:76px;padding:0 7%;display:flex;align-items:center;
-    justify-content:space-between;background:#fff;position:sticky;
-    top:0;z-index:20;box-shadow:0 3px 18px #0000000c
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:rgba(255,255,255,.82);
+    backdrop-filter:blur(14px) saturate(1.4);
+    -webkit-backdrop-filter:blur(14px) saturate(1.4);
+    border-bottom:1px solid var(--line);
 }
-.logo{font-size:23px;font-weight:900;color:#d71920}
-.logo span{color:#252535}
-nav{display:flex;align-items:center;gap:25px}
-nav a{text-decoration:none;color:#353545;font-weight:600}
-nav a:hover{color:#d71920}
-.nav-btn,.primary-btn{
-    background:#d71920;color:white;border:0;border-radius:9px;
-    padding:14px 23px;font-weight:bold;cursor:pointer;transition:.25s
+
+.header-inner{
+    height:72px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
 }
-.nav-btn:hover,.primary-btn:hover{
-    background:#a90008;transform:translateY(-3px);
-    box-shadow:0 8px 20px #d7192040
+
+.logo{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--font-display);
+    font-size:21px;
+    font-weight:600;
+    letter-spacing:-.6px;
+    text-decoration:none;
 }
+
+.logo-mark{
+    width:32px;
+    height:32px;
+    display:grid;
+    place-items:center;
+    border-radius:10px;
+    background:linear-gradient(160deg,#cf1f2c,#8a0e19);
+    color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 14px -6px rgba(179,18,31,.6);
+}
+
+.logo-mark svg{width:16px;height:16px;fill:currentColor;stroke:none;}
+
+nav{display:flex;align-items:center;gap:28px;}
+
+nav a{
+    text-decoration:none;
+    color:var(--ink-2);
+    font-size:14px;
+    font-weight:600;
+    transition:color .2s;
+}
+
+nav a:hover{color:var(--crimson);}
+
+/* ---------- BUTTONS ---------- */
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    padding:14px 24px;
+    border:0;
+    border-radius:11px;
+    font-size:14.5px;
+    font-weight:700;
+    text-decoration:none;
+    transition:background .22s,box-shadow .22s,color .22s;
+}
+
+.btn svg.i{width:17px;height:17px;}
+
+.btn-primary{background:var(--crimson);color:#fff;}
+.btn-primary:hover{background:var(--crimson-deep);box-shadow:0 14px 28px -14px rgba(179,18,31,.75);}
+
+.btn-ghost{background:#fff;color:var(--ink);box-shadow:var(--ring);}
+.btn-ghost:hover{color:var(--crimson);box-shadow:0 0 0 1px var(--crimson-line);}
+
+.btn-sm{padding:10px 18px;font-size:13.5px;border-radius:10px;}
+
+.btn-light{background:#fff;color:var(--ink);}
+.btn-light:hover{background:var(--crimson);color:#fff;}
+
+/* ---------- HERO ---------- */
 
 .hero{
-    min-height:650px;padding:70px 7%;display:grid;
-    grid-template-columns:1fr 1fr;align-items:center;gap:30px;
-    background:radial-gradient(circle at 80% 45%,#ffe2e5 0,transparent 36%),
-    linear-gradient(120deg,#fffafa,#fff1f2);
-    position:relative;overflow:hidden
+    position:relative;
+    overflow:hidden;
+    padding:76px 0 84px;
+    background:
+        radial-gradient(620px 460px at 82% 44%,#fbe6e8 0%,transparent 70%),
+        #fff;
 }
-.hero:before{
-    content:"";position:absolute;width:380px;height:380px;
-    border-radius:50%;background:#ffccd2;opacity:.22;
-    top:-180px;left:-100px
+
+.hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    align-items:center;
+    gap:48px;
 }
-.hero-text{position:relative;z-index:2;max-width:600px}
-.tag{
-    display:inline-block;background:#ffe2e5;color:#c81019;
-    padding:10px 16px;border-radius:30px;font-size:13px;
-    font-weight:bold;margin-bottom:22px
+
+.pill{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    padding:7px 14px 7px 11px;
+    margin-bottom:26px;
+    border-radius:999px;
+    background:#fff;
+    box-shadow:var(--ring);
+    color:var(--ink-2);
+    font-size:13px;
+    font-weight:600;
 }
+
+.pill-dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--crimson);
+    box-shadow:0 0 0 4px rgba(179,18,31,.14);
+}
+
 .hero h1{
-    font-size:clamp(38px,5vw,65px);line-height:1.12;
-    font-weight:900;color:#20212b;margin-bottom:22px
+    font-family:var(--font-display);
+    font-size:clamp(40px,5.4vw,68px);
+    font-weight:600;
+    line-height:1.05;
+    letter-spacing:-2.4px;
+    margin-bottom:22px;
 }
-.hero h1 span{color:#d71920}
-.hero-text p{
-    font-size:17px;line-height:1.8;color:#656575;
-    max-width:510px;margin-bottom:30px
-}
-.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
-.primary-btn{font-size:16px;padding:16px 27px}
-.outline-btn{
-    padding:15px 25px;border:1.5px solid #d71920;
-    border-radius:9px;color:#d71920;background:white;
-    font-weight:bold;cursor:pointer;transition:.2s
-}
-.outline-btn:hover{background:#fff0f1;transform:translateY(-3px)}
-.hero-note{margin-top:25px;color:#777;font-size:13px}
-.hero-note strong{color:#d71920}
 
-/* ORIGINAL 2D ANIMATION */
+.hero-copy{
+    max-width:480px;
+    color:var(--ink-2);
+    font-size:17px;
+    line-height:1.75;
+    margin-bottom:34px;
+}
+
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
+
+.hero-note{margin-top:28px;color:var(--muted);font-size:13.5px;}
+
+/* hero visual */
+
 .art-area{
-    position:relative;min-height:450px;display:flex;
-    align-items:center;justify-content:center
-}
-.art-circle{
-    width:min(420px,90%);aspect-ratio:1;border-radius:50%;
-    background:linear-gradient(145deg,#ffdce0,#fff0f1);
-    position:absolute;box-shadow:inset 0 0 50px #fff
-}
-.art-circle:after{
-    content:"";position:absolute;inset:25px;
-    border:2px dashed #f3a2aa;border-radius:50%;
-    animation:spin 28s linear infinite
-}
-@keyframes spin{to{transform:rotate(360deg)}}
-.donor-scene{
-    width:100%;max-width:470px;position:relative;z-index:2;
-    filter:drop-shadow(0 14px 12px #9e293022)
-}
-.blood-bag{
-    position:absolute;right:10%;top:3%;width:65px;height:100px;
-    background:#fff;border:3px solid #d71920;
-    border-radius:12px 12px 18px 18px;z-index:4;overflow:hidden;
-    transform:rotate(7deg);box-shadow:0 8px 20px #d7192020
-}
-.blood-bag:before{
-    content:"";position:absolute;top:-9px;left:23px;
-    width:15px;height:12px;border:3px solid #d71920;
-    background:white;border-radius:4px
-}
-.blood-fill{
-    position:absolute;bottom:0;width:100%;height:55%;
-    background:#d71920;animation:fill 3s ease-in-out infinite alternate
-}
-@keyframes fill{from{height:38%}to{height:72%}}
-.blood-label{
-    position:absolute;top:12px;width:100%;text-align:center;
-    font-size:9px;font-weight:bold;color:#d71920
-}
-.drop{position:absolute;color:#d71920;font-size:25px;animation:float 3s ease-in-out infinite}
-.drop.one{top:12%;left:10%}
-.drop.two{bottom:18%;right:5%;animation-delay:1s}
-.drop.three{top:25%;right:5%;font-size:17px;animation-delay:1.5s}
-.drop.four{bottom:12%;left:8%;font-size:17px;animation-delay:.5s}
-@keyframes float{
-    0%,100%{transform:translateY(0) rotate(-10deg)}
-    50%{transform:translateY(-18px) rotate(10deg)}
-}
-.scene-caption{
-    position:absolute;bottom:2%;left:50%;transform:translateX(-50%);
-    background:white;padding:12px 19px;border-radius:30px;
-    white-space:nowrap;box-shadow:0 8px 25px #00000012;
-    font-size:13px;font-weight:bold;color:#c81019;z-index:5
+    position:relative;
+    width:100%;
+    max-width:460px;
+    aspect-ratio:1;
+    margin-left:auto;
+    display:grid;
+    place-items:center;
 }
 
-/* STATS */
-.stats{
-    display:grid;grid-template-columns:repeat(3,1fr);
-    gap:18px;padding:35px 7%;background:#fff
+.art-disc{
+    position:absolute;
+    inset:4%;
+    border-radius:50%;
+    background:linear-gradient(160deg,#fdf1f2,#fff);
+    box-shadow:inset 0 0 0 1px var(--crimson-line);
 }
-.stat{padding:24px;text-align:center;border-right:1px solid #eee}
-.stat:last-child{border:0}
-.stat strong{display:block;color:#d71920;font-size:27px;margin-bottom:8px}
-.stat span{color:#777;font-size:14px}
 
-/* ABOUT */
-.section{padding:75px 7%;text-align:center}
-.section-label{color:#d71920;font-size:13px;font-weight:bold;letter-spacing:2px}
-.section h2{font-size:35px;margin:12px 0;color:#242432}
-.section-desc{color:#777;line-height:1.7;max-width:600px;margin:0 auto 35px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;text-align:left}
+.art-ring{
+    position:absolute;
+    inset:-2%;
+    border-radius:50%;
+    border:1px dashed #e6b3b8;
+    animation:spin 60s linear infinite;
+}
+
+.art-ring.two{
+    inset:14%;
+    border:1px solid #f1d3d6;
+    animation:none;
+}
+
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.art-drop{
+    position:relative;
+    width:56%;
+    filter:drop-shadow(0 28px 28px rgba(122,12,22,.22));
+}
+
+.wave-a{animation:waveA 6s ease-in-out infinite alternate;}
+.wave-b{animation:waveB 7.5s ease-in-out infinite alternate;}
+.level{animation:level 7s ease-in-out infinite alternate;}
+
+@keyframes waveA{from{transform:translateX(0);}to{transform:translateX(-90px);}}
+@keyframes waveB{from{transform:translateX(-80px);}to{transform:translateX(0);}}
+@keyframes level{from{transform:translateY(22px);}to{transform:translateY(-16px);}}
+
+.art-chip{
+    position:absolute;
+    left:-2%;
+    bottom:11%;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px 18px 12px 12px;
+    border-radius:14px;
+    background:#fff;
+    box-shadow:var(--ring),0 18px 40px -18px rgba(18,20,26,.3);
+}
+
+.chip-icon{
+    width:36px;
+    height:36px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:var(--crimson-soft);
+    color:var(--crimson);
+}
+
+.chip-icon svg.i{width:17px;height:17px;}
+
+.art-chip strong{display:block;font-size:13px;font-weight:700;line-height:1.3;}
+.art-chip span{display:block;color:var(--muted);font-size:12px;line-height:1.3;}
+
+/* ---------- STATS ---------- */
+
+.stats{padding:0 0 12px;}
+
+.stats-row{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    background:#fff;
+    border-radius:18px;
+    box-shadow:var(--ring),var(--lift);
+}
+
+.stat{padding:28px 30px;border-right:1px solid var(--line);}
+.stat:last-child{border-right:0;}
+
+.stat strong{
+    display:block;
+    font-family:var(--font-display);
+    font-size:26px;
+    font-weight:600;
+    letter-spacing:-.9px;
+    line-height:1.2;
+    margin-bottom:4px;
+}
+
+.stat span{color:var(--muted);font-size:14px;}
+
+/* ---------- SECTIONS ---------- */
+
+.section{padding:96px 0 0;}
+
+.section-head{max-width:580px;margin-bottom:44px;}
+
+.section-head h2{
+    font-family:var(--font-display);
+    font-size:clamp(28px,3.4vw,38px);
+    font-weight:600;
+    letter-spacing:-1.3px;
+    line-height:1.15;
+    margin-bottom:14px;
+}
+
+.section-head p{color:var(--muted);font-size:16px;line-height:1.75;}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+
 .info-card{
-    padding:30px 25px;border:1px solid #f1e5e6;
-    border-radius:15px;background:white;transition:.25s
+    padding:30px 28px 32px;
+    border-radius:18px;
+    background:#fff;
+    box-shadow:var(--ring);
+    transition:box-shadow .25s;
 }
-.info-card:hover{transform:translateY(-7px);box-shadow:0 14px 35px #d7192015}
+
+.info-card:hover{box-shadow:var(--ring),var(--lift);}
+
 .info-icon{
-    width:55px;height:55px;border-radius:14px;background:#fff0f1;
-    display:grid;place-items:center;font-size:27px;margin-bottom:20px
+    width:46px;
+    height:46px;
+    display:grid;
+    place-items:center;
+    margin-bottom:22px;
+    border-radius:14px;
+    background:var(--crimson-soft);
+    color:var(--crimson);
 }
-.info-card h3{margin-bottom:12px;color:#272735}
-.info-card p{color:#777;line-height:1.7;font-size:14px}
 
-/* CTA */
+.info-card h3{
+    font-family:var(--font-display);
+    font-size:18px;
+    font-weight:600;
+    letter-spacing:-.5px;
+    margin-bottom:10px;
+}
+
+.info-card p{color:var(--muted);font-size:14.5px;line-height:1.75;}
+
+/* how it works */
+
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+
+.step-panel{
+    padding:34px 34px 36px;
+    border-radius:20px;
+    background:var(--bg);
+    box-shadow:inset 0 0 0 1px var(--line);
+}
+
+.step-panel h3{
+    font-family:var(--font-display);
+    font-size:20px;
+    font-weight:600;
+    letter-spacing:-.6px;
+    margin-bottom:24px;
+}
+
+.step-list{list-style:none;counter-reset:step;display:grid;gap:22px;}
+
+.step-list li{
+    counter-increment:step;
+    position:relative;
+    padding-left:48px;
+}
+
+.step-list li::before{
+    content:counter(step);
+    position:absolute;
+    left:0;
+    top:1px;
+    width:32px;
+    height:32px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:#fff;
+    box-shadow:var(--ring);
+    color:var(--crimson);
+    font-family:var(--font-display);
+    font-size:14px;
+    font-weight:600;
+}
+
+.step-list strong{display:block;font-size:15px;font-weight:700;margin-bottom:3px;}
+.step-list span{display:block;color:var(--muted);font-size:14px;line-height:1.7;}
+
+/* ---------- CTA ---------- */
+
+.cta-wrap{padding:96px 0 96px;}
+
 .cta{
-    margin:20px 7% 70px;padding:50px 25px;
-    background:linear-gradient(120deg,#d71920,#a90008);
-    border-radius:20px;color:white;text-align:center
-}
-.cta h2{font-size:32px;margin-bottom:12px}
-.cta p{margin-bottom:22px;opacity:.9}
-.cta button{
-    background:white;color:#c81019;padding:15px 25px;
-    border:0;border-radius:8px;font-weight:bold;cursor:pointer;transition:.2s
-}
-.cta button:hover{transform:translateY(-3px);box-shadow:0 8px 20px #00000025}
-
-/* FOOTER */
-footer{background:#20212b;color:white;padding:35px 7%;text-align:center}
-footer p{color:#ccc;margin-top:9px;font-size:14px}
-
-/* RESPONSIVE */
-@media(max-width:800px){
-    .hero{grid-template-columns:1fr;text-align:center;padding:55px 6%}
-    .hero-text{margin:auto}
-    .hero-text p{margin-left:auto;margin-right:auto}
-    .hero-actions{justify-content:center}
-    .art-area{min-height:390px}
-    .cards{grid-template-columns:1fr}
-}
-@media(max-width:550px){
-    header{padding:15px 5%;height:auto;gap:14px;flex-wrap:wrap}
-    .logo{font-size:20px}
-    nav{gap:12px}
-    nav a{font-size:13px}
-    .nav-btn{padding:10px 13px;font-size:12px}
-    .hero h1{font-size:39px}
-    .art-area{min-height:320px}
-    .stats{padding:20px 4%;gap:5px}
-    .stat{padding:15px 5px}
-    .stat strong{font-size:20px}
-    .stat span{font-size:11px}
-    .section{padding:55px 6%}
-    .section h2{font-size:28px}
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+    padding:68px 56px;
+    border-radius:24px;
+    color:#fff;
+    background:linear-gradient(115deg,#0f1117 0%,#1c1318 45%,#4a0e17 100%);
+    box-shadow:0 30px 60px -34px rgba(74,14,23,.8);
 }
 
-/* RECIPIENT SEARCH MODAL */
-.recipient-overlay{
-    position:fixed;inset:0;background:rgba(20,20,30,.68);
-    z-index:999;display:none;align-items:center;
-    justify-content:center;padding:15px
-}
-.recipient-overlay.active{display:flex}
-.recipient-modal{
-    background:#fff;width:100%;max-width:550px;max-height:90vh;
-    overflow-y:auto;padding:28px;border-radius:16px;
-    box-shadow:0 15px 50px #0003;animation:recipientShow .25s ease
-}
-@keyframes recipientShow{
-    from{opacity:0;transform:translateY(15px)}
-    to{opacity:1;transform:translateY(0)}
-}
-.recipient-heading{
-    display:flex;justify-content:space-between;
-    align-items:center;margin-bottom:8px
-}
-.recipient-heading h2{color:#d71920;font-size:24px}
-.recipient-close{
-    border:0;background:#fff0f1;color:#d71920;
-    width:35px;height:35px;border-radius:50%;
-    font-size:23px;cursor:pointer
-}
-.recipient-description{color:#777;font-size:14px;line-height:1.6;margin-bottom:22px}
-.recipient-fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.recipient-field label{display:block;font-weight:bold;font-size:13px;margin-bottom:8px}
-.recipient-field select{
-    width:100%;padding:13px;border:1px solid #ddd;
-    border-radius:8px;outline:none;background:white;font-size:14px
-}
-.recipient-field select:focus{border-color:#d71920}
-.recipient-field select:disabled{background:#f4f4f4}
-.recipient-search{
-    width:100%;margin-top:20px;padding:15px;background:#d71920;
-    color:white;border:0;border-radius:9px;font-weight:bold;
-    font-size:15px;cursor:pointer
-}
-.recipient-search:hover{background:#a90008}
-.recipient-search:disabled{opacity:.6;cursor:not-allowed}
-.recipient-status{margin-top:15px;font-size:13px;color:#777;line-height:1.6}
-.recipient-results{margin-top:15px;display:grid;gap:12px}
-.recipient-empty{
-    text-align:center;padding:20px;background:#fff5f5;
-    color:#777;border-radius:10px;font-size:14px
+.cta::before{
+    content:"";
+    position:absolute;
+    right:-40px;
+    top:-90px;
+    width:460px;
+    height:460px;
+    z-index:-1;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff6b75' stroke-width='.24'%3E%3Cpath d='M12 2.6s6.6 6.8 6.6 11.6a6.6 6.6 0 0 1-13.2 0C5.4 9.4 12 2.6 12 2.6z'/%3E%3Cpath d='M12 5.6s4.6 4.9 4.6 8.4a4.6 4.6 0 0 1-9.2 0C7.4 10.5 12 5.6 12 5.6z' stroke-opacity='.6'/%3E%3Cpath d='M12 8.6s2.6 3 2.6 5.4a2.6 2.6 0 0 1-5.2 0c0-2.4 2.6-5.4 2.6-5.4z' stroke-opacity='.35'/%3E%3C/svg%3E") center/contain no-repeat;
 }
 
-/* DONOR RESULT CARD */
-.recipient-card{
-    border:1px solid #f1dfe1;border-radius:10px;padding:13px;
-    display:flex;justify-content:space-between;align-items:center;gap:12px;
-    background:#fff
+.cta::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:46px 46px;
+    -webkit-mask-image:radial-gradient(560px 280px at 82% 45%,#000 0%,transparent 75%);
+    mask-image:radial-gradient(560px 280px at 82% 45%,#000 0%,transparent 75%);
 }
-.donor-info{
-    display:flex;align-items:center;gap:12px;min-width:0;flex:1
-}
-.donor-avatar{
-    width:48px;height:48px;min-width:48px;border-radius:50%;
-    object-fit:cover;background:#ffe5e7;border:2px solid #f5d3d6
-}
-.donor-avatar-fallback{
-    display:flex;align-items:center;justify-content:center;
-    color:#d71920;font-size:19px;font-weight:bold
-}
-.donor-text{min-width:0}
-.recipient-card h3{font-size:15px;margin-bottom:6px;overflow-wrap:anywhere}
-.recipient-card p{color:#777;font-size:12px;line-height:1.6}
-.connect-btn{
-    background:#d71920;color:white;border:0;border-radius:8px;
-    padding:11px 16px;font-size:13px;font-weight:bold;
-    cursor:pointer;white-space:nowrap;transition:.2s
-}
-.connect-btn:hover{background:#a90008;transform:translateY(-2px)}
 
-/* CONNECT MODAL */
+.cta h2{
+    max-width:480px;
+    font-family:var(--font-display);
+    font-size:clamp(28px,3.6vw,40px);
+    font-weight:600;
+    letter-spacing:-1.4px;
+    line-height:1.15;
+    margin-bottom:14px;
+}
+
+.cta p{max-width:440px;color:#c9c3c6;font-size:16px;line-height:1.75;margin-bottom:30px;}
+
+/* ---------- FOOTER ---------- */
+
+footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
+
+.footer-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:30px;
+    flex-wrap:wrap;
+    padding-bottom:34px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.footer-brand p{margin-top:14px;max-width:320px;color:#8f95a4;font-size:14px;line-height:1.7;}
+
+.footer-links{display:flex;gap:28px;flex-wrap:wrap;}
+
+.footer-links a,
+.footer-links button{
+    padding:0;
+    border:0;
+    background:none;
+    color:#b3b8c5;
+    font-size:14px;
+    font-weight:600;
+    text-decoration:none;
+    transition:color .2s;
+}
+
+.footer-links a:hover,
+.footer-links button:hover{color:#fff;}
+
+.footer-bottom{padding-top:24px;color:#6f7585;font-size:13px;}
+
+/* ---------- MODALS ---------- */
+
+.recipient-overlay,
 .connect-overlay{
-    position:fixed;inset:0;background:rgba(20,20,30,.72);
-    z-index:1100;display:none;align-items:center;
-    justify-content:center;padding:15px
+    position:fixed;
+    inset:0;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+    background:rgba(10,12,18,.55);
+    backdrop-filter:blur(4px);
+    -webkit-backdrop-filter:blur(4px);
+    overflow-y:auto;
 }
-.connect-overlay.active{display:flex}
+
+.recipient-overlay{z-index:999;}
+.connect-overlay{z-index:1100;}
+.recipient-overlay.active,
+.connect-overlay.active{display:flex;}
+
+.recipient-modal,
 .connect-modal{
-    width:100%;max-width:480px;max-height:92vh;overflow-y:auto;
-    background:#fff;border-radius:16px;padding:27px;
-    box-shadow:0 15px 50px #0004;animation:recipientShow .25s ease
+    width:100%;
+    max-height:92vh;
+    overflow-y:auto;
+    padding:30px;
+    border-radius:22px;
+    background:#fff;
+    box-shadow:var(--ring),0 40px 90px -24px rgba(18,20,26,.45);
+    animation:modalIn .24s ease;
 }
+
+.recipient-modal{max-width:560px;}
+.connect-modal{max-width:480px;}
+
+@keyframes modalIn{
+    from{opacity:0;transform:translateY(12px) scale(.985);}
+    to{opacity:1;transform:none;}
+}
+
+@keyframes sheet{
+    from{opacity:0;transform:translateY(36px);}
+    to{opacity:1;transform:none;}
+}
+
+.recipient-heading,
 .connect-heading{
-    display:flex;justify-content:space-between;align-items:center;
-    margin-bottom:8px
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-bottom:8px;
 }
-.connect-heading h2{font-size:23px;color:#d71920}
+
+.recipient-heading h2,
+.connect-heading h2{
+    font-family:var(--font-display);
+    font-size:21px;
+    font-weight:600;
+    letter-spacing:-.7px;
+}
+
+.recipient-close{
+    width:34px;
+    height:34px;
+    display:grid;
+    place-items:center;
+    border:0;
+    border-radius:50%;
+    background:var(--bg);
+    color:var(--ink-2);
+    transition:background .2s;
+}
+
+.recipient-close:hover{background:var(--line);}
+.recipient-close svg.i{width:16px;height:16px;}
+
+.recipient-description,
 .connect-description{
-    color:#777;font-size:13px;line-height:1.6;margin-bottom:18px
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.7;
+    margin-bottom:22px;
 }
-.connect-donor{
-    display:flex;align-items:center;gap:10px;
-    background:#fff3f4;border-radius:9px;padding:12px;margin-bottom:19px
-}
-.connect-donor strong{font-size:14px}
-.connect-donor span{display:block;font-size:12px;color:#777;margin-top:4px}
-.connect-field{margin-bottom:14px}
+
+.recipient-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+
+.recipient-field label,
 .connect-field label{
-    display:block;font-size:13px;font-weight:bold;margin-bottom:7px
+    display:block;
+    margin-bottom:8px;
+    font-size:13px;
+    font-weight:700;
 }
-.connect-field input,.connect-field textarea{
-    width:100%;padding:13px;border:1px solid #ddd;
-    border-radius:8px;font-size:14px;outline:none;
-    background:white;resize:vertical
+
+.recipient-field select,
+.connect-field input,
+.connect-field textarea{
+    width:100%;
+    padding:0 14px;
+    border:0;
+    border-radius:11px;
+    background:#fff;
+    box-shadow:inset 0 0 0 1px #dfe2e8;
+    font-size:14px;
+    outline:none;
+    transition:box-shadow .2s;
 }
-.connect-field input:focus,.connect-field textarea:focus{
-    border-color:#d71920;box-shadow:0 0 0 3px #d7192010
+
+.recipient-field select,
+.connect-field input{height:48px;}
+
+.connect-field textarea{
+    min-height:96px;
+    padding:13px 14px;
+    resize:vertical;
 }
-.connect-field textarea{min-height:90px}
+
+.recipient-field select:hover,
+.connect-field input:hover,
+.connect-field textarea:hover{box-shadow:inset 0 0 0 1px #cdd1d9;}
+
+.recipient-field select:focus,
+.connect-field input:focus,
+.connect-field textarea:focus{
+    box-shadow:inset 0 0 0 1.5px var(--crimson),0 0 0 4px rgba(179,18,31,.1);
+}
+
+.recipient-field select:disabled{background:var(--bg);color:var(--faint);}
+
+.recipient-search,
 .connect-submit{
-    width:100%;padding:14px;background:#d71920;color:#fff;
-    border:0;border-radius:9px;font-weight:bold;font-size:15px;
-    cursor:pointer;margin-top:4px
+    width:100%;
+    height:50px;
+    margin-top:22px;
+    border:0;
+    border-radius:12px;
+    background:var(--ink);
+    color:#fff;
+    font-size:14.5px;
+    font-weight:700;
+    transition:background .25s,box-shadow .25s;
 }
-.connect-submit:hover{background:#a90008}
-.connect-submit:disabled{opacity:.6;cursor:not-allowed}
-.connect-message{font-size:13px;line-height:1.6;margin-top:12px}
-.connect-message.error{color:#c81019}
-.connect-message.success{color:#168444}
-@media(max-width:550px){
-    .recipient-fields{grid-template-columns:1fr}
-    .recipient-modal,.connect-modal{padding:20px}
-    .recipient-card{align-items:flex-start}
-    .donor-avatar{width:43px;height:43px;min-width:43px}
-    .connect-btn{padding:10px 12px;font-size:12px}
+
+.connect-submit{margin-top:6px;}
+
+.recipient-search:hover:not(:disabled),
+.connect-submit:hover:not(:disabled){
+    background:var(--crimson);
+    box-shadow:0 14px 28px -14px rgba(179,18,31,.75);
+}
+
+.recipient-search:disabled,
+.connect-submit:disabled{opacity:.6;cursor:not-allowed;}
+
+.recipient-status{margin-top:16px;color:var(--muted);font-size:13px;line-height:1.6;}
+.recipient-results{margin-top:14px;display:grid;gap:10px;}
+
+.recipient-empty{
+    padding:26px 20px;
+    border-radius:14px;
+    background:var(--bg);
+    color:var(--muted);
+    text-align:center;
+    font-size:14px;
+    line-height:1.7;
+}
+
+/* donor card */
+
+.recipient-card{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:14px;
+    border-radius:14px;
+    background:#fff;
+    box-shadow:inset 0 0 0 1px var(--line);
+    transition:box-shadow .2s;
+}
+
+.recipient-card:hover{box-shadow:inset 0 0 0 1px var(--crimson-line);}
+
+.donor-info{display:flex;align-items:center;gap:13px;min-width:0;flex:1;}
+
+.donor-avatar{
+    width:46px;
+    height:46px;
+    min-width:46px;
+    border-radius:50%;
+    object-fit:cover;
+    background:var(--crimson-soft);
+    box-shadow:0 0 0 1px rgba(18,20,26,.06);
+}
+
+.donor-avatar-fallback{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--crimson);
+    font-family:var(--font-display);
+    font-size:18px;
+    font-weight:600;
+}
+
+.donor-text{min-width:0;}
+.recipient-card h3{font-size:14.5px;font-weight:700;margin-bottom:2px;overflow-wrap:anywhere;}
+.recipient-card p{color:var(--muted);font-size:12.5px;line-height:1.5;}
+
+.connect-btn{
+    padding:10px 16px;
+    border:0;
+    border-radius:10px;
+    background:var(--crimson-soft);
+    color:var(--crimson);
+    font-size:13px;
+    font-weight:700;
+    white-space:nowrap;
+    transition:background .2s,color .2s;
+}
+
+.connect-btn:hover{background:var(--crimson);color:#fff;}
+
+/* connect form */
+
+.connect-donor{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 16px;
+    margin-bottom:20px;
+    border-radius:14px;
+    background:var(--bg);
+    box-shadow:inset 0 0 0 1px var(--line);
+}
+
+.connect-donor strong{font-size:14.5px;font-weight:700;}
+.connect-donor span{display:block;margin-top:2px;color:var(--muted);font-size:12.5px;}
+
+.connect-field{margin-bottom:16px;}
+
+.connect-message{margin-top:14px;font-size:13px;line-height:1.7;}
+.connect-message.error{color:#a50f1b;}
+.connect-message.success{color:var(--green);}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media(max-width:960px){
+    .hero{padding:52px 0 60px;}
+    .hero-grid{grid-template-columns:1fr;gap:36px;text-align:center;}
+    .hero-copy{margin-left:auto;margin-right:auto;}
+    .hero-actions{justify-content:center;}
+    .art-area{max-width:380px;margin:0 auto;}
+    .art-chip{left:2%;}
+    .cards{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;}
+    .section{padding-top:72px;}
+    .cta-wrap{padding:72px 0;}
+}
+
+@media(max-width:640px){
+    .wrap{padding:0 20px;}
+    .header-inner{height:64px;}
+    nav{gap:16px;}
+    nav a{display:none;}
+    .hero h1{letter-spacing:-1.6px;}
+    .hero-copy{font-size:16px;}
+    .hero-actions .btn{flex:1 1 100%;}
+    .stats-row{grid-template-columns:1fr;}
+    .stat{padding:20px 24px;border-right:0;border-bottom:1px solid var(--line);}
+    .stat:last-child{border-bottom:0;}
+    .step-panel{padding:26px 22px 28px;}
+    .cta{padding:44px 26px;}
+    .cta .btn{width:100%;}
+    .footer-top{flex-direction:column;}
+}
+
+@media(max-width:600px){
+    .recipient-overlay,
+    .connect-overlay{align-items:flex-end;padding:0;}
+
+    .recipient-modal,
+    .connect-modal{
+        max-width:none;
+        max-height:90vh;
+        padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px));
+        border-radius:22px 22px 0 0;
+        animation:sheet .26s ease;
+    }
+
+    .recipient-modal::before,
+    .connect-modal::before{
+        content:"";
+        display:block;
+        width:38px;
+        height:4px;
+        margin:-8px auto 16px;
+        border-radius:4px;
+        background:var(--line);
+    }
+
+    .recipient-fields{grid-template-columns:1fr;}
+    .recipient-field select,
+    .connect-field input,
+    .connect-field textarea{font-size:16px;}
+    .recipient-card{align-items:flex-start;}
+    .connect-btn{padding:9px 13px;font-size:12.5px;}
+}
+
+@media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation:none!important;transition:none!important;}
 }
 </style>
 </head>
 
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <symbol id="ic-drop" viewBox="0 0 24 24"><path d="M12 2.6s6.6 6.8 6.6 11.6a6.6 6.6 0 0 1-13.2 0C5.4 9.4 12 2.6 12 2.6z"/></symbol>
+    </defs>
+</svg>
+
 <header>
-    <div class="logo">🩸 Life<span>Drop</span></div>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="#about">About</a>
-        <button class="nav-btn" onclick="goToDonor()">Be a Donor</button>
-    </nav>
+    <div class="wrap header-inner">
+        <a href="index.html" class="logo">
+            <span class="logo-mark"><svg viewBox="0 0 24 24"><use href="#ic-drop"/></svg></span>LifeDrop
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#how">How it works</a>
+            <a href="#about">Why donate</a>
+            <button class="btn btn-primary btn-sm" onclick="goToDonor()">Become a donor</button>
+        </nav>
+    </div>
 </header>
 
 <main>
+
+<!-- HERO -->
 <section class="hero">
-    <div class="hero-text">
-        <div class="tag">❤️ EVERY DROP COUNTS</div>
-        <h1>Give Blood.<br><span>Give Life.</span></h1>
-        <p>
-            A single donation can make a huge difference.
-            Join our community of heroes and help someone
-            get another chance at life.
-        </p>
-        <div class="hero-actions">
-            <button class="primary-btn" onclick="goToDonor()">🩸 Be a Donor</button>
-            <button class="outline-btn" onclick="openRecipient()">Blood Recipient →</button>
-        </div>
-        <div class="hero-note">
-            ❤️ <strong>Be someone's hero.</strong> Donate blood today.
-        </div>
-    </div>
+    <div class="wrap hero-grid">
 
-    <!-- ORIGINAL ANIMATED ILLUSTRATION -->
-    <div class="art-area">
-        <div class="art-circle"></div>
-        <div class="drop one">♥</div>
-        <div class="drop two">♥</div>
-        <div class="drop three">●</div>
-        <div class="drop four">●</div>
+        <div class="hero-text">
+            <div class="pill"><span class="pill-dot"></span>Blood donation network across Bangladesh</div>
 
-        <div class="blood-bag">
-            <div class="blood-label">BLOOD<br>B+</div>
-            <div class="blood-fill"></div>
+            <h1>Give blood.<br>Give life.</h1>
+
+            <p class="hero-copy">
+                A single donation can make a huge difference. Join our community of
+                voluntary donors and help someone get another chance at life.
+            </p>
+
+            <div class="hero-actions">
+                <button class="btn btn-primary" onclick="goToDonor()">
+                    Become a donor
+                    <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <button class="btn btn-ghost" onclick="openRecipient()">I need blood</button>
+            </div>
+
+            <p class="hero-note">Be someone's reason to live.</p>
         </div>
 
-        <svg class="donor-scene" viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="250" cy="370" rx="190" ry="18" fill="#e9aeb5" opacity=".35"/>
-            <path d="M80 280 Q80 265 98 265 H390 Q410 265 410 285 V310 H80Z" fill="#fff" stroke="#e5a0a8" stroke-width="4"/>
-            <path d="M105 310 L95 365 M385 310 L395 365" stroke="#8d6c70" stroke-width="9" stroke-linecap="round"/>
-            <rect x="75" y="360" width="340" height="12" rx="6" fill="#8d6c70"/>
-            <path d="M205 245 Q270 255 325 270 L350 295 Q345 310 320 302 L240 285 L185 280Z" fill="#3565a6"/>
-            <path d="M310 286 Q340 285 360 306 L375 325 Q370 340 345 333 L310 315Z" fill="#3565a6"/>
-            <path d="M345 328 Q370 320 389 335 L400 348 Q395 360 370 354 L340 345Z" fill="#f0b69d"/>
-            <path d="M150 185 Q185 155 240 175 L290 230 Q300 250 275 270 L170 275 Q135 265 130 230Z" fill="#d71920"/>
-            <path d="M170 205 Q205 230 255 225" stroke="#f56d73" stroke-width="7" fill="none" stroke-linecap="round"/>
-            <circle cx="155" cy="150" r="42" fill="#f2b99e"/>
-            <path d="M115 150 Q110 98 157 102 Q195 105 196 145 Q175 122 151 126 Q130 127 115 150Z" fill="#292332"/>
-            <circle cx="169" cy="153" r="3.5" fill="#292332"/>
-            <path d="M171 169 Q181 176 189 168" stroke="#9c4d4b" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <path d="M210 188 Q250 170 280 194 L315 221 Q320 233 309 240 L295 238 L260 220 L220 230Z" fill="#f2b99e"/>
-            <path d="M360 170 Q400 150 435 185 L455 285 H345Z" fill="#fff"/>
-            <path d="M360 180 Q400 160 435 185 L455 285 H345Z" fill="#3c83b8" opacity=".9"/>
-            <path d="M383 185 L400 225 L420 185" fill="none" stroke="white" stroke-width="6"/>
-            <circle cx="397" cy="130" r="34" fill="#d99b7f"/>
-            <path d="M365 130 Q357 83 398 89 Q440 92 431 135 Q412 111 390 112 Q378 115 365 130Z" fill="#392a32"/>
-            <path d="M366 103 Q400 75 430 105" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
-            <circle cx="408" cy="132" r="3" fill="#292332"/>
-            <path d="M408 147 Q418 152 424 145" stroke="#8b4946" stroke-width="2.5" fill="none"/>
-            <path d="M360 210 Q340 220 323 232 L309 239 Q298 247 306 256 Q315 261 328 250 L365 237Z" fill="#d99b7f"/>
-            <path d="M300 240 Q275 260 278 300 Q278 312 291 312 Q303 312 300 300 Q296 270 319 249" fill="none" stroke="#d71920" stroke-width="4" stroke-linecap="round"/>
-            <rect x="285" y="229" width="24" height="15" rx="5" fill="#fff" stroke="#e6b3a7" stroke-width="2" transform="rotate(20 297 236)"/>
-            <circle cx="297" cy="236" r="3" fill="#d71920"/>
-            <path d="M244 193 C228 175 204 191 219 210 L244 232 L270 207 C286 187 260 174 244 193Z" fill="#fff" opacity=".9"/>
-        </svg>
+        <div class="art-area" aria-hidden="true">
+            <div class="art-ring"></div>
+            <div class="art-disc"></div>
+            <div class="art-ring two"></div>
 
-        <div class="scene-caption">❤️ A little love can save a life</div>
+            <svg class="art-drop" viewBox="0 0 260 320" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <clipPath id="dropClip">
+                        <path d="M130 14C130 14 232 118 232 196a102 102 0 0 1-204 0C28 118 130 14 130 14z"/>
+                    </clipPath>
+                    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+                        <stop offset="1" stop-color="#fbe6e8" stop-opacity=".9"/>
+                    </linearGradient>
+                    <linearGradient id="blood" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#d3202e"/>
+                        <stop offset="1" stop-color="#8a0e19"/>
+                    </linearGradient>
+                </defs>
+
+                <path d="M130 14C130 14 232 118 232 196a102 102 0 0 1-204 0C28 118 130 14 130 14z" fill="url(#glass)"/>
+
+                <g clip-path="url(#dropClip)">
+                    <g class="level">
+                        <g class="wave-b" opacity=".55">
+                            <path d="M-60 170 q45 -22 90 0 t90 0 t90 0 t90 0 t90 0 V340 H-60z" fill="#d3202e"/>
+                        </g>
+                        <g class="wave-a">
+                            <path d="M-60 184 q45 22 90 0 t90 0 t90 0 t90 0 t90 0 V340 H-60z" fill="url(#blood)"/>
+                        </g>
+                    </g>
+                </g>
+
+                <path d="M130 14C130 14 232 118 232 196a102 102 0 0 1-204 0C28 118 130 14 130 14z" fill="none" stroke="#b3121f" stroke-opacity=".22" stroke-width="1.5"/>
+                <path d="M62 190c0-34 18-64 40-90" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+
+            <div class="art-chip">
+                <span class="chip-icon"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span>
+                <div>
+                    <strong>Find a donor nearby</strong>
+                    <span>By blood group and area</span>
+                </div>
+            </div>
+        </div>
+
     </div>
 </section>
 
+<!-- STATS -->
 <section class="stats">
-    <div class="stat"><strong>8 Groups</strong><span>Blood Types</span></div>
-    <div class="stat"><strong>64 Districts</strong><span>Across Bangladesh</span></div>
-    <div class="stat"><strong>One Mission</strong><span>Save Human Lives</span></div>
-</section>
-
-<section class="section" id="about">
-    <div class="section-label">WHY DONATE BLOOD</div>
-    <h2>Be a Hero. Save a Life.</h2>
-    <p class="section-desc">
-        Your small act of kindness can bring hope to a family.
-        Join hands with us to make blood available to people in need.
-    </p>
-    <div class="cards">
-        <div class="info-card">
-            <div class="info-icon">❤️</div>
-            <h3>Save Lives</h3>
-            <p>Your voluntary blood donation can help patients who need blood during medical treatment and emergencies.</p>
-        </div>
-        <div class="info-card">
-            <div class="info-icon">🤝</div>
-            <h3>Help Others</h3>
-            <p>Connect with people who need blood and become part of a caring donor community.</p>
-        </div>
-        <div class="info-card">
-            <div class="info-icon">🩸</div>
-            <h3>Become a Donor</h3>
-            <p>Register as a donor and let people know your blood group and donation location.</p>
+    <div class="wrap">
+        <div class="stats-row">
+            <div class="stat"><strong>8 groups</strong><span>Blood types covered</span></div>
+            <div class="stat"><strong>64 districts</strong><span>Across Bangladesh</span></div>
+            <div class="stat"><strong>One mission</strong><span>Save human lives</span></div>
         </div>
     </div>
 </section>
 
-<section class="cta">
-    <h2>Someone needs your blood.</h2>
-    <p>Become a donor today. Be the reason someone smiles tomorrow.</p>
-    <button onclick="goToDonor()">Be a Donor ❤️</button>
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>Simple for donors, quick for families in need.</h2>
+            <p>LifeDrop keeps the process short, so help can reach people when it matters most.</p>
+        </div>
+
+        <div class="steps">
+            <div class="step-panel">
+                <h3>If you want to donate</h3>
+                <ol class="step-list">
+                    <li>
+                        <strong>Create your donor account</strong>
+                        <span>Share your blood group and where you live.</span>
+                    </li>
+                    <li>
+                        <strong>Wait for approval</strong>
+                        <span>Our team reviews every application before it goes live.</span>
+                    </li>
+                    <li>
+                        <strong>Get found by people nearby</strong>
+                        <span>Once approved, people looking for your blood group can reach you.</span>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="step-panel">
+                <h3>If you need blood</h3>
+                <ol class="step-list">
+                    <li>
+                        <strong>Search for a donor</strong>
+                        <span>Pick the blood group you need and your division, district and upazila.</span>
+                    </li>
+                    <li>
+                        <strong>Choose a donor to connect with</strong>
+                        <span>See willing donors in your area and select the one you want to contact.</span>
+                    </li>
+                    <li>
+                        <strong>Send your request</strong>
+                        <span>Add your name, address and phone number so the donor can get back to you.</span>
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </div>
 </section>
+
+<!-- WHY DONATE -->
+<section class="section" id="about">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>One small act of kindness can bring hope to a family.</h2>
+            <p>Join hands with us to make blood available to people who need it.</p>
+        </div>
+
+        <div class="cards">
+            <div class="info-card">
+                <div class="info-icon"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
+                <h3>Save lives</h3>
+                <p>Your voluntary blood donation can help patients who need blood during medical treatment and emergencies.</p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.3"/><path d="M3.2 19c0-3.2 2.6-5.4 5.8-5.4s5.8 2.2 5.8 5.4"/><path d="M16 5.6a3.2 3.2 0 0 1 0 5.8M18.2 14c1.6.7 2.6 2.4 2.6 5"/></svg></div>
+                <h3>Help your community</h3>
+                <p>Connect with people who need blood and become part of a caring donor community.</p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.4s6 6.2 6 10.6a6 6 0 0 1-12 0C6 9.6 12 3.4 12 3.4z"/></svg></div>
+                <h3>Become a donor</h3>
+                <p>Register as a donor and let people know your blood group and where you can donate.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-wrap">
+    <div class="wrap">
+        <div class="cta">
+            <h2>Someone needs your blood.</h2>
+            <p>Become a donor today and be the reason someone smiles tomorrow.</p>
+            <button class="btn btn-light" onclick="goToDonor()">Become a donor</button>
+        </div>
+    </div>
+</section>
+
 </main>
 
 <footer>
-    <h3>🩸 LifeDrop - Blood Donation Bangladesh</h3>
-    <p>Donate Blood. Save Lives. Spread Love.</p>
-    <p>© 2026 LifeDrop. All rights reserved.</p>
+    <div class="wrap">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="color:#fff">
+                    <span class="logo-mark"><svg viewBox="0 0 24 24"><use href="#ic-drop"/></svg></span>LifeDrop
+                </a>
+                <p>Blood donation in Bangladesh. Donate blood, save lives and spread love.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="#how">How it works</a>
+                <button type="button" onclick="goToDonor()">Become a donor</button>
+                <button type="button" onclick="openRecipient()">I need blood</button>
+            </div>
+        </div>
+
+        <div class="footer-bottom">&copy; 2026 LifeDrop. All rights reserved.</div>
+    </div>
 </footer>
 
 <!-- BLOOD RECIPIENT SEARCH POPUP -->
 <div class="recipient-overlay" id="recipientModal" onclick="handleRecipientOverlay(event)">
     <div class="recipient-modal">
         <div class="recipient-heading">
-            <h2>🩸 Find Blood Donors</h2>
-            <button class="recipient-close" onclick="closeRecipient()" aria-label="Close">×</button>
+            <h2>Find blood donors</h2>
+            <button class="recipient-close" onclick="closeRecipient()" aria-label="Close">
+                <svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
         </div>
 
         <p class="recipient-description">
-            Select your required blood group and location
-            to find willing blood donors in your area.
+            Choose the blood group you need and your location to see willing donors in your area.
         </p>
 
         <div class="recipient-fields">
             <div class="recipient-field">
-                <label for="recipientBlood">Blood Group</label>
+                <label for="recipientBlood">Blood group</label>
                 <select id="recipientBlood">
-                    <option value="">Select Blood Group</option>
+                    <option value="">Select blood group</option>
                     <option value="A+">A+</option>
                     <option value="A-">A-</option>
                     <option value="B+">B+</option>
@@ -491,20 +1086,20 @@ footer p{color:#ccc;margin-top:9px;font-size:14px}
             <div class="recipient-field">
                 <label for="recipientDistrict">District</label>
                 <select id="recipientDistrict" disabled>
-                    <option value="">Select Division first</option>
+                    <option value="">Select division first</option>
                 </select>
             </div>
 
             <div class="recipient-field">
                 <label for="recipientUpazila">Upazila</label>
                 <select id="recipientUpazila" disabled>
-                    <option value="">Select District first</option>
+                    <option value="">Select district first</option>
                 </select>
             </div>
         </div>
 
         <button class="recipient-search" id="recipientSearchButton" onclick="searchDonors()">
-            Search Donors
+            Search donors
         </button>
 
         <div class="recipient-status" id="recipientStatus" aria-live="polite"></div>
@@ -517,25 +1112,27 @@ footer p{color:#ccc;margin-top:9px;font-size:14px}
     <div class="connect-modal">
 
         <div class="connect-heading">
-            <h2>❤️ Connect with Donor</h2>
-            <button class="recipient-close" onclick="closeConnect()" type="button">×</button>
+            <h2>Connect with donor</h2>
+            <button class="recipient-close" onclick="closeConnect()" type="button" aria-label="Close">
+                <svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
         </div>
 
         <p class="connect-description">
-            Fill in your contact information to send a blood request to this donor.
+            Share your contact details and we will send your blood request to this donor.
         </p>
 
         <div class="connect-donor">
             <div>
                 <strong id="connectDonorName">Donor</strong>
-                <span id="connectDonorBlood">Blood Group</span>
+                <span id="connectDonorBlood">Blood group</span>
             </div>
         </div>
 
         <form id="connectForm">
 
             <div class="connect-field">
-                <label for="requesterName">Your Name *</label>
+                <label for="requesterName">Your name</label>
                 <input
                     type="text"
                     id="requesterName"
@@ -548,11 +1145,11 @@ footer p{color:#ccc;margin-top:9px;font-size:14px}
             </div>
 
             <div class="connect-field">
-                <label for="requesterAddress">Your Address *</label>
+                <label for="requesterAddress">Your address</label>
                 <input
                     type="text"
                     id="requesterAddress"
-                    placeholder="Enter your full address"
+                    placeholder="Where do you need the blood?"
                     minlength="5"
                     maxlength="500"
                     autocomplete="street-address"
@@ -561,7 +1158,7 @@ footer p{color:#ccc;margin-top:9px;font-size:14px}
             </div>
 
             <div class="connect-field">
-                <label for="requesterPhone">Phone Number *</label>
+                <label for="requesterPhone">Phone number</label>
                 <input
                     type="tel"
                     id="requesterPhone"
@@ -574,16 +1171,16 @@ footer p{color:#ccc;margin-top:9px;font-size:14px}
             </div>
 
             <div class="connect-field">
-                <label for="additionalNote">Additional Note (Optional)</label>
+                <label for="additionalNote">Note for the donor (optional)</label>
                 <textarea
                     id="additionalNote"
-                    placeholder="Write any additional information..."
+                    placeholder="Anything the donor should know, like the hospital or when you need blood"
                     maxlength="1000"
                 ></textarea>
             </div>
 
             <button class="connect-submit" id="connectSubmit" type="submit">
-                Submit Blood Request
+                Send blood request
             </button>
 
             <div class="connect-message" id="connectMessage" aria-live="polite"></div>
@@ -653,7 +1250,7 @@ async function loadDonorLocations(){
     if(locationsLoaded || locationsLoading) return;
 
     locationsLoading = true;
-    recipientStatus.textContent = "Loading Bangladesh divisions...";
+    recipientStatus.textContent = "Loading divisions...";
 
     try{
 
@@ -680,18 +1277,18 @@ async function loadDonorLocations(){
             throw new Error("No divisions received.");
         }
 
-        setOptions(divisionSelect,"Select Division",divisions);
+        setOptions(divisionSelect,"Select division",divisions);
         divisionSelect.disabled = false;
 
-        setOptions(districtSelect,"Select Division first",[]);
+        setOptions(districtSelect,"Select division first",[]);
         districtSelect.disabled = true;
 
-        setOptions(upazilaSelect,"Select District first",[]);
+        setOptions(upazilaSelect,"Select district first",[]);
         upazilaSelect.disabled = true;
 
         locationsLoaded = true;
 
-        recipientStatus.textContent = "Select your blood group and location.";
+        recipientStatus.textContent = "Choose a blood group and your location.";
 
     }catch(error){
 
@@ -701,7 +1298,7 @@ async function loadDonorLocations(){
         divisionSelect.disabled = true;
 
         recipientStatus.textContent =
-            "Could not load Bangladesh locations. Please refresh and try again.";
+            "We could not load the locations. Please refresh the page and try again.";
 
     }finally{
         locationsLoading = false;
@@ -736,14 +1333,14 @@ divisionSelect.addEventListener("change",async function(){
     setOptions(districtSelect,"Loading districts...",[]);
     districtSelect.disabled = true;
 
-    setOptions(upazilaSelect,"Select District first",[]);
+    setOptions(upazilaSelect,"Select district first",[]);
     upazilaSelect.disabled = true;
 
     recipientResults.innerHTML = "";
     recipientStatus.textContent = "";
 
     if(!selectedDivision){
-        setOptions(districtSelect,"Select Division first",[]);
+        setOptions(districtSelect,"Select division first",[]);
         return;
     }
 
@@ -772,10 +1369,10 @@ divisionSelect.addEventListener("change",async function(){
             .filter(Boolean)
             .sort();
 
-        setOptions(districtSelect,"Select District",districts);
+        setOptions(districtSelect,"Select district",districts);
         districtSelect.disabled = false;
 
-        recipientStatus.textContent = "Now select your district and upazila.";
+        recipientStatus.textContent = "Now choose your district and upazila.";
 
     }catch(error){
 
@@ -785,7 +1382,7 @@ divisionSelect.addEventListener("change",async function(){
         districtSelect.disabled = true;
 
         recipientStatus.textContent =
-            "Could not load districts. Please select the Division again.";
+            "We could not load the districts. Please choose the division again.";
     }
 });
 
@@ -794,14 +1391,14 @@ districtSelect.addEventListener("change",function(){
 
     const selectedDistrict = this.value;
 
-    setOptions(upazilaSelect,"Select Upazila",[]);
+    setOptions(upazilaSelect,"Select upazila",[]);
     upazilaSelect.disabled = true;
 
     recipientResults.innerHTML = "";
     recipientStatus.textContent = "";
 
     if(!selectedDistrict){
-        setOptions(upazilaSelect,"Select District first",[]);
+        setOptions(upazilaSelect,"Select district first",[]);
         return;
     }
 
@@ -815,7 +1412,7 @@ districtSelect.addEventListener("change",function(){
 
     setOptions(
         upazilaSelect,
-        "Select Upazila",
+        "Select upazila",
         [...new Set(upazilas)].sort()
     );
 
@@ -857,14 +1454,14 @@ function createDonorCard(donor){
     info.className = "donor-info";
 
     // Profile picture
-    const avatar = document.createElement("img");
-    avatar.className = "donor-avatar";
-    avatar.alt = "Donor profile picture";
-
     const initial = (donor.full_name || "D").trim().charAt(0).toUpperCase();
+    let avatar;
 
     if(donor.avatar_path){
 
+        avatar = document.createElement("img");
+        avatar.className = "donor-avatar";
+        avatar.alt = "";
         avatar.src = getDonorPhotoUrl(donor.avatar_path);
 
         avatar.onerror = function(){
@@ -876,14 +1473,8 @@ function createDonorCard(donor){
 
     }else{
 
-        avatar.classList.add("donor-avatar-fallback");
-        avatar.removeAttribute("src");
-        avatar.alt = "";
-        avatar.style.display = "flex";
-        avatar.style.alignItems = "center";
-        avatar.style.justifyContent = "center";
-        avatar.style.color = "#d71920";
-        avatar.style.fontWeight = "bold";
+        avatar = document.createElement("div");
+        avatar.className = "donor-avatar donor-avatar-fallback";
         avatar.textContent = initial;
     }
 
@@ -898,7 +1489,7 @@ function createDonorCard(donor){
         donor.division,
         donor.district,
         donor.upazila
-    ].filter(Boolean).join(" • ");
+    ].filter(Boolean).join(", ");
 
     textBox.appendChild(name);
     textBox.appendChild(location);
@@ -934,13 +1525,13 @@ async function searchDonors(){
 
     if(!bloodGroup || !division || !district || !upazila){
         recipientStatus.textContent =
-            "Please select Blood Group, Division, District and Upazila.";
+            "Please choose a blood group, division, district and upazila.";
         return;
     }
 
     recipientSearchButton.disabled = true;
     recipientSearchButton.textContent = "Searching...";
-    recipientStatus.textContent = "Searching for willing donors...";
+    recipientStatus.textContent = "Looking for willing donors...";
 
     try{
 
@@ -963,13 +1554,14 @@ async function searchDonors(){
             const empty = document.createElement("div");
             empty.className = "recipient-empty";
             empty.textContent =
-                "No willing donor found for your selected blood group and location.";
+                "We could not find a willing donor for this blood group in your area yet. Try a nearby upazila or district.";
 
             recipientResults.appendChild(empty);
             return;
         }
 
-        recipientStatus.textContent = data.length + " donor(s) found.";
+        recipientStatus.textContent =
+            data.length === 1 ? "1 donor found." : data.length + " donors found.";
 
         data.forEach(donor => {
             recipientResults.appendChild(createDonorCard(donor));
@@ -980,12 +1572,12 @@ async function searchDonors(){
         console.error("Donor search error:",error);
 
         recipientStatus.textContent =
-            "Search failed. Please check your Supabase search function and location names.";
+            "Something went wrong while searching. Please try again in a moment.";
 
     }finally{
 
         recipientSearchButton.disabled = false;
-        recipientSearchButton.textContent = "Search Donors";
+        recipientSearchButton.textContent = "Search donors";
     }
 }
 
@@ -998,10 +1590,13 @@ function openConnect(donor){
         donor.full_name || "Donor";
 
     document.getElementById("connectDonorBlood").textContent =
-        (donor.blood_group || "") + " • " +
-        [donor.district,donor.upazila].filter(Boolean).join(" • ");
+        [donor.blood_group,donor.district,donor.upazila].filter(Boolean).join(", ");
 
     document.getElementById("connectForm").reset();
+
+    const submitButton = document.getElementById("connectSubmit");
+    submitButton.disabled = false;
+    submitButton.textContent = "Send blood request";
 
     const message = document.getElementById("connectMessage");
     message.textContent = "";
@@ -1072,7 +1667,7 @@ document.getElementById("connectForm").addEventListener("submit",async function(
     }
 
     submitButton.disabled = true;
-    submitButton.textContent = "Submitting...";
+    submitButton.textContent = "Sending...";
 
     try{
 
@@ -1090,12 +1685,12 @@ document.getElementById("connectForm").addEventListener("submit",async function(
         if(error) throw error;
 
         message.textContent =
-            "✓ Your blood request has been submitted successfully! Request ID: " +
-            data[0].request_id;
+            "Your blood request has been sent. Your request ID is " +
+            data[0].request_id + ".";
 
         message.classList.add("success");
 
-        submitButton.textContent = "Request Submitted";
+        submitButton.textContent = "Request sent";
 
         // Prevent duplicate submission
         document.getElementById("connectForm").reset();
@@ -1105,12 +1700,12 @@ document.getElementById("connectForm").addEventListener("submit",async function(
         console.error("Blood request error:",error);
 
         message.textContent =
-            "Request could not be submitted: " + error.message;
+            "We could not send your request. " + error.message;
 
         message.classList.add("error");
 
         submitButton.disabled = false;
-        submitButton.textContent = "Submit Blood Request";
+        submitButton.textContent = "Send blood request";
     }
 });
 
