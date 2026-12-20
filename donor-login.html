@@ -94,11 +94,8 @@ header{padding:0 5%}
 <button type="button" class="tab" id="loginTab" onclick="showForm('login')">Member Login</button>
 </div>
 
-<!-- REGISTRATION -->
-
 <section id="registerSection">
 <form id="registerForm">
-
 <div class="form-grid">
 
 <div class="field">
@@ -189,11 +186,8 @@ Already have an account?
 </div>
 </section>
 
-<!-- OTP VERIFICATION -->
-
 <section id="otpSection" class="hidden">
 <div class="otp-box">
-
 <h1>Verify Your Email</h1>
 <p>We have sent an 8-digit verification code to <strong id="otpEmailLabel"></strong>. Enter the code below to activate your LifeDrop account.</p>
 
@@ -214,15 +208,11 @@ placeholder="00000000" required>
 <button type="button" id="resendOtpButton">Resend OTP</button>
 <button type="button" id="backToRegisterButton">Back to Registration</button>
 </div>
-
 </div>
 </section>
 
-<!-- LOGIN -->
-
 <section id="loginSection" class="hidden">
 <form id="loginForm">
-
 <div class="field">
 <label for="loginEmail">Email Address *</label>
 <input type="email" id="loginEmail" placeholder="Enter your email" autocomplete="email" required>
@@ -235,7 +225,6 @@ placeholder="00000000" required>
 
 <button type="submit" class="submit-btn" id="loginButton">Login to Account</button>
 <div class="message" id="loginMessage"></div>
-
 </form>
 
 <div class="form-link">
@@ -261,55 +250,122 @@ const SUPABASE_KEY = "sb_publishable_aytK7cOW0X4r0AHNa7NK8Q_LkBlPW3e";
 let supabaseClient = null;
 
 try {
-    if(SUPABASE_URL.startsWith("https://") && SUPABASE_KEY){
-        supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+    if (SUPABASE_URL.startsWith("https://") && SUPABASE_KEY) {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     }
-} catch(error) {
-    console.error("Supabase initialization error:",error);
+} catch (error) {
+    console.error("Supabase initialization error:", error);
+}
+
+// POPUP SYSTEM
+
+function showNotice(title, message, buttonText = "OK", callback = null) {
+    const oldPopup = document.getElementById("lifedropNotice");
+    if (oldPopup) oldPopup.remove();
+
+    const overlay = document.createElement("div");
+    overlay.id = "lifedropNotice";
+    overlay.style.cssText = `
+        position:fixed;
+        inset:0;
+        z-index:99999;
+        background:rgba(0,0,0,.75);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:20px;
+        backdrop-filter:blur(5px);
+    `;
+
+    const card = document.createElement("div");
+    card.style.cssText = `
+        width:100%;
+        max-width:420px;
+        background:#fff;
+        border-radius:16px;
+        padding:30px 24px;
+        text-align:center;
+        box-shadow:0 20px 60px rgba(0,0,0,.35);
+        animation:cardIn .35s ease both;
+    `;
+
+    const symbol = document.createElement("div");
+    symbol.textContent = "!";
+    symbol.style.cssText = `
+        width:55px;height:55px;margin:0 auto 16px;
+        border-radius:50%;background:#fff0f1;color:#d71920;
+        display:flex;align-items:center;justify-content:center;
+        font-size:28px;font-weight:bold;
+    `;
+
+    const heading = document.createElement("h2");
+    heading.textContent = title;
+    heading.style.cssText = "color:#d71920;font-size:22px;margin-bottom:12px";
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = message;
+    paragraph.style.cssText = "color:#555;font-size:15px;line-height:1.7;margin-bottom:22px";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = buttonText;
+    button.style.cssText = `
+        width:100%;padding:13px;background:linear-gradient(135deg,#e32029,#a90008);
+        color:white;border:0;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;
+    `;
+
+    button.addEventListener("click", function () {
+        overlay.remove();
+        if (typeof callback === "function") callback();
+    });
+
+    card.append(symbol, heading, paragraph, button);
+    overlay.appendChild(card);
+    document.body.appendChild(overlay);
 }
 
 // FORM SWITCHING
 
-function setTab(type){
+function setTab(type) {
     document.querySelector(".tabs").dataset.t = type;
-    document.getElementById("registerTab").classList.toggle("active",type==="register");
-    document.getElementById("loginTab").classList.toggle("active",type==="login");
+    document.getElementById("registerTab").classList.toggle("active", type === "register");
+    document.getElementById("loginTab").classList.toggle("active", type === "login");
 }
 
-function showForm(type){
-
+function showForm(type) {
     const registerSection = document.getElementById("registerSection");
     const loginSection = document.getElementById("loginSection");
     const otpSection = document.getElementById("otpSection");
 
     otpSection.classList.add("hidden");
 
-    if(type === "login"){
+    if (type === "login") {
         registerSection.classList.add("hidden");
         loginSection.classList.remove("hidden");
-    }else{
+    } else {
         loginSection.classList.add("hidden");
         registerSection.classList.remove("hidden");
     }
+
     setTab(type);
 
     document.getElementById("registerMessage").textContent = "";
     document.getElementById("loginMessage").textContent = "";
-    window.scrollTo({top:0,behavior:"smooth"});
+
+    window.scrollTo({top:0, behavior:"smooth"});
 }
 
 // OTP STATE
 
 let pendingVerificationEmail = sessionStorage.getItem("lifedrop_pending_email") || "";
 
-function setOtpMessage(text,color="red"){
+function setOtpMessage(text, color = "red") {
     const el = document.getElementById("otpMessage");
     el.style.color = color;
     el.textContent = text;
 }
 
-function showOtpScreen(email){
-
+function showOtpScreen(email) {
     document.getElementById("registerSection").classList.add("hidden");
     document.getElementById("loginSection").classList.add("hidden");
     document.getElementById("otpSection").classList.remove("hidden");
@@ -318,14 +374,13 @@ function showOtpScreen(email){
     document.getElementById("loginTab").classList.remove("active");
 
     pendingVerificationEmail = String(email || "").trim().toLowerCase();
-
-    sessionStorage.setItem("lifedrop_pending_email",pendingVerificationEmail);
+    sessionStorage.setItem("lifedrop_pending_email", pendingVerificationEmail);
 
     document.getElementById("otpEmailLabel").textContent = pendingVerificationEmail;
     document.getElementById("otpCode").value = "";
     document.getElementById("otpMessage").textContent = "";
 
-    window.scrollTo({top:0,behavior:"smooth"});
+    window.scrollTo({top:0, behavior:"smooth"});
 }
 
 // BANGLADESH DISTRICTS
@@ -343,36 +398,16 @@ const districts = {
 
 const divisionSelect = document.getElementById("division");
 const districtSelect = document.getElementById("district");
+const upazilaSelect = document.getElementById("upazila");
 
-Object.keys(districts).forEach(division=>{
+Object.keys(districts).forEach(division => {
     const option = document.createElement("option");
     option.value = division;
     option.textContent = division;
     divisionSelect.appendChild(option);
 });
 
-divisionSelect.addEventListener("change",function(){
-
-    districtSelect.innerHTML = '<option value="">Select District</option>';
-    resetUpazila();
-
-    if(!this.value){
-        districtSelect.disabled = true;
-        return;
-    }
-
-    districts[this.value].forEach(district=>{
-        const option = document.createElement("option");
-        option.value = district;
-        option.textContent = district;
-        districtSelect.appendChild(option);
-    });
-
-    districtSelect.disabled = false;
-});
-
-
-// BANGLADESH UPAZILAS (by district)
+// BANGLADESH UPAZILAS
 
 const upazilaData = {
 "Dhaka":"Dhamrai,Dohar,Keraniganj,Nawabganj,Savar",
@@ -441,24 +476,40 @@ const upazilaData = {
 "Netrokona":"Atpara,Barhatta,Durgapur,Kalmakanda,Kendua,Khaliajuri,Madan,Mohanganj,Netrokona Sadar,Purbadhala"
 };
 
-const upazilaSelect = document.getElementById("upazila");
-
-function resetUpazila(){
+function resetUpazila() {
     upazilaSelect.innerHTML = '<option value="">Select District First</option>';
     upazilaSelect.disabled = true;
 }
 
-districtSelect.addEventListener("change",function(){
-
+divisionSelect.addEventListener("change", function () {
+    districtSelect.innerHTML = '<option value="">Select District</option>';
     resetUpazila();
 
-    if(!this.value) return;
+    if (!this.value) {
+        districtSelect.disabled = true;
+        return;
+    }
+
+    districts[this.value].forEach(district => {
+        const option = document.createElement("option");
+        option.value = district;
+        option.textContent = district;
+        districtSelect.appendChild(option);
+    });
+
+    districtSelect.disabled = false;
+});
+
+districtSelect.addEventListener("change", function () {
+    resetUpazila();
+
+    if (!this.value) return;
 
     upazilaSelect.innerHTML = '<option value="">Select Upazila</option>';
 
     const list = (upazilaData[this.value] ? upazilaData[this.value].split(",") : []).concat(["Other"]);
 
-    list.forEach(name=>{
+    list.forEach(name => {
         const option = document.createElement("option");
         option.value = name;
         option.textContent = name;
@@ -468,16 +519,24 @@ districtSelect.addEventListener("change",function(){
     upazilaSelect.disabled = false;
 });
 
+// RESET REGISTRATION FORM AFTER SUCCESS
+
+function resetRegistrationForm() {
+    document.getElementById("registerForm").reset();
+    districtSelect.disabled = true;
+    districtSelect.innerHTML = '<option value="">Select Division First</option>';
+    resetUpazila();
+}
+
 // REGISTRATION
 
-document.getElementById("registerForm").addEventListener("submit",async function(event){
-
+document.getElementById("registerForm").addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const message = document.getElementById("registerMessage");
     const button = document.getElementById("registerButton");
 
-    if(!supabaseClient){
+    if (!supabaseClient) {
         message.style.color = "red";
         message.textContent = "Supabase configuration is invalid.";
         return;
@@ -489,19 +548,19 @@ document.getElementById("registerForm").addEventListener("submit",async function
     const bloodGroup = document.getElementById("bloodGroup").value;
     const division = divisionSelect.value;
     const district = districtSelect.value;
-    const upazila = document.getElementById("upazila").value.trim();
+    const upazila = upazilaSelect.value.trim();
     const phone = document.getElementById("phone").value.trim();
     const email = document.getElementById("email").value.trim().toLowerCase();
     const password = document.getElementById("password").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
 
-    if(password !== confirmPassword){
+    if (password !== confirmPassword) {
         message.style.color = "red";
         message.textContent = "Passwords do not match!";
         return;
     }
 
-    if(!/^01[3-9]\d{8}$/.test(phone)){
+    if (!/^01[3-9]\d{8}$/.test(phone)) {
         message.style.color = "red";
         message.textContent = "Please enter a valid Bangladesh mobile number.";
         return;
@@ -511,64 +570,70 @@ document.getElementById("registerForm").addEventListener("submit",async function
     button.textContent = "Sending verification code...";
     message.textContent = "";
 
-    try{
-
-        const {data,error} = await supabaseClient.auth.signUp({
-            email:email,
-            password:password,
-            options:{
-                data:{
-                    name:name,
-                    date_of_birth:dob,
-                    gender:gender,
-                    blood_group:bloodGroup,
-                    division:division,
-                    district:district,
-                    upazila:upazila,
-                    phone:phone
+    try {
+        const {data, error} = await supabaseClient.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+                data: {
+                    name: name,
+                    date_of_birth: dob,
+                    gender: gender,
+                    blood_group: bloodGroup,
+                    division: division,
+                    district: district,
+                    upazila: upazila,
+                    phone: phone
                 }
             }
         });
 
-        if(error) throw error;
+        if (error) throw error;
 
-        if(data.session){
-            message.style.color = "green";
-            message.textContent = "Registration completed. Your email is already confirmed. You can log in.";
-            document.getElementById("registerForm").reset();
-            districtSelect.disabled = true;
-            districtSelect.innerHTML = '<option value="">Select Division First</option>';
-            resetUpazila();
-        }else{
+        if (data.session) {
+            // If email confirmation is disabled, do not leave the user logged in.
+            await supabaseClient.auth.signOut();
+
+            resetRegistrationForm();
+
+            showNotice(
+                "Registration Successful!",
+                "Your donor account request has been submitted and is currently pending admin approval. You will receive an email once your account is approved.",
+                "Continue",
+                function () {
+                    showForm("login");
+                    document.getElementById("loginEmail").value = email;
+                }
+            );
+
+        } else {
             showOtpScreen(email);
-            setOtpMessage("Verification code sent. Check your inbox and spam folder.","green");
+            setOtpMessage("Verification code sent. Check your inbox and spam folder.", "green");
         }
 
-    }catch(error){
+    } catch (error) {
         message.style.color = "red";
         message.textContent = error.message || "Registration failed.";
-    }finally{
+    } finally {
         button.disabled = false;
         button.textContent = "Register as Donor 🩸";
     }
-
 });
 
 // VERIFY 8-DIGIT OTP
 
-document.getElementById("otpForm").addEventListener("submit",async function(event){
-
+document.getElementById("otpForm").addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    const code = document.getElementById("otpCode").value.replace(/\D/g,"").slice(0,8);
+    const code = document.getElementById("otpCode").value.replace(/\D/g, "").slice(0, 8);
     const button = document.getElementById("verifyOtpButton");
 
-    if(!pendingVerificationEmail){
+    if (!pendingVerificationEmail) {
         setOtpMessage("Registration email not found. Please register again.");
         return;
     }
 
-    if(!/^\d{8}$/.test(code)){
+    if (!/^\d{8}$/.test(code)) {
         setOtpMessage("Please enter the complete 8-digit OTP.");
         return;
     }
@@ -576,70 +641,70 @@ document.getElementById("otpForm").addEventListener("submit",async function(even
     button.disabled = true;
     button.textContent = "Verifying...";
 
-    try{
-
-        const {data,error} = await supabaseClient.auth.verifyOtp({
-            email:pendingVerificationEmail,
-            token:code,
-            type:"signup"
+    try {
+        const {data, error} = await supabaseClient.auth.verifyOtp({
+            email: pendingVerificationEmail,
+            token: code,
+            type: "signup"
         });
 
-        if(error) throw error;
+        if (error) throw error;
 
-        if(!data || !data.user){
+        if (!data || !data.user) {
             throw new Error("Verification could not be completed. Please try again.");
         }
 
         const verifiedEmail = pendingVerificationEmail;
 
-        setOtpMessage("Email verified successfully! Redirecting to login...","green");
+        // OTP verification creates a session. Sign out so the member
+        // cannot access the dashboard before admin approval.
+        const {error: signOutError} = await supabaseClient.auth.signOut();
 
-        document.getElementById("loginEmail").value = verifiedEmail;
-        document.getElementById("registerForm").reset();
-
-        districtSelect.disabled = true;
-        districtSelect.innerHTML = '<option value="">Select Division First</option>';
-            resetUpazila();
+        if (signOutError) {
+            console.error("Sign out after OTP verification:", signOutError);
+        }
 
         pendingVerificationEmail = "";
         sessionStorage.removeItem("lifedrop_pending_email");
 
-        setTimeout(()=>{
-            document.getElementById("otpSection").classList.add("hidden");
-            document.getElementById("loginSection").classList.remove("hidden");
-            setTab("login");
+        resetRegistrationForm();
 
-            document.getElementById("loginMessage").style.color = "green";
-            document.getElementById("loginMessage").textContent =
-                "Your email is verified. Please log in with your password.";
+        document.getElementById("loginEmail").value = verifiedEmail;
+        document.getElementById("loginPassword").value = "";
 
-            window.scrollTo({top:0,behavior:"smooth"});
-        },1200);
+        document.getElementById("otpSection").classList.add("hidden");
+        document.getElementById("loginSection").classList.remove("hidden");
+        setTab("login");
 
-    }catch(error){
+        window.scrollTo({top:0, behavior:"smooth"});
 
+        showNotice(
+            "Registration Successful!",
+            "Your email has been verified successfully. Your donor account request has been submitted and is currently pending admin approval. You will receive an email once your account is approved.",
+            "Continue"
+        );
+
+    } catch (error) {
         const raw = error.message || "";
 
-        if(/expired|invalid/i.test(raw)){
+        if (/expired|invalid/i.test(raw)) {
             setOtpMessage("এই OTP-টি ভুল অথবা মেয়াদ শেষ। Resend OTP চাপুন এবং সর্বশেষ ৮-সংখ্যার OTP দিন।");
-        }else{
+        } else {
             setOtpMessage(raw || "Verification failed. Please try again.");
         }
 
-    }finally{
+    } finally {
         button.disabled = false;
         button.textContent = "Verify Email";
     }
-
 });
 
 // RESEND OTP
 
-document.getElementById("resendOtpButton").addEventListener("click",async function(){
-
+document.getElementById("resendOtpButton").addEventListener("click", async function() {
     const button = this;
 
-    if(!pendingVerificationEmail){
+    if (!pendingVerificationEmail) {
         setOtpMessage("No pending registration found. Please register again.");
         return;
     }
@@ -647,59 +712,55 @@ document.getElementById("resendOtpButton").addEventListener("click",async functi
     button.disabled = true;
     button.textContent = "Sending...";
 
-    try{
-
+    try {
         const {error} = await supabaseClient.auth.resend({
-            type:"signup",
-            email:pendingVerificationEmail
+            type: "signup",
+            email: pendingVerificationEmail
         });
 
-        if(error) throw error;
+        if (error) throw error;
 
         document.getElementById("otpCode").value = "";
+        setOtpMessage("নতুন OTP পাঠানো হয়েছে। সর্বশেষ ইমেইলের ৮-সংখ্যার কোডটি দিন।", "green");
 
-        setOtpMessage("নতুন OTP পাঠানো হয়েছে। সর্বশেষ ইমেইলের ৮-সংখ্যার কোডটি দিন।","green");
-
-    }catch(error){
+    } catch (error) {
         setOtpMessage(error.message || "Could not resend OTP.");
-    }finally{
+    } finally {
         button.disabled = false;
         button.textContent = "Resend OTP";
     }
-
 });
 
 // OTP INPUT: ONLY 8 DIGITS
 
-document.getElementById("otpCode").addEventListener("input",function(){
-    this.value = this.value.replace(/\D/g,"").slice(0,8);
+document.getElementById("otpCode").addEventListener("input", function() {
+    this.value = this.value.replace(/\D/g, "").slice(0, 8);
 });
 
 // RESTORE OTP SCREEN AFTER REFRESH
 
-if(pendingVerificationEmail){
+if (pendingVerificationEmail) {
     showOtpScreen(pendingVerificationEmail);
 }
 
 // BACK TO REGISTRATION
 
-document.getElementById("backToRegisterButton").addEventListener("click",function(){
+document.getElementById("backToRegisterButton").addEventListener("click", function() {
     document.getElementById("otpSection").classList.add("hidden");
     document.getElementById("registerSection").classList.remove("hidden");
     setTab("register");
-    window.scrollTo({top:0,behavior:"smooth"});
+    window.scrollTo({top:0, behavior:"smooth"});
 });
 
-// LOGIN AND REDIRECT TO MEMBER DASHBOARD
+// LOGIN WITH ADMIN APPROVAL CHECK
 
-document.getElementById("loginForm").addEventListener("submit",async function(event){
-
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const message = document.getElementById("loginMessage");
     const button = document.getElementById("loginButton");
 
-    if(!supabaseClient){
+    if (!supabaseClient) {
         message.style.color = "red";
         message.textContent = "Supabase configuration missing.";
         return;
@@ -709,158 +770,316 @@ document.getElementById("loginForm").addEventListener("submit",async function(ev
     const password = document.getElementById("loginPassword").value;
 
     button.disabled = true;
-    button.textContent = "Logging in...";
+    button.textContent = "Checking account...";
     message.textContent = "";
 
-    try{
+    try {
+        // STEP 1: SIGN IN
 
-        const {data,error} = await supabaseClient.auth.signInWithPassword({
-            email:email,
-            password:password
+        const {data, error} = await supabaseClient.auth.signInWithPassword({
+            email: email,
+            password: password
         });
 
-        if(error) throw error;
+        if (error) throw error;
 
-        if(!data.session){
+        if (!data.session || !data.user) {
             throw new Error("Login session could not be created. Please try again.");
         }
 
-        message.style.color = "green";
-        message.textContent = "Login successful! Redirecting to your dashboard...";
+        // STEP 2: FETCH PROFILE AND APPROVAL STATUS
 
-        setTimeout(()=>{
-            window.location.href = "member-dashboard.html";
-        },800);
+        const {data: profile, error: profileError} = await supabaseClient
+            .from("profiles")
+            .select("donor_approval_status,is_restricted")
+            .eq("id", data.user.id)
+            .single();
 
-    }catch(error){
+        if (profileError || !profile) {
+            await supabaseClient.auth.signOut();
 
+            throw new Error(
+                "Your donor profile could not be found. Please contact LifeDrop administration."
+            );
+        }
+
+        // STEP 3: RESTRICTED ACCOUNT CHECK
+
+        if (profile.is_restricted === true) {
+            await supabaseClient.auth.signOut();
+
+            button.disabled = false;
+            button.textContent = "Login to Account";
+
+            showNotice(
+                "Account Restricted",
+                "Your LifeDrop account is currently restricted by the administration. Please contact LifeDrop support for assistance."
+            );
+
+            return;
+        }
+
+        // STEP 4: APPROVAL STATUS CHECK
+
+        const approvalStatus = profile.donor_approval_status;
+
+        if (approvalStatus === "Pending") {
+            await supabaseClient.auth.signOut();
+
+            button.disabled = false;
+            button.textContent = "Login to Account";
+
+            showNotice(
+                "Approval Pending",
+                "Your donor account request is currently pending admin approval. You will be able to access your Donor Dashboard once the administration approves your application. Please wait for an approval email."
+            );
+
+            return;
+        }
+
+        if (approvalStatus === "Rejected") {
+            await supabaseClient.auth.signOut();
+
+            button.disabled = false;
+            button.textContent = "Login to Account";
+
+            showNotice(
+                "Application Not Approved",
+                "Unfortunately, your donor application has not been approved by the LifeDrop administration. Please contact our administration team for further information."
+            );
+
+            return;
+        }
+
+        if (approvalStatus === "Approved") {
+            message.style.color = "green";
+            message.textContent = "Login successful! Redirecting to your dashboard...";
+
+            button.textContent = "Login Successful";
+
+            setTimeout(function() {
+                window.location.href = "member-dashboard.html";
+            }, 800);
+
+            return;
+        }
+
+        // UNKNOWN OR EMPTY APPROVAL STATUS
+
+        await supabaseClient.auth.signOut();
+
+        button.disabled = false;
+        button.textContent = "Login to Account";
+
+        showNotice(
+            "Account Verification Required",
+            "Your donor account approval status could not be verified. Please contact LifeDrop administration."
+        );
+
+    } catch (error) {
         message.style.color = "red";
         message.textContent = error.message || "Login failed.";
 
         button.disabled = false;
         button.textContent = "Login to Account";
-
     }
-
 });
 
-// BLOOD BACKGROUND ANIMATION (dripping from top, falling drops, splash, rising pool)
+// BLOOD BACKGROUND ANIMATION
 
-(function(){
+(function() {
     const cv = document.getElementById("bloodCanvas");
     const g = cv.getContext("2d");
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let W,H,drips=[],drops=[],sp=[],rip=[],pool=26,t=0;
-    const R = (a,b)=>a+Math.random()*b;
 
-    function resize(){
-        const d = Math.min(devicePixelRatio||1,2);
-        W = innerWidth; H = innerHeight;
-        cv.width = W*d; cv.height = H*d;
-        g.setTransform(d,0,0,d,0,0);
-        const n = Math.max(6,Math.round(W/120));
+    let W, H, drips = [], drops = [], sp = [], rip = [], pool = 26, t = 0;
+    const R = (a, b) => a + Math.random() * b;
+
+    function resize() {
+        const d = Math.min(devicePixelRatio || 1, 2);
+        W = innerWidth;
+        H = innerHeight;
+
+        cv.width = W * d;
+        cv.height = H * d;
+        g.setTransform(d, 0, 0, d, 0, 0);
+
+        const n = Math.max(6, Math.round(W / 120));
         drips = [];
-        for(let i=0;i<n;i++) drips.push({x:(i+.5)*W/n+R(-25,50),len:R(0,30),max:R(45,110),w:R(6,7),v:R(.25,.45),wait:R(0,120)});
+
+        for (let i = 0; i < n; i++) {
+            drips.push({
+                x:(i + .5) * W / n + R(-25, 50),
+                len:R(0, 30),
+                max:R(45, 110),
+                w:R(6, 7),
+                v:R(.25, .45),
+                wait:R(0, 120)
+            });
+        }
     }
 
-    function tear(x,y,s){
+    function tear(x, y, s) {
         g.beginPath();
-        g.moveTo(x+s,y);
-        g.arc(x,y,s,0,Math.PI,false);
-        g.quadraticCurveTo(x-s*.2,y-s*1.2,x,y-s*2.7);
-        g.quadraticCurveTo(x+s*.2,y-s*1.2,x+s,y);
+        g.moveTo(x + s, y);
+        g.arc(x, y, s, 0, Math.PI, false);
+        g.quadraticCurveTo(x - s * .2, y - s * 1.2, x, y - s * 2.7);
+        g.quadraticCurveTo(x + s * .2, y - s * 1.2, x + s, y);
         g.fill();
     }
 
-    function spawnDrop(x,y,s){ drops.push({x:x,y:y,s:s||R(3,5),v:R(1,2),a:R(.55,.4)}); }
+    function spawnDrop(x, y, s) {
+        drops.push({x:x, y:y, s:s || R(3, 5), v:R(1, 2), a:R(.55, .4)});
+    }
 
-    function frame(){
+    function frame() {
         t++;
-        g.clearRect(0,0,W,H);
+        g.clearRect(0, 0, W, H);
 
-        // top blood band + drips
-        const band = g.createLinearGradient(0,0,0,20);
-        band.addColorStop(0,"#5c0009"); band.addColorStop(1,"#b3101c");
+        const band = g.createLinearGradient(0, 0, 0, 20);
+        band.addColorStop(0, "#5c0009");
+        band.addColorStop(1, "#b3101c");
         g.fillStyle = band;
-        g.fillRect(0,0,W,14);
+        g.fillRect(0, 0, W, 14);
+
         g.fillStyle = "#b3101c";
-        drips.forEach(d=>{
-            if(d.wait>0){ d.wait--; }
-            else{
+
+        drips.forEach(d => {
+            if (d.wait > 0) {
+                d.wait--;
+            } else {
                 d.len += d.v;
                 d.v += .0045;
-                if(d.len>=d.max){
-                    spawnDrop(d.x,d.len+d.w*.6,d.w*.55);
-                    d.len = 6; d.v = R(.25,.2); d.max = R(45,110); d.wait = R(60,260);
+
+                if (d.len >= d.max) {
+                    spawnDrop(d.x, d.len + d.w * .6, d.w * .55);
+                    d.len = 6;
+                    d.v = R(.25, .2);
+                    d.max = R(45, 110);
+                    d.wait = R(60, 260);
                 }
             }
+
             g.beginPath();
-            g.rect(d.x-d.w*.38,0,d.w*.76,d.len);
-            g.arc(d.x,d.len,d.w*.55,0,Math.PI*2);
+            g.rect(d.x - d.w * .38, 0, d.w * .76, d.len);
+            g.arc(d.x, d.len, d.w * .55, 0, Math.PI * 2);
             g.fill();
+
             g.fillStyle = "#ff6b74aa";
-            g.fillRect(d.x-d.w*.2,2,2,Math.max(0,d.len-4));
+            g.fillRect(d.x - d.w * .2, 2, 2, Math.max(0, d.len - 4));
             g.fillStyle = "#b3101c";
         });
 
-        // random rain of blood drops
-        if(!still && Math.random()<.035) spawnDrop(R(0,W),-10,R(3,6));
+        if (!still && Math.random() < .035) {
+            spawnDrop(R(0, W), -10, R(3, 6));
+        }
 
-        // falling drops
-        for(let i=drops.length-1;i>=0;i--){
+        for (let i = drops.length - 1; i >= 0; i--) {
             const d = drops[i];
-            d.v += .13; d.y += d.v;
-            g.fillStyle = "rgba(190,12,26,"+d.a+")";
-            tear(d.x,d.y,d.s);
+
+            d.v += .13;
+            d.y += d.v;
+
+            g.fillStyle = "rgba(190,12,26," + d.a + ")";
+            tear(d.x, d.y, d.s);
+
             g.fillStyle = "rgba(255,255,255,.28)";
-            g.beginPath(); g.arc(d.x-d.s*.35,d.y-d.s*.2,d.s*.22,0,Math.PI*2); g.fill();
-            if(d.y>H-pool){
-                rip.push({x:d.x,r:2,a:.7});
-                for(let k=0;k<5;k++) sp.push({x:d.x,y:H-pool,vx:R(-1.8,3.6),vy:-R(1.5,3),s:R(1,1.6)});
-                pool = Math.min(pool+.35,48);
-                drops.splice(i,1);
+            g.beginPath();
+            g.arc(d.x - d.s * .35, d.y - d.s * .2, d.s * .22, 0, Math.PI * 2);
+            g.fill();
+
+            if (d.y > H - pool) {
+                rip.push({x:d.x, r:2, a:.7});
+
+                for (let k = 0; k < 5; k++) {
+                    sp.push({
+                        x:d.x,
+                        y:H - pool,
+                        vx:R(-1.8, 3.6),
+                        vy:-R(1.5, 3),
+                        s:R(1, 1.6)
+                    });
+                }
+
+                pool = Math.min(pool + .35, 48);
+                drops.splice(i, 1);
             }
         }
 
-        // splash particles
         g.fillStyle = "#c4101d";
-        for(let i=sp.length-1;i>=0;i--){
+
+        for (let i = sp.length - 1; i >= 0; i--) {
             const p = sp[i];
-            p.vy += .18; p.x += p.vx; p.y += p.vy;
-            g.beginPath(); g.arc(p.x,p.y,p.s,0,Math.PI*2); g.fill();
-            if(p.y>H-pool+4) sp.splice(i,1);
+
+            p.vy += .18;
+            p.x += p.vx;
+            p.y += p.vy;
+
+            g.beginPath();
+            g.arc(p.x, p.y, p.s, 0, Math.PI * 2);
+            g.fill();
+
+            if (p.y > H - pool + 4) {
+                sp.splice(i, 1);
+            }
         }
 
-        // blood pool with moving wave
-        pool = Math.max(26,pool-.01);
+        pool = Math.max(26, pool - .01);
+
         g.beginPath();
-        g.moveTo(0,H);
-        for(let x=0;x<=W;x+=10){
-            g.lineTo(x,H-pool+Math.sin(x*.012+t*.03)*4+Math.sin(x*.027-t*.045)*2.5);
+        g.moveTo(0, H);
+
+        for (let x = 0; x <= W; x += 10) {
+            g.lineTo(
+                x,
+                H - pool + Math.sin(x * .012 + t * .03) * 4 +
+                Math.sin(x * .027 - t * .045) * 2.5
+            );
         }
-        g.lineTo(W,H);
+
+        g.lineTo(W, H);
         g.closePath();
-        const pg = g.createLinearGradient(0,H-pool-8,0,H);
-        pg.addColorStop(0,"#c4101d"); pg.addColorStop(1,"#4d0008");
+
+        const pg = g.createLinearGradient(0, H - pool - 8, 0, H);
+        pg.addColorStop(0, "#c4101d");
+        pg.addColorStop(1, "#4d0008");
+
         g.fillStyle = pg;
         g.fill();
 
-        // ripples on the pool surface
-        for(let i=rip.length-1;i>=0;i--){
+        for (let i = rip.length - 1; i >= 0; i--) {
             const r = rip[i];
-            r.r += 1.4; r.a -= .02;
-            if(r.a<=0){ rip.splice(i,1); continue; }
-            g.strokeStyle = "rgba(255,120,128,"+r.a+")";
+
+            r.r += 1.4;
+            r.a -= .02;
+
+            if (r.a <= 0) {
+                rip.splice(i, 1);
+                continue;
+            }
+
+            g.strokeStyle = "rgba(255,120,128," + r.a + ")";
             g.lineWidth = 1.5;
-            g.beginPath(); g.ellipse(r.x,H-pool+2,r.r,r.r*.22,0,0,Math.PI*2); g.stroke();
+            g.beginPath();
+            g.ellipse(r.x, H - pool + 2, r.r, r.r * .22, 0, 0, Math.PI * 2);
+            g.stroke();
         }
 
-        if(!still) requestAnimationFrame(frame);
+        if (!still) {
+            requestAnimationFrame(frame);
+        }
     }
 
-    addEventListener("resize",resize);
+    addEventListener("resize", resize);
     resize();
-    if(still){ drips.forEach(d=>{d.wait=0;d.len=d.max*.6}); }
+
+    if (still) {
+        drips.forEach(d => {
+            d.wait = 0;
+            d.len = d.max * .6;
+        });
+    }
+
     frame();
 })();
 
