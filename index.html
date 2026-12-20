@@ -68,7 +68,7 @@ svg.i{
     stroke-linejoin:round;
 }
 
-.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 32px;}
+.wrap{width:100%;max-width:1760px;margin:0 auto;padding:0 clamp(20px,5.5vw,104px);}
 
 /* ---------- HEADER ---------- */
 
@@ -221,7 +221,7 @@ nav a:hover{color:var(--crimson);}
 .art-area{
     position:relative;
     width:100%;
-    max-width:460px;
+    max-width:540px;
     aspect-ratio:1;
     margin-left:auto;
     display:grid;
@@ -325,7 +325,7 @@ nav a:hover{color:var(--crimson);}
 
 .section{padding:96px 0 0;}
 
-.section-head{max-width:580px;margin-bottom:44px;}
+.section-head{max-width:680px;margin-bottom:48px;}
 
 .section-head h2{
     font-family:var(--font-display);
@@ -754,6 +754,27 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
 
 /* ---------- RESPONSIVE ---------- */
 
+@media(min-width:1500px){
+    .header-inner{height:80px;}
+    nav a{font-size:15px;}
+    .hero{padding:104px 0 112px;}
+    .hero-grid{gap:80px;}
+    .hero h1{font-size:clamp(68px,4.6vw,88px);}
+    .hero-copy{max-width:560px;font-size:19px;}
+    .btn{padding:16px 28px;font-size:15.5px;}
+    .art-area{max-width:600px;}
+    .stat{padding:34px 40px;}
+    .stat strong{font-size:30px;}
+    .section{padding-top:120px;}
+    .section-head h2{font-size:44px;}
+    .section-head p{font-size:17.5px;}
+    .info-card{padding:38px 36px 40px;}
+    .info-card h3{font-size:20px;}
+    .step-panel{padding:44px 44px 46px;}
+    .cta{padding:84px 72px;}
+    .cta h2{font-size:46px;max-width:560px;}
+}
+
 @media(max-width:960px){
     .hero{padding:52px 0 60px;}
     .hero-grid{grid-template-columns:1fr;gap:36px;text-align:center;}
@@ -775,9 +796,16 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
     .hero h1{letter-spacing:-1.6px;}
     .hero-copy{font-size:16px;}
     .hero-actions .btn{flex:1 1 100%;}
-    .stats-row{grid-template-columns:1fr;}
-    .stat{padding:20px 24px;border-right:0;border-bottom:1px solid var(--line);}
-    .stat:last-child{border-bottom:0;}
+    .stats-row{grid-template-columns:repeat(3,1fr);}
+    .stat{padding:18px 10px;text-align:center;}
+    .stat strong{font-size:17px;letter-spacing:-.5px;}
+    .stat span{display:block;font-size:12px;line-height:1.4;}
+    .pill{font-size:12.5px;margin-bottom:20px;text-align:left;}
+    .hero{padding:40px 0 48px;}
+    .art-area{max-width:300px;}
+    .art-chip{left:50%;bottom:2%;transform:translateX(-50%);white-space:nowrap;}
+    .section-head{margin-bottom:32px;}
+    .info-card{padding:26px 22px 28px;}
     .step-panel{padding:26px 22px 28px;}
     .cta{padding:44px 26px;}
     .cta .btn{width:100%;}
@@ -911,7 +939,7 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
             </svg>
 
             <div class="art-chip">
-                <span class="chip-icon"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span>
+                <span class="chip-icon"><svg class="i" viewBox="0 0 24 24"><path d="M12 3.4s6 6.2 6 10.6a6 6 0 0 1-12 0C6 9.6 12 3.4 12 3.4z"/></svg></span>
                 <div>
                     <strong>Find a donor nearby</strong>
                     <span>By blood group and area</span>
