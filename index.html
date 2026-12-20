@@ -962,22 +962,32 @@ districtSelect.addEventListener("change",function(){
         item => item.district === selectedDistrict
     );
 
+    
     const upazilas = district && Array.isArray(district.upazilla)
         ? district.upazilla
         : [];
 
+    // Remove duplicate values and keep Other at the end.
+    const uniqueUpazilas = [
+        ...new Set(upazilas)
+    ].filter(name => name && name !== "Other").sort();
+
+    uniqueUpazilas.push("Other");
+
     setOptions(
         upazilaSelect,
         "Select upazila",
-        [...new Set(upazilas)].sort()
+        uniqueUpazilas
     );
 
-    upazilaSelect.disabled = upazilas.length === 0;
+    // Keep the dropdown enabled even when API has no upazila data.
+    upazilaSelect.disabled = false;
 
     if(upazilas.length === 0){
         recipientStatus.textContent =
-            "No upazila data found for this district.";
+            "No upazila data found for this district. You can select Other.";
     }
+
 });
 
 document.getElementById("recipientBlood").addEventListener("change",clearResults);
