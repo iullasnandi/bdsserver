@@ -166,19 +166,13 @@ header{
 }
 .donation-info h3{font-family:'Outfit',sans-serif;font-size:18px;margin-bottom:6px}
 .donation-info p{font-size:13px;color:var(--muted);line-height:1.7}
-.donation-buttons{display:flex;gap:13px;margin-top:23px}
-.donation-buttons button{
-    flex:1;padding:14px;border:1px solid transparent;border-radius:10px;
-    font-size:14px;font-weight:700;cursor:pointer;transition:.2s
+.donation-status{
+    margin-top:19px;padding:15px 17px;border-radius:9px;
+    font-size:13px;font-weight:700;line-height:1.7
 }
-.yes-btn{background:#168444;color:#fff}
-.no-btn{background:#fff0f0;color:var(--red);border-color:#ffd5d7!important}
-.donation-buttons button:disabled{opacity:.5;cursor:not-allowed}
-.donation-buttons button.selected{outline:3px solid #252535;outline-offset:3px}
-.donation-status{margin-top:19px;padding:13px 15px;border-radius:9px;font-size:13px;font-weight:700;line-height:1.6}
 .donation-status.yes{background:#e9f8ef;color:#168444}
 .donation-status.no{background:#fff0f0;color:var(--red)}
-.donation-status.error{background:#fff4e5;color:#795018}
+.donation-status.unset{background:#fff8e9;color:#795018}
 
 /* PROFILE DETAILS */
 .profile-card{
@@ -280,7 +274,6 @@ footer{text-align:center;padding:27px 15px;color:#999;font-size:12px;margin-top:
     .photo-actions{width:100%;align-items:flex-start;flex-direction:row;flex-wrap:wrap}
     .section-heading h2{font-size:19px}
     .donation-card,.profile-card{padding:20px}
-    .donation-buttons{flex-direction:column}
     .notice{align-items:flex-start}
     .restriction-card{padding:28px 21px}
 }
@@ -381,7 +374,7 @@ footer{text-align:center;padding:27px 15px;color:#999;font-size:12px;margin-top:
         <div class="section-heading">
             <div>
                 <h2>Donation Preference</h2>
-                <p>Control whether recipients can find you.</p>
+                <p>Your donation preference is managed by LifeDrop administration.</p>
             </div>
         </div>
 
@@ -389,19 +382,17 @@ footer{text-align:center;padding:27px 15px;color:#999;font-size:12px;margin-top:
             <div class="donation-top">
                 <div class="donation-icon">❤️</div>
                 <div class="donation-info">
-                    <h3>Are you willing to donate blood?</h3>
+                    <h3>Blood Donation Availability</h3>
                     <p>
-                        Choose Yes to appear in recipient searches.
-                        You can change your preference anytime.
+                        Your current donation preference is shown below.
+                        Only the LifeDrop administrator can change this setting.
                     </p>
                 </div>
             </div>
 
-            <div class="donation-buttons">
-                <button class="yes-btn" id="yesButton" type="button">❤️ Yes, I'm willing</button>
-                <button class="no-btn" id="noButton" type="button">No, not now</button>
+            <div id="donationStatus" class="donation-status unset">
+                Checking donation preference...
             </div>
-            <div id="donationStatus" class="donation-status hidden"></div>
         </section>
 
         <div class="section-heading">
@@ -492,7 +483,6 @@ const removePhotoButton = document.getElementById("removePhotoButton");
 
 let currentUser = null;
 let currentProfile = null;
-let currentWillingness = false;
 let currentAvatarPath = null;
 
 // ==========================================
@@ -547,8 +537,6 @@ async function showAccessDenied(title,message,note){
 
     document.getElementById("restrictionOverlay").classList.add("active");
 
-    // End the authenticated session.
-    // The popup remains visible until the user clicks Back to Login.
     try{
         await supabaseClient.auth.signOut();
     }catch(error){
@@ -607,7 +595,6 @@ async function checkDonorApproval(profile){
         return false;
     }
 
-    // Unknown or missing approval status must never grant access.
     await showAccessDenied(
         "Approval Status Unavailable",
         "We could not verify your donor application approval status. Please contact LifeDrop administration.",
@@ -796,83 +783,33 @@ async function removeProfilePhoto(){
 }
 
 // ==========================================
-// DONATION STATUS
+// ADMIN-CONTROLLED DONATION PREFERENCE
+// READ ONLY FOR MEMBERS
 // ==========================================
 
 function renderDonationStatus(value){
 
-    currentWillingness = value === true;
-
     const statusBox = document.getElementById("donationStatus");
-    const yesButton = document.getElementById("yesButton");
-    const noButton = document.getElementById("noButton");
 
-    yesButton.classList.toggle("selected",currentWillingness);
-    noButton.classList.toggle("selected",!currentWillingness);
+    statusBox.classList.remove("yes","no","unset");
 
-    statusBox.classList.remove("hidden","yes","no","error");
+    if(value === true){
 
-    if(currentWillingness){
         statusBox.classList.add("yes");
         statusBox.textContent =
-            "Status: YES. Recipients can find you in donor searches.";
-    }else{
+            "Status: YES — The administrator has marked you as willing to donate blood. Recipients can find you in donor searches.";
+
+    }else if(value === false){
+
         statusBox.classList.add("no");
         statusBox.textContent =
-            "Status: NO. You are hidden from recipient searches.";
-    }
-}
+            "Status: NO — The administrator has marked you as unavailable for blood donation. You will not appear in recipient searches.";
 
-async function updateDonationStatus(value){
+    }else{
 
-    if(!currentUser || !currentProfile) return;
-
-    // Extra protection: only approved members can change this setting.
-    if(
-        String(currentProfile.donor_approval_status || "").toLowerCase()
-        !== "approved"
-    ){
-        return;
-    }
-
-    if(value === currentWillingness) return;
-
-    const yesButton = document.getElementById("yesButton");
-    const noButton = document.getElementById("noButton");
-    const statusBox = document.getElementById("donationStatus");
-
-    yesButton.disabled = true;
-    noButton.disabled = true;
-
-    statusBox.classList.remove("hidden","yes","no","error");
-    statusBox.textContent = "Updating your preference...";
-
-    try{
-
-        const {data,error} = await supabaseClient
-            .from("profiles")
-            .update({is_willing_to_donate:value})
-            .eq("id",currentUser.id)
-            .select("is_willing_to_donate")
-            .single();
-
-        if(error) throw error;
-
-        renderDonationStatus(data.is_willing_to_donate);
-
-    }catch(error){
-
-        console.error("Donation preference update error:",error);
-
-        statusBox.classList.remove("yes","no");
-        statusBox.classList.add("error");
-        statusBox.classList.remove("hidden");
-        statusBox.textContent = "Could not update: " + error.message;
-
-    }finally{
-
-        yesButton.disabled = false;
-        noButton.disabled = false;
+        statusBox.classList.add("unset");
+        statusBox.textContent =
+            "Your donation preference has not been set by the administrator yet.";
     }
 }
 
@@ -918,14 +855,12 @@ async function loadDashboard(){
         }
 
         // STEP 1: CHECK ADMIN RESTRICTION.
-        // Restricted accounts cannot access the dashboard.
         if(profile.is_restricted === true){
             await showRestrictedAccount(profile.restriction_reason);
             return;
         }
 
         // STEP 2: CHECK DONOR APPROVAL.
-        // Only Approved members can access the dashboard.
         const isApproved = await checkDonorApproval(profile);
 
         if(!isApproved){
@@ -963,8 +898,9 @@ async function loadDashboard(){
         document.getElementById("upazila").textContent = profile.upazila || "Not provided";
         document.getElementById("createdAt").textContent = formatDateTime(profile.created_at);
 
-        // DONATION PREFERENCE
-        renderDonationStatus(profile.is_willing_to_donate === true);
+        // SHOW ADMIN-SET DONATION PREFERENCE.
+        // This dashboard does not update this database field.
+        renderDonationStatus(profile.is_willing_to_donate);
 
         loading.classList.add("hidden");
         dashboard.classList.remove("hidden");
@@ -999,18 +935,6 @@ photoInput.addEventListener("change",function(){
 
 removePhotoButton.addEventListener("click",function(){
     removeProfilePhoto();
-});
-
-// ==========================================
-// DONATION BUTTON EVENTS
-// ==========================================
-
-document.getElementById("yesButton").addEventListener("click",function(){
-    updateDonationStatus(true);
-});
-
-document.getElementById("noButton").addEventListener("click",function(){
-    updateDonationStatus(false);
 });
 
 // ==========================================
