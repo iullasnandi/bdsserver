@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -654,14 +655,16 @@ tbody tr:hover{background:#fcfcfd;}
 
 .status-select{
     width:100%;
-    height:42px;
-    padding:0 11px;
+    height:36px;
+    padding:0 9px;
     border:1px solid #e1e3e8;
     border-radius:7px;
     background:white;
     outline:none;
-    font-size:12px;
+    font-size:11px;
 }
+
+.status-select:focus{border-color:var(--red);}
 
 /* RESPONSIVE */
 
@@ -898,7 +901,7 @@ tbody tr:hover{background:#fcfcfd;}
             <section class="page" id="page-members">
                 <div class="page-heading">
                     <h1>Member Management</h1>
-                    <p>View member information and manage account access.</p>
+                    <p>View member information and manage account access and donation preferences.</p>
                 </div>
 
                 <div class="panel">
@@ -1096,7 +1099,6 @@ tbody tr:hover{background:#fcfcfd;}
         </div>
 
         <div class="modal-actions">
-            <button class="action-btn view-btn" id="retryApprovalEmailButton" style="display:none" onclick="retryApprovalEmail()">Retry Approval Email</button>
             <button class="action-btn view-btn" onclick="closeModal('donorModal')">Close</button>
         </div>
 
@@ -1300,15 +1302,11 @@ async function loadAll(){
             (a,b) => new Date(b.created_at || 0) - new Date(a.created_at || 0)
         );
 
-        /*
-           IMPORTANT:
-           Donor Requests array-তে শুধু Pending applications রাখা হবে।
-           Approved এবং Rejected applications এই তালিকায় আসবে না।
-           Approved members All Members section-এ আগের মতো থাকবে।
-        */
-
+        // Only Pending donor applications appear in this section.
         donorRequests = (donorResult.data || [])
-            .filter(item => item.donor_approval_status === "Pending")
+            .filter(item =>
+                String(item.donor_approval_status || "").toLowerCase() === "pending"
+            )
             .sort(
                 (a,b) => new Date(b.created_at || 0) - new Date(a.created_at || 0)
             );
@@ -1388,7 +1386,7 @@ function renderOverview(){
     $("totalDonors").textContent = members.filter(member =>
         member.is_willing_to_donate === true &&
         member.is_restricted !== true &&
-        member.donor_approval_status === "Approved"
+        String(member.donor_approval_status || "").toLowerCase() === "approved"
     ).length;
 
     $("totalRequests").textContent = requests.length;
@@ -1397,9 +1395,7 @@ function renderOverview(){
         member => member.is_restricted === true
     ).length;
 
-    const pendingCount = donorRequests.length;
-
-    $("pendingDonorBadge").textContent = pendingCount;
+    $("pendingDonorBadge").textContent = donorRequests.length;
 
     $("recentMembers").innerHTML = members.slice(0,5).map(member => `
         <tr>
@@ -1468,9 +1464,14 @@ function renderMembers(){
             <td>${escapeHTML(member.phone || "—")}</td>
             <td>${escapeHTML(locationText(member))}</td>
             <td>
-                ${member.is_willing_to_donate
-                    ? badge("Willing","green")
-                    : badge("Not Willing","gray")}
+                <select
+                    class="status-select"
+                    style="width:115px;height:32px;"
+                    data-willingness-member="${escapeHTML(member.member_id)}"
+                    aria-label="Donation preference for ${escapeHTML(member.full_name || "member")}">
+                    <option value="true" ${member.is_willing_to_donate === true ? "selected" : ""}>Yes</option>
+                    <option value="false" ${member.is_willing_to_donate !== true ? "selected" : ""}>No</option>
+                </select>
             </td>
             <td>
                 ${member.is_restricted
@@ -1490,6 +1491,40 @@ function renderMembers(){
     `).join("") || `
         <tr><td colspan="8" class="empty">No matching members found.</td></tr>
     `;
+}
+
+/* ADMIN UPDATE DONATION PREFERENCE */
+
+async function updateDonationWillingness(memberId,value){
+    const willing = value === "true";
+
+    try{
+        const {error} = await supabaseClient.rpc(
+            "admin_set_member_donation_willingness",
+            {
+                p_member_id:memberId,
+                p_willing:willing
+            }
+        );
+
+        if(error) throw error;
+
+        const member = members.find(item =>
+            String(item.member_id) === String(memberId)
+        );
+
+        if(member){
+            member.is_willing_to_donate = willing;
+        }
+
+        renderOverview();
+        renderMembers();
+
+    }catch(error){
+        console.error("Donation preference update error:",error);
+        alert("Could not update donation preference: " + error.message);
+        await loadAll();
+    }
 }
 
 /* DONOR REQUEST MANAGEMENT - PENDING ONLY */
@@ -1515,8 +1550,6 @@ function renderDonorRequests(){
         `${filtered.length} pending applications shown out of ${donorRequests.length}`;
 
     $("donorRequestsTable").innerHTML = filtered.map(item => {
-        const status = "Pending";
-
         const actions = `
             <button class="action-btn view-btn"
                 data-donor-view="${escapeHTML(item.member_id)}">View</button>
@@ -1536,7 +1569,7 @@ function renderDonorRequests(){
                 <td>${escapeHTML(item.blood_group || "—")}</td>
                 <td>${escapeHTML(locationText(item))}</td>
                 <td>${escapeHTML(formatDate(item.created_at))}</td>
-                <td>${approvalBadge(status)}</td>
+                <td>${approvalBadge("Pending")}</td>
                 <td>${actions}</td>
             </tr>
         `;
@@ -1585,18 +1618,17 @@ function openDonor(memberId){
         </div>
     `).join("");
 
-    const pending = item.donor_approval_status === "Pending";
+    const pending =
+        String(item.donor_approval_status || "").toLowerCase() === "pending";
 
     $("approveDonorButton").style.display = pending ? "" : "none";
     $("rejectDonorButton").style.display = pending ? "" : "none";
-    $("retryApprovalEmailButton").style.display =
-        item.donor_approval_status === "Approved" ? "" : "none";
 
     $("donorModalMessage").textContent = "";
     $("donorModal").classList.add("active");
 }
 
-/* APPROVE DONOR */
+/* APPROVE DONOR - NO CONFIRMATION EMAIL */
 
 async function approveDonor(memberId){
     const item = donorRequests.find(row =>
@@ -1605,7 +1637,7 @@ async function approveDonor(memberId){
 
     if(!item) return;
 
-    if(item.donor_approval_status !== "Pending"){
+    if(String(item.donor_approval_status || "").toLowerCase() !== "pending"){
         alert("This donor application has already been reviewed.");
         return;
     }
@@ -1631,96 +1663,24 @@ async function approveDonor(memberId){
 
         if(error) throw error;
 
+        // Reload dashboard data. No approval email is sent.
         await loadAll();
 
-        selectedDonor = null;
-
         $("donorModalMessage").textContent =
-            "Donor application approved. Sending approval email...";
+            "Donor application approved successfully.";
 
-        const emailResult = await sendApprovalEmail(memberId);
-
-        if(emailResult.success){
-            $("donorModalMessage").textContent =
-                "Donor application approved successfully. Approval email sent.";
-        }else{
-            $("donorModalMessage").textContent =
-                "Donor application approved, but the approval email could not be sent. " +
-                emailResult.message +
-                " You can use Retry Approval Email.";
-        }
+        $("donorDetailStatus").innerHTML =
+            approvalBadge("Approved");
 
         $("approveDonorButton").style.display = "none";
         $("rejectDonorButton").style.display = "none";
-        $("retryApprovalEmailButton").style.display = "";
 
-        $("donorDetailStatus").innerHTML = approvalBadge("Approved");
+        selectedDonor = null;
 
     }catch(error){
         console.error("Donor approval error:",error);
         $("donorModalMessage").textContent =
             "Could not approve donor application: " + error.message;
-    }finally{
-        button.disabled = false;
-    }
-}
-
-/* SEND APPROVAL EMAIL THROUGH EDGE FUNCTION */
-
-async function sendApprovalEmail(memberId){
-    try{
-        const {data:{session},error:sessionError} =
-            await supabaseClient.auth.getSession();
-
-        if(sessionError) throw sessionError;
-        if(!session) throw new Error("Admin session not found. Please sign in again.");
-
-        const {data,error} = await supabaseClient.functions.invoke(
-            "send-donor-approval-email",
-            {
-                body:{member_id:memberId}
-            }
-        );
-
-        if(error) throw error;
-
-        if(data && data.success === false){
-            throw new Error(data.message || "Email service returned an error.");
-        }
-
-        return {success:true};
-
-    }catch(error){
-        console.error("Approval email error:",error);
-        return {
-            success:false,
-            message:error.message || "Unknown email error."
-        };
-    }
-}
-
-/* RETRY APPROVAL EMAIL */
-
-async function retryApprovalEmail(){
-    const memberId = selectedDonor?.member_id ||
-        $("donorModal").dataset.approvedMemberId;
-
-    if(!memberId) return;
-
-    const button = $("retryApprovalEmailButton");
-    button.disabled = true;
-    $("donorModalMessage").textContent = "Retrying approval email...";
-
-    try{
-        const result = await sendApprovalEmail(memberId);
-
-        if(result.success){
-            $("donorModalMessage").textContent =
-                "Approval email sent successfully.";
-        }else{
-            $("donorModalMessage").textContent =
-                "Email could not be sent: " + result.message;
-        }
     }finally{
         button.disabled = false;
     }
@@ -1735,7 +1695,7 @@ async function rejectDonor(memberId){
 
     if(!item) return;
 
-    if(item.donor_approval_status !== "Pending"){
+    if(String(item.donor_approval_status || "").toLowerCase() !== "pending"){
         alert("This donor application has already been reviewed.");
         return;
     }
@@ -2182,6 +2142,23 @@ document.addEventListener("click",function(event){
     if(rejectDonorButton){
         openDonor(rejectDonorButton.dataset.donorReject);
     }
+});
+
+/* DONATION PREFERENCE CHANGE */
+
+document.addEventListener("change",function(event){
+    const selector = event.target.closest("[data-willingness-member]");
+
+    if(!selector) return;
+
+    const memberId = selector.dataset.willingnessMember;
+    const value = selector.value;
+
+    selector.disabled = true;
+
+    updateDonationWillingness(memberId,value).finally(() => {
+        selector.disabled = false;
+    });
 });
 
 /* SEARCH AND FILTER */
