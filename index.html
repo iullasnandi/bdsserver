@@ -44,6 +44,7 @@ body{
     overflow-x:hidden;
     -webkit-font-smoothing:antialiased;
 }
+img,svg{max-width:100%;}
 button,input,select,textarea{font:inherit;color:inherit;}
 button{cursor:pointer;}
 a{color:inherit;}
@@ -138,7 +139,7 @@ nav a:hover{color:var(--crimson);}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
 .hero-note{margin-top:28px;color:var(--muted);font-size:13.5px;}
 
-/* HERO BACKGROUND ANIMATION (realistic) */
+/* HERO BACKGROUND ANIMATION (desktop: full background) */
 .hero-bg{
     position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.7;
     -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 30%,#000 100%);
@@ -327,7 +328,7 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
 .recipient-close{
     width:34px;height:34px;display:grid;place-items:center;
     border:0;border-radius:50%;background:var(--bg);
-    color:var(--ink-2);transition:background .2s;
+    color:var(--ink-2);transition:background .2s;flex-shrink:0;
 }
 .recipient-close:hover{background:var(--line);}
 .recipient-close svg.i{width:16px;height:16px;}
@@ -409,7 +410,7 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
 .connect-message.error{color:#a50f1b;}
 .connect-message.success{color:var(--green);}
 
-/* RESPONSIVE */
+/* RESPONSIVE: LARGE SCREENS */
 @media(min-width:1500px){
     .header-inner{height:80px;}
     nav a{font-size:15px;}
@@ -429,6 +430,8 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
     .cta{padding:84px 72px;}
     .cta h2{font-size:46px;max-width:560px;}
 }
+
+/* RESPONSIVE: TABLET & MOBILE */
 @media(max-width:960px){
     .hero{padding:56px 0 64px;}
     .hero-grid{text-align:center;}
@@ -441,27 +444,80 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
     .section{padding-top:72px;}
     .cta-wrap{padding:72px 0;}
 }
+
 @media(max-width:640px){
-    .wrap{padding:0 20px;}
-    .header-inner{height:64px;}
-    nav{gap:16px;}
+    body{font-size:14.5px;}
+
+    /* Layout base */
+    .wrap{padding:0 18px;}
+    .header-inner{height:62px;}
+    .logo{font-size:19px;}
+    .logo-mark{width:30px;height:30px;}
+    nav{gap:10px;}
     nav a{display:none;}
-    .hero h1{letter-spacing:-1.6px;}
-    .hero-copy{font-size:16px;}
-    .hero-actions .btn{flex:1 1 100%;}
-    .stats-row{grid-template-columns:repeat(3,1fr);}
-    .stat{padding:18px 10px;text-align:center;}
-    .stat strong{font-size:17px;letter-spacing:-.5px;}
-    .stat span{display:block;font-size:12px;line-height:1.4;}
-    .pill{font-size:12.5px;margin-bottom:20px;text-align:left;}
-    .hero{padding:40px 0 48px;}
-    .section-head{margin-bottom:32px;}
-    .info-card{padding:26px 22px 28px;}
-    .step-panel{padding:26px 22px 28px;}
-    .cta{padding:44px 26px;}
+    nav .btn-sm{padding:9px 14px;font-size:13px;}
+
+    /* Hero: text first, animation as a band below */
+    .hero{padding:32px 0 0;}
+    .hero-grid{gap:0;}
+    .pill{font-size:12px;padding:6px 12px 6px 10px;margin-bottom:18px;max-width:100%;text-align:left;line-height:1.35;}
+    .hero h1{font-size:40px;letter-spacing:-1.4px;line-height:1.08;margin-bottom:16px;}
+    .hero-copy{font-size:15px;line-height:1.7;margin-bottom:24px;}
+    .hero-actions{flex-direction:column;gap:10px;width:100%;}
+    .hero-actions .btn{width:100%;padding:14px 18px;}
+    .hero-note{margin-top:18px;font-size:13px;}
+
+    /* Animation sits below text as a normal block, never overlapping */
+    .hero-bg{
+        position:relative;inset:auto;
+        opacity:1;
+        margin:30px -18px 0;
+        -webkit-mask-image:none;mask-image:none;
+        background:linear-gradient(180deg,#fff 0%,rgba(251,230,232,.35) 100%);
+        border-top:1px solid var(--line-soft);
+    }
+    .hero-bg svg{height:auto;width:100%;aspect-ratio:1200/520;}
+
+    /* Stats */
+    .stats{padding:0 0 4px;}
+    .stats-row{border-radius:14px;}
+    .stat{padding:16px 8px;text-align:center;}
+    .stat strong{font-size:16px;letter-spacing:-.5px;margin-bottom:2px;}
+    .stat span{display:block;font-size:11.5px;line-height:1.4;}
+
+    /* Sections */
+    .section{padding-top:56px;}
+    .section-head{margin-bottom:26px;}
+    .section-head h2{font-size:26px;letter-spacing:-.9px;}
+    .section-head p{font-size:15px;}
+    .steps{gap:14px;}
+    .step-panel{padding:24px 18px 26px;border-radius:16px;}
+    .step-panel h3{font-size:18px;margin-bottom:18px;}
+    .step-list{gap:18px;}
+    .step-list li{padding-left:44px;}
+    .step-list li::before{width:28px;height:28px;font-size:13px;}
+    .info-card{padding:22px 20px 24px;}
+    .info-icon{margin-bottom:16px;}
+    .info-card h3{font-size:17px;}
+
+    /* CTA */
+    .cta-wrap{padding:56px 0;}
+    .cta{padding:40px 24px;border-radius:20px;}
+    .cta h2{font-size:26px;letter-spacing:-.8px;}
+    .cta p{font-size:15px;margin-bottom:22px;}
     .cta .btn{width:100%;}
-    .footer-top{flex-direction:column;}
+
+    /* Footer */
+    footer{padding:40px 0 28px;}
+    .footer-top{flex-direction:column;gap:22px;padding-bottom:26px;}
+    .footer-links{gap:18px 22px;}
+    .footer-bottom{font-size:12px;}
+
+    /* Modal form fields */
+    .recipient-modal,.connect-modal{padding:24px 18px;}
+    .recipient-heading h2,.connect-heading h2{font-size:19px;}
 }
+
 @media(max-width:600px){
     .recipient-overlay,.connect-overlay{align-items:flex-end;padding:0;}
     .recipient-modal,.connect-modal{
@@ -478,6 +534,7 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
     .recipient-card{align-items:flex-start;}
     .connect-btn{padding:9px 13px;font-size:12.5px;}
 }
+
 @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
     *,*::before,*::after{animation:none!important;transition:none!important;}
@@ -511,6 +568,25 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
 <main>
 
 <section class="hero">
+
+    <div class="wrap hero-grid">
+        <div class="hero-text">
+            <div class="pill"><span class="pill-dot"></span>Blood donation network across Bangladesh</div>
+            <h1>Give blood.<br>Give life.</h1>
+            <p class="hero-copy">
+                A single donation can make a huge difference. Join our community of
+                voluntary donors and help someone get another chance at life.
+            </p>
+            <div class="hero-actions">
+                <button class="btn btn-primary" onclick="goToDonor()">
+                    Become a donor
+                    <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <button class="btn btn-ghost" onclick="openRecipient()">I need blood</button>
+            </div>
+            <p class="hero-note">Be someone's reason to live.</p>
+        </div>
+    </div>
 
     <!-- HERO LIVE ANIMATION: donor → blood bag → tube → patient + monitor -->
     <div class="hero-bg" aria-hidden="true">
@@ -648,24 +724,6 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
     </svg>
     </div>
 
-    <div class="wrap hero-grid">
-        <div class="hero-text">
-            <div class="pill"><span class="pill-dot"></span>Blood donation network across Bangladesh</div>
-            <h1>Give blood.<br>Give life.</h1>
-            <p class="hero-copy">
-                A single donation can make a huge difference. Join our community of
-                voluntary donors and help someone get another chance at life.
-            </p>
-            <div class="hero-actions">
-                <button class="btn btn-primary" onclick="goToDonor()">
-                    Become a donor
-                    <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </button>
-                <button class="btn btn-ghost" onclick="openRecipient()">I need blood</button>
-            </div>
-            <p class="hero-note">Be someone's reason to live.</p>
-        </div>
-    </div>
 </section>
 
 <section class="stats">
