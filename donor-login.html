@@ -5,9 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
-<title>Donor Registration & Login - LifeDrop</title>
-
+<title>Donor Registration | LifeDrop</title>
+<link rel="icon" type="image/png" href="./bds-server.png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
@@ -75,9 +76,6 @@ section:not(.hidden){animation:swap .5s ease both}
 .back-home{display:block;text-align:center;margin-top:22px;color:#777;text-decoration:none;font-size:14px;transition:.2s}
 .back-home:hover{color:#d71920}
 footer{text-align:center;padding:25px;color:#ffb9bd;font-size:13px}
-
-/* PROFILE PHOTO UPLOAD */
-
 .photo-upload-box{display:flex;align-items:center;gap:20px;padding:17px;border:1px solid #eee;border-radius:12px;background:#fffafa}
 .photo-preview{width:105px;height:105px;flex-shrink:0;border-radius:50%;background:#fff0f1;border:2px dashed #e5a5aa;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#a66;font-size:12px;text-align:center}
 .photo-preview img{width:100%;height:100%;object-fit:cover}
@@ -86,13 +84,12 @@ footer{text-align:center;padding:25px;color:#ffb9bd;font-size:13px}
 .photo-upload-content small{display:block;color:#888;margin-top:9px;line-height:1.5}
 #removeProfilePhoto{border:0;background:none;color:#d71920;font-size:13px;font-weight:bold;cursor:pointer;margin-top:10px}
 #removeProfilePhoto:hover{text-decoration:underline}
-
+.photo-status{font-size:13px;color:#777;margin-top:8px;line-height:1.5}
 @keyframes beat{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.22)}30%{transform:scale(.96)}}
 @keyframes ecg{0%{stroke-dashoffset:260}60%,100%{stroke-dashoffset:0}}
 @keyframes flow{to{background-position:200% 0}}
 @keyframes cardIn{from{opacity:0;transform:translateY(40px) scale(.97)}}
 @keyframes swap{from{opacity:0;transform:translateY(14px)}}
-
 @media(max-width:600px){
 header{padding:0 5%}
 .logo{font-size:20px}
@@ -135,18 +132,11 @@ header{padding:0 5%}
 </p>
 
 <div class="tabs" data-t="register">
-    <button type="button" class="tab active" id="registerTab" onclick="showForm('register')">
-        Donor Registration
-    </button>
-    <button type="button" class="tab" id="loginTab" onclick="showForm('login')">
-        Member Login
-    </button>
+    <button type="button" class="tab active" id="registerTab" onclick="showForm('register')">Donor Registration</button>
+    <button type="button" class="tab" id="loginTab" onclick="showForm('login')">Member Login</button>
 </div>
 
-<!-- REGISTRATION -->
-
 <section id="registerSection">
-
 <form id="registerForm">
 
 <div class="form-grid">
@@ -188,23 +178,17 @@ header{padding:0 5%}
 
     <div class="field">
         <label for="division">Division *</label>
-        <select id="division" required>
-            <option value="">Select Division</option>
-        </select>
+        <select id="division" required><option value="">Select Division</option></select>
     </div>
 
     <div class="field">
         <label for="district">District *</label>
-        <select id="district" required disabled>
-            <option value="">Select Division First</option>
-        </select>
+        <select id="district" required disabled><option value="">Select Division First</option></select>
     </div>
 
     <div class="field">
         <label for="upazila">Upazila *</label>
-        <select id="upazila" required disabled>
-            <option value="">Select District First</option>
-        </select>
+        <select id="upazila" required disabled><option value="">Select District First</option></select>
     </div>
 
     <div class="field">
@@ -215,12 +199,11 @@ header{padding:0 5%}
     <div class="field full">
         <label for="profilePhoto">Profile Picture (Optional)</label>
         <div class="photo-upload-box">
-            <div class="photo-preview" id="photoPreview">
-                <span>Profile Preview</span>
-            </div>
+            <div class="photo-preview" id="photoPreview"><span>Profile Preview</span></div>
             <div class="photo-upload-content">
-                <input type="file" id="profilePhoto" accept="image/jpeg,image/png,image/webp">
-                <small>JPG, PNG or WEBP. Maximum file size: 5 MB.</small>
+                <input type="file" id="profilePhoto" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif">
+                <small>JPG, PNG, WEBP, HEIC or HEIF. Maximum file size: 5 MB. HEIC/HEIF images will be converted to JPEG automatically.</small>
+                <div class="photo-status" id="photoStatus" aria-live="polite"></div>
                 <button type="button" id="removeProfilePhoto">Remove Photo</button>
             </div>
         </div>
@@ -243,67 +226,39 @@ header{padding:0 5%}
 
 </div>
 
-<button type="submit" class="submit-btn" id="registerButton">
-    Register as Donor
-</button>
-
+<button type="submit" class="submit-btn" id="registerButton">Register as Donor</button>
 <div class="message" id="registerMessage"></div>
-
 </form>
 
 <div class="form-link">
     Already have an account?
     <button type="button" onclick="showForm('login')">Login here</button>
 </div>
-
 </section>
 
-<!-- OTP -->
-
 <section id="otpSection" class="hidden">
-
 <div class="otp-box">
-
     <h1>Verify Your Email</h1>
-
-    <p>
-        We have sent an 8-digit verification code to
-        <strong id="otpEmailLabel"></strong>.
-        Enter the code below to activate your LifeDrop account.
-    </p>
+    <p>We have sent an 8-digit verification code to <strong id="otpEmailLabel"></strong>. Enter the code below to activate your LifeDrop account.</p>
 
     <form id="otpForm">
-
         <div class="field">
             <label for="otpCode">8-Digit Email Verification Code *</label>
-            <input type="text" id="otpCode" class="otp-input" inputmode="numeric"
-                autocomplete="one-time-code" maxlength="8" pattern="[0-9]{8}"
-                placeholder="00000000" required>
+            <input type="text" id="otpCode" class="otp-input" inputmode="numeric" autocomplete="one-time-code" maxlength="8" pattern="[0-9]{8}" placeholder="00000000" required>
         </div>
-
-        <button type="submit" class="submit-btn" id="verifyOtpButton">
-            Verify Email
-        </button>
-
+        <button type="submit" class="submit-btn" id="verifyOtpButton">Verify Email</button>
         <div class="message" id="otpMessage" aria-live="polite"></div>
-
     </form>
 
     <div class="otp-actions">
         <button type="button" id="resendOtpButton">Resend OTP</button>
         <button type="button" id="backToRegisterButton">Back to Registration</button>
     </div>
-
 </div>
-
 </section>
 
-<!-- LOGIN -->
-
 <section id="loginSection" class="hidden">
-
 <form id="loginForm">
-
     <div class="field">
         <label for="loginEmail">Email Address *</label>
         <input type="email" id="loginEmail" placeholder="Enter your email" autocomplete="email" required>
@@ -314,72 +269,43 @@ header{padding:0 5%}
         <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required>
     </div>
 
-    <button type="submit" class="submit-btn" id="loginButton">
-        Login to Account
-    </button>
+    <button type="submit" class="submit-btn" id="loginButton">Login to Account</button>
 
     <div class="forgot-password-wrap">
-        <button type="button" class="forgot-password-btn" id="forgotPasswordButton">
-            Forgot Password?
-        </button>
+        <button type="button" class="forgot-password-btn" id="forgotPasswordButton">Forgot Password?</button>
     </div>
 
     <div class="message" id="loginMessage"></div>
-
 </form>
 
 <div class="form-link">
     Don't have an account?
     <button type="button" onclick="showForm('register')">Register now</button>
 </div>
-
 </section>
 
 <a href="index.html" class="back-home"></a>
-
 </div>
 </main>
 
-<!-- FORGOT PASSWORD MODAL -->
-
 <div class="forgot-modal hidden" id="forgotPasswordModal">
-
     <div class="forgot-modal-card">
-
-        <button type="button" class="forgot-modal-close" id="closeForgotModal" aria-label="Close">
-            &times;
-        </button>
-
+        <button type="button" class="forgot-modal-close" id="closeForgotModal" aria-label="Close">&times;</button>
         <h2>Forgot Password?</h2>
-
-        <p class="modal-description">
-            Enter the email address associated with your LifeDrop account.
-            We will send you a password reset link if an account exists.
-        </p>
+        <p class="modal-description">Enter the email address associated with your LifeDrop account. We will send you a password reset link if an account exists.</p>
 
         <form id="forgotPasswordForm">
-
             <div class="field">
                 <label for="forgotPasswordEmail">Email Address *</label>
-                <input type="email" id="forgotPasswordEmail"
-                    placeholder="Enter your registered email" autocomplete="email" required>
+                <input type="email" id="forgotPasswordEmail" placeholder="Enter your registered email" autocomplete="email" required>
             </div>
-
             <div class="forgot-modal-actions">
-                <button type="button" class="forgot-cancel-btn" id="cancelForgotPassword">
-                    Cancel
-                </button>
-                <button type="submit" class="forgot-confirm-btn" id="confirmForgotPassword">
-                    Confirm
-                </button>
+                <button type="button" class="forgot-cancel-btn" id="cancelForgotPassword">Cancel</button>
+                <button type="submit" class="forgot-confirm-btn" id="confirmForgotPassword">Confirm</button>
             </div>
-
             <div id="forgotPasswordMessage" aria-live="polite"></div>
-
         </form>
-
     </div>
-
 </div>
 
 <footer>© 2026 LifeDrop - Blood Donation Bangladesh</footer>
@@ -408,18 +334,16 @@ function showNotice(title, message, buttonText="OK", callback=null) {
 
     const overlay = document.createElement("div");
     overlay.id = "lifedropNotice";
-
     overlay.style.cssText = `
-        position:fixed;inset:0;z-index:99999;
-        background:rgba(0,0,0,.75);display:flex;
-        align-items:center;justify-content:center;
+        position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.75);
+        display:flex;align-items:center;justify-content:center;
         padding:20px;backdrop-filter:blur(5px);
     `;
 
     const card = document.createElement("div");
     card.style.cssText = `
-        width:100%;max-width:420px;background:#fff;
-        border-radius:16px;padding:30px 24px;text-align:center;
+        width:100%;max-width:420px;background:#fff;border-radius:16px;
+        padding:30px 24px;text-align:center;
         box-shadow:0 20px 60px rgba(0,0,0,.35);
         animation:cardIn .35s ease both;
     `;
@@ -427,10 +351,9 @@ function showNotice(title, message, buttonText="OK", callback=null) {
     const symbol = document.createElement("div");
     symbol.textContent = "!";
     symbol.style.cssText = `
-        width:55px;height:55px;margin:0 auto 16px;
-        border-radius:50%;background:#fff0f1;color:#d71920;
-        display:flex;align-items:center;justify-content:center;
-        font-size:28px;font-weight:bold;
+        width:55px;height:55px;margin:0 auto 16px;border-radius:50%;
+        background:#fff0f1;color:#d71920;display:flex;
+        align-items:center;justify-content:center;font-size:28px;font-weight:bold;
     `;
 
     const heading = document.createElement("h2");
@@ -445,10 +368,8 @@ function showNotice(title, message, buttonText="OK", callback=null) {
     button.type = "button";
     button.textContent = buttonText;
     button.style.cssText = `
-        width:100%;padding:13px;
-        background:linear-gradient(135deg,#e32029,#a90008);
-        color:white;border:0;border-radius:8px;
-        font-size:15px;font-weight:bold;cursor:pointer;
+        width:100%;padding:13px;background:linear-gradient(135deg,#e32029,#a90008);
+        color:white;border:0;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;
     `;
 
     button.addEventListener("click",function(){
@@ -464,16 +385,12 @@ function showNotice(title, message, buttonText="OK", callback=null) {
 // FORM SWITCHING
 
 function setTab(type) {
-
     document.querySelector(".tabs").dataset.t = type;
-
     document.getElementById("registerTab").classList.toggle("active",type==="register");
     document.getElementById("loginTab").classList.toggle("active",type==="login");
-
 }
 
 function showForm(type) {
-
     const registerSection = document.getElementById("registerSection");
     const loginSection = document.getElementById("loginSection");
     const otpSection = document.getElementById("otpSection");
@@ -489,12 +406,9 @@ function showForm(type) {
     }
 
     setTab(type);
-
     document.getElementById("registerMessage").textContent="";
     document.getElementById("loginMessage").textContent="";
-
     window.scrollTo({top:0,behavior:"smooth"});
-
 }
 
 // PENDING OTP STATE
@@ -503,15 +417,12 @@ let pendingVerificationEmail =
     sessionStorage.getItem("lifedrop_pending_email") || "";
 
 function setOtpMessage(text,color="red") {
-
     const el = document.getElementById("otpMessage");
     el.style.color = color;
     el.textContent = text;
-
 }
 
 function showOtpScreen(email) {
-
     document.getElementById("registerSection").classList.add("hidden");
     document.getElementById("loginSection").classList.add("hidden");
     document.getElementById("otpSection").classList.remove("hidden");
@@ -520,15 +431,12 @@ function showOtpScreen(email) {
     document.getElementById("loginTab").classList.remove("active");
 
     pendingVerificationEmail = String(email || "").trim().toLowerCase();
-
     sessionStorage.setItem("lifedrop_pending_email",pendingVerificationEmail);
 
     document.getElementById("otpEmailLabel").textContent=pendingVerificationEmail;
     document.getElementById("otpCode").value="";
     document.getElementById("otpMessage").textContent="";
-
     window.scrollTo({top:0,behavior:"smooth"});
-
 }
 
 // BANGLADESH DISTRICTS
@@ -630,7 +538,6 @@ function resetUpazila(){
 }
 
 divisionSelect.addEventListener("change",function(){
-
     districtSelect.innerHTML='<option value="">Select District</option>';
     resetUpazila();
 
@@ -647,13 +554,10 @@ divisionSelect.addEventListener("change",function(){
     });
 
     districtSelect.disabled=false;
-
 });
 
 districtSelect.addEventListener("change",function(){
-
     resetUpazila();
-
     if(!this.value) return;
 
     upazilaSelect.innerHTML='<option value="">Select Upazila</option>';
@@ -668,13 +572,13 @@ districtSelect.addEventListener("change",function(){
     });
 
     upazilaSelect.disabled=false;
-
 });
 
 // PROFILE PHOTO STORAGE IN BROWSER UNTIL OTP VERIFICATION
 
 const profilePhotoInput=document.getElementById("profilePhoto");
 const photoPreview=document.getElementById("photoPreview");
+const photoStatus=document.getElementById("photoStatus");
 const removeProfilePhotoButton=document.getElementById("removeProfilePhoto");
 
 const PHOTO_DB_NAME="LifeDropRegistration";
@@ -682,36 +586,70 @@ const PHOTO_STORE_NAME="pendingPhotos";
 const PHOTO_KEY="registrationPhoto";
 
 let selectedPhotoURL=null;
+let preparedProfilePhoto=null;
+let photoProcessing=false;
+
+function isHeicFile(file){
+    const name=(file.name || "").toLowerCase();
+
+    return file.type==="image/heic" ||
+           file.type==="image/heif" ||
+           name.endsWith(".heic") ||
+           name.endsWith(".heif");
+}
+
+async function prepareProfilePhoto(file){
+
+    if(!isHeicFile(file)){
+        return file;
+    }
+
+    if(typeof heic2any!=="function"){
+        throw new Error("HEIC converter could not be loaded. Please refresh the page and try again.");
+    }
+
+    const converted=await heic2any({
+        blob:file,
+        toType:"image/jpeg",
+        quality:0.85
+    });
+
+    const jpegBlob=Array.isArray(converted) ? converted[0] : converted;
+
+    if(!jpegBlob || jpegBlob.type!=="image/jpeg"){
+        throw new Error("HEIC image conversion failed. Please try another photo.");
+    }
+
+    return new File(
+        [jpegBlob],
+        file.name.replace(/\.(heic|heif)$/i,".jpg"),
+        {
+            type:"image/jpeg",
+            lastModified:Date.now()
+        }
+    );
+}
 
 function openPhotoDatabase(){
-
     return new Promise((resolve,reject)=>{
-
         const request=indexedDB.open(PHOTO_DB_NAME,1);
 
         request.onupgradeneeded=function(){
-
             const db=request.result;
-
             if(!db.objectStoreNames.contains(PHOTO_STORE_NAME)){
                 db.createObjectStore(PHOTO_STORE_NAME);
             }
-
         };
 
         request.onsuccess=()=>resolve(request.result);
         request.onerror=()=>reject(request.error);
-
     });
-
 }
 
 async function savePendingPhoto(file){
-
     const db=await openPhotoDatabase();
 
     return new Promise((resolve,reject)=>{
-
         const transaction=db.transaction(PHOTO_STORE_NAME,"readwrite");
         const store=transaction.objectStore(PHOTO_STORE_NAME);
 
@@ -730,17 +668,13 @@ async function savePendingPhoto(file){
             db.close();
             reject(transaction.error);
         };
-
     });
-
 }
 
 async function getPendingPhoto(){
-
     const db=await openPhotoDatabase();
 
     return new Promise((resolve,reject)=>{
-
         const transaction=db.transaction(PHOTO_STORE_NAME,"readonly");
         const request=transaction.objectStore(PHOTO_STORE_NAME).get(PHOTO_KEY);
 
@@ -754,9 +688,7 @@ async function getPendingPhoto(){
             db.close();
             reject(request.error);
         };
-
     });
-
 }
 
 async function clearPendingPhoto(){
@@ -775,6 +707,7 @@ function showPhotoPreview(file){
     if(!file){
         photoPreview.innerHTML="<span>Profile Preview</span>";
         profilePhotoInput.value="";
+        photoStatus.textContent="";
         return;
     }
 
@@ -785,7 +718,6 @@ function showPhotoPreview(file){
     img.alt="Profile picture preview";
 
     photoPreview.appendChild(img);
-
 }
 
 profilePhotoInput.addEventListener("change",async function(){
@@ -793,30 +725,77 @@ profilePhotoInput.addEventListener("change",async function(){
     const file=this.files[0];
 
     if(!file){
-        showPhotoPreview(null);
-        return;
-    }
-
-    const allowedTypes=["image/jpeg","image/png","image/webp"];
-
-    if(!allowedTypes.includes(file.type)){
-        showNotice("Invalid Image","Please select a JPG, PNG or WEBP image.");
+        preparedProfilePhoto=null;
         showPhotoPreview(null);
         return;
     }
 
     if(file.size>5*1024*1024){
-        showNotice("Image Too Large","Your profile picture must be 5 MB or smaller.");
+        showNotice("Image Too Large","Your original profile picture must be 5 MB or smaller.");
+        this.value="";
+        preparedProfilePhoto=null;
         showPhotoPreview(null);
         return;
     }
 
-    showPhotoPreview(file);
+    const supported=
+        ["image/jpeg","image/png","image/webp"].includes(file.type) ||
+        isHeicFile(file);
 
+    if(!supported){
+        showNotice("Invalid Image","Please select a JPG, PNG, WEBP, HEIC or HEIF image.");
+        this.value="";
+        preparedProfilePhoto=null;
+        showPhotoPreview(null);
+        return;
+    }
+
+    photoProcessing=true;
+    preparedProfilePhoto=null;
+    showPhotoPreview(null);
+
+    photoStatus.textContent=isHeicFile(file)
+        ? "Converting HEIC image to JPEG..."
+        : "Preparing image...";
+
+    try{
+
+        const convertedFile=await prepareProfilePhoto(file);
+
+        if(convertedFile.size>5*1024*1024){
+            throw new Error("The processed image exceeds the 5 MB limit. Please choose a smaller image.");
+        }
+
+        preparedProfilePhoto=convertedFile;
+        showPhotoPreview(convertedFile);
+
+        photoStatus.textContent=isHeicFile(file)
+            ? "HEIC image successfully converted to JPEG."
+            : "Image ready for upload.";
+
+    }catch(error){
+
+        console.error("Profile photo processing error:",error);
+
+        preparedProfilePhoto=null;
+        this.value="";
+        showPhotoPreview(null);
+
+        showNotice(
+            "Image Processing Failed",
+            error.message || "Could not process this image. Please try another photo."
+        );
+
+    }finally{
+        photoProcessing=false;
+    }
 });
 
 removeProfilePhotoButton.addEventListener("click",async function(){
 
+    if(photoProcessing) return;
+
+    preparedProfilePhoto=null;
     showPhotoPreview(null);
 
     try{
@@ -824,24 +803,22 @@ removeProfilePhotoButton.addEventListener("click",async function(){
     }catch(error){
         console.error("Photo cleanup error:",error);
     }
-
 });
 
 // RESTORE PHOTO PREVIEW AFTER PAGE REFRESH
 
 async function restorePendingPhotoPreview(){
-
     try{
         const file=await getPendingPhoto();
 
         if(file){
+            preparedProfilePhoto=file;
             showPhotoPreview(file);
+            photoStatus.textContent="Previously selected image restored.";
         }
-
     }catch(error){
         console.error("Could not restore selected photo:",error);
     }
-
 }
 
 // UPLOAD PHOTO TO SUPABASE AFTER AUTHENTICATION
@@ -850,12 +827,10 @@ async function uploadRegistrationPhoto(userId){
 
     const file=await getPendingPhoto();
 
-    if(!file){
-        return false;
-    }
+    if(!file) return false;
 
     if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-        throw new Error("Invalid profile picture format.");
+        throw new Error("Invalid profile picture format. Please select your photo again.");
     }
 
     if(file.size>5*1024*1024){
@@ -887,20 +862,17 @@ async function uploadRegistrationPhoto(userId){
         .eq("id",userId);
 
     if(profileError){
-
-        await supabaseClient
-            .storage
+        await supabaseClient.storage
             .from("profile-photos")
             .remove([filePath]);
 
         throw profileError;
-
     }
 
     await clearPendingPhoto();
+    preparedProfilePhoto=null;
 
     return true;
-
 }
 
 // RESET REGISTRATION FORM
@@ -909,13 +881,13 @@ function resetRegistrationForm(){
 
     document.getElementById("registerForm").reset();
 
+    preparedProfilePhoto=null;
     showPhotoPreview(null);
 
     districtSelect.disabled=true;
     districtSelect.innerHTML='<option value="">Select Division First</option>';
 
     resetUpazila();
-
 }
 
 // REGISTRATION
@@ -933,6 +905,12 @@ document.getElementById("registerForm").addEventListener("submit",async function
         return;
     }
 
+    if(photoProcessing){
+        message.style.color="red";
+        message.textContent="Please wait until your profile picture has finished processing.";
+        return;
+    }
+
     const name=document.getElementById("name").value.trim();
     const dob=document.getElementById("dob").value;
     const gender=document.getElementById("gender").value;
@@ -944,7 +922,7 @@ document.getElementById("registerForm").addEventListener("submit",async function
     const email=document.getElementById("email").value.trim().toLowerCase();
     const password=document.getElementById("password").value;
     const confirmPassword=document.getElementById("confirmPassword").value;
-    const selectedFile=profilePhotoInput.files[0] || null;
+    const selectedFile=preparedProfilePhoto || null;
 
     if(password!==confirmPassword){
         message.style.color="red";
@@ -959,10 +937,9 @@ document.getElementById("registerForm").addEventListener("submit",async function
     }
 
     if(selectedFile){
-
         if(!["image/jpeg","image/png","image/webp"].includes(selectedFile.type)){
             message.style.color="red";
-            message.textContent="Please select a JPG, PNG or WEBP image.";
+            message.textContent="Please select a supported profile picture.";
             return;
         }
 
@@ -971,7 +948,6 @@ document.getElementById("registerForm").addEventListener("submit",async function
             message.textContent="Profile picture must be 5 MB or smaller.";
             return;
         }
-
     }
 
     button.disabled=true;
@@ -983,10 +959,8 @@ document.getElementById("registerForm").addEventListener("submit",async function
         await savePendingPhoto(selectedFile);
 
         const {data,error}=await supabaseClient.auth.signUp({
-
             email:email,
             password:password,
-
             options:{
                 data:{
                     name:name,
@@ -999,7 +973,6 @@ document.getElementById("registerForm").addEventListener("submit",async function
                     phone:phone
                 }
             }
-
         });
 
         if(error) throw error;
@@ -1009,16 +982,12 @@ document.getElementById("registerForm").addEventListener("submit",async function
             let photoWarning="";
 
             try{
-
                 await uploadRegistrationPhoto(data.user.id);
-
             }catch(photoError){
-
                 console.error("Profile photo upload error:",photoError);
                 photoWarning=" Your profile picture could not be uploaded. You can upload it later from your Member Dashboard after approval.";
 
                 await clearPendingPhoto();
-
             }
 
             await supabaseClient.auth.signOut();
@@ -1043,7 +1012,6 @@ document.getElementById("registerForm").addEventListener("submit",async function
                 "Verification code sent. Check your inbox and spam folder.",
                 "green"
             );
-
         }
 
     }catch(error){
@@ -1057,7 +1025,6 @@ document.getElementById("registerForm").addEventListener("submit",async function
         button.textContent="Register as Donor";
 
     }
-
 });
 
 // VERIFY EMAIL OTP
@@ -1102,13 +1069,10 @@ document.getElementById("otpForm").addEventListener("submit",async function(even
         }
 
         const verifiedEmail=pendingVerificationEmail;
-
         let photoWarning="";
 
         try{
-
             await uploadRegistrationPhoto(data.user.id);
-
         }catch(photoError){
 
             console.error("Registration profile photo upload failed:",photoError);
@@ -1120,7 +1084,6 @@ document.getElementById("otpForm").addEventListener("submit",async function(even
             }catch(cleanupError){
                 console.error("Pending photo cleanup failed:",cleanupError);
             }
-
         }
 
         const {error:signOutError}=await supabaseClient.auth.signOut();
@@ -1130,7 +1093,6 @@ document.getElementById("otpForm").addEventListener("submit",async function(even
         }
 
         pendingVerificationEmail="";
-
         sessionStorage.removeItem("lifedrop_pending_email");
 
         resetRegistrationForm();
@@ -1142,7 +1104,6 @@ document.getElementById("otpForm").addEventListener("submit",async function(even
         document.getElementById("loginSection").classList.remove("hidden");
 
         setTab("login");
-
         window.scrollTo({top:0,behavior:"smooth"});
 
         showNotice(
@@ -1167,7 +1128,6 @@ document.getElementById("otpForm").addEventListener("submit",async function(even
         button.textContent="Verify Email";
 
     }
-
 });
 
 // RESEND OTP
@@ -1210,7 +1170,6 @@ document.getElementById("resendOtpButton").addEventListener("click",async functi
         button.textContent="Resend OTP";
 
     }
-
 });
 
 // OTP INPUT
@@ -1235,11 +1194,9 @@ document.getElementById("backToRegisterButton").addEventListener("click",functio
     document.getElementById("registerSection").classList.remove("hidden");
 
     setTab("register");
-
     restorePendingPhotoPreview();
 
     window.scrollTo({top:0,behavior:"smooth"});
-
 });
 
 // FORGOT PASSWORD MODAL
@@ -1270,7 +1227,6 @@ function openForgotPasswordModal(){
     }
 
     setTimeout(()=>forgotPasswordEmail.focus(),150);
-
 }
 
 function closeForgotPasswordModal(){
@@ -1281,7 +1237,6 @@ function closeForgotPasswordModal(){
     forgotPasswordForm.reset();
     forgotPasswordMessage.textContent="";
     confirmForgotPassword.textContent="Confirm";
-
 }
 
 forgotPasswordButton.addEventListener("click",openForgotPasswordModal);
@@ -1353,7 +1308,6 @@ forgotPasswordForm.addEventListener("submit",async function(event){
         );
 
     }
-
 });
 
 // LOGIN WITH ADMIN APPROVAL CHECK
@@ -1402,7 +1356,6 @@ document.getElementById("loginForm").addEventListener("submit",async function(ev
             await supabaseClient.auth.signOut();
 
             throw new Error("Your donor profile could not be found. Please contact LifeDrop administration.");
-
         }
 
         if(profile.is_restricted===true){
@@ -1418,7 +1371,6 @@ document.getElementById("loginForm").addEventListener("submit",async function(ev
             );
 
             return;
-
         }
 
         const approvalStatus=profile.donor_approval_status;
@@ -1436,7 +1388,6 @@ document.getElementById("loginForm").addEventListener("submit",async function(ev
             );
 
             return;
-
         }
 
         if(approvalStatus==="Rejected"){
@@ -1452,7 +1403,6 @@ document.getElementById("loginForm").addEventListener("submit",async function(ev
             );
 
             return;
-
         }
 
         if(approvalStatus==="Approved"){
@@ -1466,7 +1416,6 @@ document.getElementById("loginForm").addEventListener("submit",async function(ev
             },800);
 
             return;
-
         }
 
         await supabaseClient.auth.signOut();
@@ -1488,7 +1437,6 @@ document.getElementById("loginForm").addEventListener("submit",async function(ev
         button.textContent="Login to Account";
 
     }
-
 });
 
 // BLOOD BACKGROUND ANIMATION
@@ -1521,7 +1469,6 @@ document.getElementById("loginForm").addEventListener("submit",async function(ev
         drips=[];
 
         for(let i=0;i<n;i++){
-
             drips.push({
                 x:(i+.5)*W/n+R(-25,50),
                 len:R(0,30),
@@ -1530,9 +1477,7 @@ document.getElementById("loginForm").addEventListener("submit",async function(ev
                 v:R(.25,.45),
                 wait:R(0,120)
             });
-
         }
-
     }
 
     function tear(x,y,s){
@@ -1543,7 +1488,6 @@ document.getElementById("loginForm").addEventListener("submit",async function(ev
         g.quadraticCurveTo(x-s*.2,y-s*1.2,x,y-s*2.7);
         g.quadraticCurveTo(x+s*.2,y-s*1.2,x+s,y);
         g.fill();
-
     }
 
     function spawnDrop(x,y,s){
@@ -1555,7 +1499,6 @@ document.getElementById("loginForm").addEventListener("submit",async function(ev
             v:R(1,2),
             a:R(.55,.4)
         });
-
     }
 
     function frame(){
@@ -1591,23 +1534,17 @@ document.getElementById("loginForm").addEventListener("submit",async function(ev
                     d.v=R(.25,.2);
                     d.max=R(45,110);
                     d.wait=R(60,260);
-
                 }
-
             }
 
             g.beginPath();
-
             g.rect(d.x-d.w*.38,0,d.w*.76,d.len);
             g.arc(d.x,d.len,d.w*.55,0,Math.PI*2);
             g.fill();
 
             g.fillStyle="#ff6b74aa";
-
             g.fillRect(d.x-d.w*.2,2,2,Math.max(0,d.len-4));
-
             g.fillStyle="#b3101c";
-
         });
 
         if(!still && Math.random()<.035){
@@ -1625,7 +1562,6 @@ document.getElementById("loginForm").addEventListener("submit",async function(ev
             tear(d.x,d.y,d.s);
 
             g.fillStyle="rgba(255,255,255,.28)";
-
             g.beginPath();
             g.arc(d.x-d.s*.35,d.y-d.s*.2,d.s*.22,0,Math.PI*2);
             g.fill();
@@ -1635,7 +1571,6 @@ document.getElementById("loginForm").addEventListener("submit",async function(ev
                 rip.push({x:d.x,r:2,a:.7});
 
                 for(let k=0;k<5;k++){
-
                     sp.push({
                         x:d.x,
                         y:H-pool,
@@ -1643,14 +1578,11 @@ document.getElementById("loginForm").addEventListener("submit",async function(ev
                         vy:-R(1.5,3),
                         s:R(1,1.6)
                     });
-
                 }
 
                 pool=Math.min(pool+.35,48);
                 drops.splice(i,1);
-
             }
-
         }
 
         g.fillStyle="#c4101d";
@@ -1670,7 +1602,6 @@ document.getElementById("loginForm").addEventListener("submit",async function(ev
             if(p.y>H-pool+4){
                 sp.splice(i,1);
             }
-
         }
 
         pool=Math.max(26,pool-.01);
@@ -1679,14 +1610,12 @@ document.getElementById("loginForm").addEventListener("submit",async function(ev
         g.moveTo(0,H);
 
         for(let x=0;x<=W;x+=10){
-
             g.lineTo(
                 x,
                 H-pool+
                 Math.sin(x*.012+t*.03)*4+
                 Math.sin(x*.027-t*.045)*2.5
             );
-
         }
 
         g.lineTo(W,H);
@@ -1718,13 +1647,11 @@ document.getElementById("loginForm").addEventListener("submit",async function(ev
             g.beginPath();
             g.ellipse(r.x,H-pool+2,r.r,r.r*.22,0,0,Math.PI*2);
             g.stroke();
-
         }
 
         if(!still){
             requestAnimationFrame(frame);
         }
-
     }
 
     addEventListener("resize",resize);
@@ -1732,12 +1659,10 @@ document.getElementById("loginForm").addEventListener("submit",async function(ev
     resize();
 
     if(still){
-
         drips.forEach(d=>{
             d.wait=0;
             d.len=d.max*.6;
         });
-
     }
 
     frame();
