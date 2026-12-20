@@ -1737,7 +1737,7 @@ async function retryApprovalEmail(){
     }
 }
 
-/* REJECT DONOR */
+/* REJECT DONOR AND DELETE AUTH ACCOUNT */
 
 async function rejectDonor(memberId){
     const item = donorRequests.find(row =>
@@ -1752,8 +1752,12 @@ async function rejectDonor(memberId){
     }
 
     const confirmed = confirm(
-        "Are you sure you want to reject the donor application of " +
-        (item.full_name || "this member") + "?"
+        "Reject the donor application of " +
+        (item.full_name || "this member") +
+        "?\n\n" +
+        "IMPORTANT: This action will permanently delete the donor's Supabase Authentication account and profile.\n\n" +
+        "After deletion, the same email address can be used for a new registration.\n\n" +
+        "This action cannot be undone."
     );
 
     if(!confirmed) return;
@@ -1761,31 +1765,46 @@ async function rejectDonor(memberId){
     const button = $("rejectDonorButton");
     button.disabled = true;
 
-    $("donorModalMessage").textContent = "Rejecting donor application...";
+    $("donorModalMessage").textContent =
+        "Rejecting application and deleting donor account...";
 
     try{
-        const {error} = await supabaseClient.rpc(
-            "admin_reject_donor_request",
-            {p_member_id:memberId}
+        const {data,error} = await supabaseClient.functions.invoke(
+            "reject-donor-request",
+            {
+                body:{
+                    member_id:memberId
+                }
+            }
         );
 
         if(error) throw error;
 
+        if(!data || data.success !== true){
+            throw new Error(
+                data?.message || "The donor account could not be deleted."
+            );
+        }
+
+        selectedDonor = null;
+
+        closeModal("donorModal");
+
         await loadAll();
 
-        selectedDonor = donorRequests.find(row =>
-            String(row.member_id) === String(memberId)
-        ) || null;
-
-        if(selectedDonor) openDonor(memberId);
-
-        $("donorModalMessage").textContent =
-            "Donor application rejected successfully.";
+        alert(
+            "Donor application rejected successfully.\n\n" +
+            "The Supabase Authentication account and profile have been deleted.\n\n" +
+            "The same email address can now be used for a new registration."
+        );
 
     }catch(error){
-        console.error("Donor rejection error:",error);
+        console.error("Donor rejection and account deletion error:",error);
+
         $("donorModalMessage").textContent =
-            "Could not reject donor application: " + error.message;
+            "Could not reject and delete the donor account: " +
+            (error.message || "Unknown error.");
+
     }finally{
         button.disabled = false;
     }
