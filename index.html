@@ -68,7 +68,7 @@ nav a:hover{color:#d71920}
 .hero-note{margin-top:25px;color:#777;font-size:13px}
 .hero-note strong{color:#d71920}
 
-/* 2D ANIMATION */
+/* ORIGINAL 2D ANIMATION */
 .art-area{
     position:relative;min-height:450px;display:flex;
     align-items:center;justify-content:center
@@ -195,7 +195,7 @@ footer p{color:#ccc;margin-top:9px;font-size:14px}
     .section h2{font-size:28px}
 }
 
-/* BLOOD RECIPIENT POPUP */
+/* RECIPIENT SEARCH MODAL */
 .recipient-overlay{
     position:fixed;inset:0;background:rgba(20,20,30,.68);
     z-index:999;display:none;align-items:center;
@@ -239,23 +239,93 @@ footer p{color:#ccc;margin-top:9px;font-size:14px}
 .recipient-search:disabled{opacity:.6;cursor:not-allowed}
 .recipient-status{margin-top:15px;font-size:13px;color:#777;line-height:1.6}
 .recipient-results{margin-top:15px;display:grid;gap:12px}
-.recipient-card{
-    border:1px solid #f1dfe1;border-radius:10px;padding:15px;
-    display:flex;justify-content:space-between;align-items:center;gap:10px
-}
-.recipient-card h3{font-size:16px;margin-bottom:7px}
-.recipient-card p{color:#777;font-size:12px;line-height:1.6}
-.recipient-blood{
-    color:#d71920;background:#fff0f1;padding:10px;
-    border-radius:8px;font-weight:bold;white-space:nowrap
-}
 .recipient-empty{
     text-align:center;padding:20px;background:#fff5f5;
     color:#777;border-radius:10px;font-size:14px
 }
+
+/* DONOR RESULT CARD */
+.recipient-card{
+    border:1px solid #f1dfe1;border-radius:10px;padding:13px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    background:#fff
+}
+.donor-info{
+    display:flex;align-items:center;gap:12px;min-width:0;flex:1
+}
+.donor-avatar{
+    width:48px;height:48px;min-width:48px;border-radius:50%;
+    object-fit:cover;background:#ffe5e7;border:2px solid #f5d3d6
+}
+.donor-avatar-fallback{
+    display:flex;align-items:center;justify-content:center;
+    color:#d71920;font-size:19px;font-weight:bold
+}
+.donor-text{min-width:0}
+.recipient-card h3{font-size:15px;margin-bottom:6px;overflow-wrap:anywhere}
+.recipient-card p{color:#777;font-size:12px;line-height:1.6}
+.connect-btn{
+    background:#d71920;color:white;border:0;border-radius:8px;
+    padding:11px 16px;font-size:13px;font-weight:bold;
+    cursor:pointer;white-space:nowrap;transition:.2s
+}
+.connect-btn:hover{background:#a90008;transform:translateY(-2px)}
+
+/* CONNECT MODAL */
+.connect-overlay{
+    position:fixed;inset:0;background:rgba(20,20,30,.72);
+    z-index:1100;display:none;align-items:center;
+    justify-content:center;padding:15px
+}
+.connect-overlay.active{display:flex}
+.connect-modal{
+    width:100%;max-width:480px;max-height:92vh;overflow-y:auto;
+    background:#fff;border-radius:16px;padding:27px;
+    box-shadow:0 15px 50px #0004;animation:recipientShow .25s ease
+}
+.connect-heading{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:8px
+}
+.connect-heading h2{font-size:23px;color:#d71920}
+.connect-description{
+    color:#777;font-size:13px;line-height:1.6;margin-bottom:18px
+}
+.connect-donor{
+    display:flex;align-items:center;gap:10px;
+    background:#fff3f4;border-radius:9px;padding:12px;margin-bottom:19px
+}
+.connect-donor strong{font-size:14px}
+.connect-donor span{display:block;font-size:12px;color:#777;margin-top:4px}
+.connect-field{margin-bottom:14px}
+.connect-field label{
+    display:block;font-size:13px;font-weight:bold;margin-bottom:7px
+}
+.connect-field input,.connect-field textarea{
+    width:100%;padding:13px;border:1px solid #ddd;
+    border-radius:8px;font-size:14px;outline:none;
+    background:white;resize:vertical
+}
+.connect-field input:focus,.connect-field textarea:focus{
+    border-color:#d71920;box-shadow:0 0 0 3px #d7192010
+}
+.connect-field textarea{min-height:90px}
+.connect-submit{
+    width:100%;padding:14px;background:#d71920;color:#fff;
+    border:0;border-radius:9px;font-weight:bold;font-size:15px;
+    cursor:pointer;margin-top:4px
+}
+.connect-submit:hover{background:#a90008}
+.connect-submit:disabled{opacity:.6;cursor:not-allowed}
+.connect-message{font-size:13px;line-height:1.6;margin-top:12px}
+.connect-message.error{color:#c81019}
+.connect-message.success{color:#168444}
 @media(max-width:550px){
     .recipient-fields{grid-template-columns:1fr}
-    .recipient-modal{padding:20px}
+    .recipient-modal,.connect-modal{padding:20px}
+    .recipient-card{align-items:flex-start}
+    .donor-avatar{width:43px;height:43px;min-width:43px}
+    .connect-btn{padding:10px 12px;font-size:12px}
 }
 </style>
 </head>
@@ -382,7 +452,7 @@ footer p{color:#ccc;margin-top:9px;font-size:14px}
     <p>© 2026 LifeDrop. All rights reserved.</p>
 </footer>
 
-<!-- BLOOD RECIPIENT POPUP -->
+<!-- BLOOD RECIPIENT SEARCH POPUP -->
 <div class="recipient-overlay" id="recipientModal" onclick="handleRecipientOverlay(event)">
     <div class="recipient-modal">
         <div class="recipient-heading">
@@ -442,6 +512,86 @@ footer p{color:#ccc;margin-top:9px;font-size:14px}
     </div>
 </div>
 
+<!-- CONNECT REQUEST POPUP -->
+<div class="connect-overlay" id="connectModal" onclick="handleConnectOverlay(event)">
+    <div class="connect-modal">
+
+        <div class="connect-heading">
+            <h2>❤️ Connect with Donor</h2>
+            <button class="recipient-close" onclick="closeConnect()" type="button">×</button>
+        </div>
+
+        <p class="connect-description">
+            Fill in your contact information to send a blood request to this donor.
+        </p>
+
+        <div class="connect-donor">
+            <div>
+                <strong id="connectDonorName">Donor</strong>
+                <span id="connectDonorBlood">Blood Group</span>
+            </div>
+        </div>
+
+        <form id="connectForm">
+
+            <div class="connect-field">
+                <label for="requesterName">Your Name *</label>
+                <input
+                    type="text"
+                    id="requesterName"
+                    placeholder="Enter your full name"
+                    minlength="2"
+                    maxlength="100"
+                    autocomplete="name"
+                    required
+                >
+            </div>
+
+            <div class="connect-field">
+                <label for="requesterAddress">Your Address *</label>
+                <input
+                    type="text"
+                    id="requesterAddress"
+                    placeholder="Enter your full address"
+                    minlength="5"
+                    maxlength="500"
+                    autocomplete="street-address"
+                    required
+                >
+            </div>
+
+            <div class="connect-field">
+                <label for="requesterPhone">Phone Number *</label>
+                <input
+                    type="tel"
+                    id="requesterPhone"
+                    placeholder="01XXXXXXXXX"
+                    minlength="8"
+                    maxlength="20"
+                    autocomplete="tel"
+                    required
+                >
+            </div>
+
+            <div class="connect-field">
+                <label for="additionalNote">Additional Note (Optional)</label>
+                <textarea
+                    id="additionalNote"
+                    placeholder="Write any additional information..."
+                    maxlength="1000"
+                ></textarea>
+            </div>
+
+            <button class="connect-submit" id="connectSubmit" type="submit">
+                Submit Blood Request
+            </button>
+
+            <div class="connect-message" id="connectMessage" aria-live="polite"></div>
+
+        </form>
+    </div>
+</div>
+
 <!-- SUPABASE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -459,26 +609,29 @@ const supabaseClient = window.supabase.createClient(
 // Bangladesh location API
 const BD_API = "https://bdapis.com/api/v1.2";
 
-let divisionsData = [];
-let selectedDistricts = [];
-
 const divisionSelect = document.getElementById("recipientDivision");
 const districtSelect = document.getElementById("recipientDistrict");
 const upazilaSelect = document.getElementById("recipientUpazila");
+
 const recipientStatus = document.getElementById("recipientStatus");
 const recipientResults = document.getElementById("recipientResults");
 const recipientSearchButton = document.getElementById("recipientSearchButton");
 
+let divisionsData = [];
+let selectedDistricts = [];
 let locationsLoaded = false;
 let locationsLoading = false;
 
+// Currently selected donor
+let selectedDonor = null;
+
 // NAVIGATION
-function goToDonor() {
+function goToDonor(){
     window.location.href = "donor-login.html";
 }
 
 // DROPDOWN HELPER
-function setOptions(select, placeholder, values) {
+function setOptions(select,placeholder,values){
     select.innerHTML = "";
 
     const firstOption = document.createElement("option");
@@ -495,22 +648,24 @@ function setOptions(select, placeholder, values) {
 }
 
 // LOAD DIVISIONS
-async function loadDonorLocations() {
-    if (locationsLoaded || locationsLoading) return;
+async function loadDonorLocations(){
+
+    if(locationsLoaded || locationsLoading) return;
 
     locationsLoading = true;
     recipientStatus.textContent = "Loading Bangladesh divisions...";
 
-    try {
+    try{
+
         const response = await fetch(BD_API + "/divisions");
 
-        if (!response.ok) {
+        if(!response.ok){
             throw new Error("Division API error: " + response.status);
         }
 
         const result = await response.json();
 
-        if (!result.data || !Array.isArray(result.data)) {
+        if(!result.data || !Array.isArray(result.data)){
             throw new Error("Invalid division data received.");
         }
 
@@ -521,90 +676,92 @@ async function loadDonorLocations() {
             .filter(Boolean)
             .sort();
 
-        if (divisions.length === 0) {
+        if(divisions.length === 0){
             throw new Error("No divisions received.");
         }
 
-        setOptions(divisionSelect, "Select Division", divisions);
+        setOptions(divisionSelect,"Select Division",divisions);
         divisionSelect.disabled = false;
 
-        setOptions(districtSelect, "Select Division first", []);
+        setOptions(districtSelect,"Select Division first",[]);
         districtSelect.disabled = true;
 
-        setOptions(upazilaSelect, "Select District first", []);
+        setOptions(upazilaSelect,"Select District first",[]);
         upazilaSelect.disabled = true;
 
         locationsLoaded = true;
 
-        recipientStatus.textContent =
-            "Select your blood group and location.";
+        recipientStatus.textContent = "Select your blood group and location.";
 
-    } catch (error) {
-        console.error("Division loading error:", error);
+    }catch(error){
 
-        setOptions(divisionSelect, "Could not load divisions", []);
+        console.error("Division loading error:",error);
+
+        setOptions(divisionSelect,"Could not load divisions",[]);
         divisionSelect.disabled = true;
 
         recipientStatus.textContent =
-            "Could not load Bangladesh locations. Please refresh the page and try again.";
+            "Could not load Bangladesh locations. Please refresh and try again.";
 
-    } finally {
+    }finally{
         locationsLoading = false;
     }
 }
 
 // OPEN RECIPIENT
-function openRecipient() {
+function openRecipient(){
     document.getElementById("recipientModal").classList.add("active");
     document.body.style.overflow = "hidden";
     loadDonorLocations();
 }
 
 // CLOSE RECIPIENT
-function closeRecipient() {
+function closeRecipient(){
     document.getElementById("recipientModal").classList.remove("active");
     document.body.style.overflow = "";
 }
 
-// CLICK OUTSIDE TO CLOSE
-function handleRecipientOverlay(event) {
-    if (event.target.id === "recipientModal") {
+// CLICK OUTSIDE
+function handleRecipientOverlay(event){
+    if(event.target.id === "recipientModal"){
         closeRecipient();
     }
 }
 
-// LOAD DISTRICTS WHEN DIVISION CHANGES
-divisionSelect.addEventListener("change", async function() {
+// LOAD DISTRICTS
+divisionSelect.addEventListener("change",async function(){
+
     const selectedDivision = this.value;
 
-    setOptions(districtSelect, "Loading districts...", []);
+    setOptions(districtSelect,"Loading districts...",[]);
     districtSelect.disabled = true;
 
-    setOptions(upazilaSelect, "Select District first", []);
+    setOptions(upazilaSelect,"Select District first",[]);
     upazilaSelect.disabled = true;
 
     recipientResults.innerHTML = "";
     recipientStatus.textContent = "";
 
-    if (!selectedDivision) {
-        setOptions(districtSelect, "Select Division first", []);
+    if(!selectedDivision){
+        setOptions(districtSelect,"Select Division first",[]);
         return;
     }
 
     recipientStatus.textContent = "Loading districts...";
 
-    try {
+    try{
+
         const response = await fetch(
             BD_API + "/division/" + encodeURIComponent(selectedDivision.toLowerCase())
         );
 
-        if (!response.ok) {
+        if(!response.ok){
             throw new Error("District API error: " + response.status);
         }
 
         const result = await response.json();
 
-        if (!result.data || !Array.isArray(result.data)) {
+        if(!result.data || !Array.isArray(result.data)){
             throw new Error("Invalid district data.");
         }
 
@@ -615,16 +772,16 @@ divisionSelect.addEventListener("change", async function() {
             .filter(Boolean)
             .sort();
 
-        setOptions(districtSelect, "Select District", districts);
+        setOptions(districtSelect,"Select District",districts);
         districtSelect.disabled = false;
 
-        recipientStatus.textContent =
-            "Now select your district and upazila.";
+        recipientStatus.textContent = "Now select your district and upazila.";
 
-    } catch (error) {
-        console.error("District loading error:", error);
+    }catch(error){
 
-        setOptions(districtSelect, "Could not load districts", []);
+        console.error("District loading error:",error);
+
+        setOptions(districtSelect,"Could not load districts",[]);
         districtSelect.disabled = true;
 
         recipientStatus.textContent =
@@ -632,18 +789,19 @@ divisionSelect.addEventListener("change", async function() {
     }
 });
 
-// LOAD UPAZILAS WHEN DISTRICT CHANGES
-districtSelect.addEventListener("change", function() {
+// LOAD UPAZILAS
+districtSelect.addEventListener("change",function(){
+
     const selectedDistrict = this.value;
 
-    setOptions(upazilaSelect, "Select Upazila", []);
+    setOptions(upazilaSelect,"Select Upazila",[]);
     upazilaSelect.disabled = true;
 
     recipientResults.innerHTML = "";
     recipientStatus.textContent = "";
 
-    if (!selectedDistrict) {
-        setOptions(upazilaSelect, "Select District first", []);
+    if(!selectedDistrict){
+        setOptions(upazilaSelect,"Select District first",[]);
         return;
     }
 
@@ -661,17 +819,112 @@ districtSelect.addEventListener("change", function() {
         [...new Set(upazilas)].sort()
     );
 
-    upazilaSelect.disabled = false;
+    upazilaSelect.disabled = upazilas.length === 0;
+
+    if(upazilas.length === 0){
+        recipientStatus.textContent = "No upazila data found for this district.";
+    }
 });
 
-// UPAZILA CHANGE
-upazilaSelect.addEventListener("change", function() {
+// CLEAR RESULTS WHEN FILTER CHANGES
+document.getElementById("recipientBlood").addEventListener("change",clearResults);
+upazilaSelect.addEventListener("change",clearResults);
+
+function clearResults(){
     recipientResults.innerHTML = "";
     recipientStatus.textContent = "";
-});
+}
+
+// DONOR PHOTO URL
+function getDonorPhotoUrl(path){
+
+    if(!path) return null;
+
+    const {data} = supabaseClient.storage
+        .from("profile-photos")
+        .getPublicUrl(path);
+
+    return data.publicUrl;
+}
+
+// CREATE DONOR CARD
+function createDonorCard(donor){
+
+    const card = document.createElement("div");
+    card.className = "recipient-card";
+
+    const info = document.createElement("div");
+    info.className = "donor-info";
+
+    // Profile picture
+    const avatar = document.createElement("img");
+    avatar.className = "donor-avatar";
+    avatar.alt = "Donor profile picture";
+
+    const initial = (donor.full_name || "D").trim().charAt(0).toUpperCase();
+
+    if(donor.avatar_path){
+
+        avatar.src = getDonorPhotoUrl(donor.avatar_path);
+
+        avatar.onerror = function(){
+            const fallback = document.createElement("div");
+            fallback.className = "donor-avatar donor-avatar-fallback";
+            fallback.textContent = initial;
+            avatar.replaceWith(fallback);
+        };
+
+    }else{
+
+        avatar.classList.add("donor-avatar-fallback");
+        avatar.removeAttribute("src");
+        avatar.alt = "";
+        avatar.style.display = "flex";
+        avatar.style.alignItems = "center";
+        avatar.style.justifyContent = "center";
+        avatar.style.color = "#d71920";
+        avatar.style.fontWeight = "bold";
+        avatar.textContent = initial;
+    }
+
+    const textBox = document.createElement("div");
+    textBox.className = "donor-text";
+
+    const name = document.createElement("h3");
+    name.textContent = donor.full_name || "Donor";
+
+    const location = document.createElement("p");
+    location.textContent = [
+        donor.division,
+        donor.district,
+        donor.upazila
+    ].filter(Boolean).join(" • ");
+
+    textBox.appendChild(name);
+    textBox.appendChild(location);
+
+    info.appendChild(avatar);
+    info.appendChild(textBox);
+
+    // Connect button
+    const connectButton = document.createElement("button");
+    connectButton.className = "connect-btn";
+    connectButton.type = "button";
+    connectButton.textContent = "Connect";
+
+    connectButton.addEventListener("click",function(){
+        openConnect(donor);
+    });
+
+    card.appendChild(info);
+    card.appendChild(connectButton);
+
+    return card;
+}
 
 // SEARCH DONORS
-async function searchDonors() {
+async function searchDonors(){
+
     const bloodGroup = document.getElementById("recipientBlood").value;
     const division = divisionSelect.value;
     const district = districtSelect.value;
@@ -679,7 +932,7 @@ async function searchDonors() {
 
     recipientResults.innerHTML = "";
 
-    if (!bloodGroup || !division || !district || !upazila) {
+    if(!bloodGroup || !division || !district || !upazila){
         recipientStatus.textContent =
             "Please select Blood Group, Division, District and Upazila.";
         return;
@@ -689,69 +942,186 @@ async function searchDonors() {
     recipientSearchButton.textContent = "Searching...";
     recipientStatus.textContent = "Searching for willing donors...";
 
-    try {
-        const { data, error } = await supabaseClient.rpc(
+    try{
+
+        const {data,error} = await supabaseClient.rpc(
             "search_available_donors",
             {
-                p_blood_group: bloodGroup,
-                p_division: division,
-                p_district: district,
-                p_upazila: upazila
+                p_blood_group:bloodGroup,
+                p_division:division,
+                p_district:district,
+                p_upazila:upazila
             }
         );
 
-        if (error) throw error;
+        if(error) throw error;
 
-        if (!data || data.length === 0) {
+        if(!data || data.length === 0){
+
             recipientStatus.textContent = "";
 
-            recipientResults.innerHTML =
-                '<div class="recipient-empty">No willing donor found for your selected blood group and location.</div>';
+            const empty = document.createElement("div");
+            empty.className = "recipient-empty";
+            empty.textContent =
+                "No willing donor found for your selected blood group and location.";
 
+            recipientResults.appendChild(empty);
             return;
         }
 
         recipientStatus.textContent = data.length + " donor(s) found.";
 
         data.forEach(donor => {
-            const card = document.createElement("div");
-            card.className = "recipient-card";
-
-            const info = document.createElement("div");
-
-            const name = document.createElement("h3");
-            name.textContent = donor.full_name || "Donor";
-
-            const location = document.createElement("p");
-            location.textContent = [
-                donor.division,
-                donor.district,
-                donor.upazila
-            ].filter(Boolean).join(" • ");
-
-            const bloodBadge = document.createElement("div");
-            bloodBadge.className = "recipient-blood";
-            bloodBadge.textContent = donor.blood_group || "";
-
-            info.appendChild(name);
-            info.appendChild(location);
-
-            card.appendChild(info);
-            card.appendChild(bloodBadge);
-
-            recipientResults.appendChild(card);
+            recipientResults.appendChild(createDonorCard(donor));
         });
 
-    } catch (error) {
-        console.error("Donor search error:", error);
+    }catch(error){
+
+        console.error("Donor search error:",error);
 
         recipientStatus.textContent =
             "Search failed. Please check your Supabase search function and location names.";
-    } finally {
+
+    }finally{
+
         recipientSearchButton.disabled = false;
         recipientSearchButton.textContent = "Search Donors";
     }
 }
+
+// OPEN CONNECT FORM
+function openConnect(donor){
+
+    selectedDonor = donor;
+
+    document.getElementById("connectDonorName").textContent =
+        donor.full_name || "Donor";
+
+    document.getElementById("connectDonorBlood").textContent =
+        (donor.blood_group || "") + " • " +
+        [donor.district,donor.upazila].filter(Boolean).join(" • ");
+
+    document.getElementById("connectForm").reset();
+
+    const message = document.getElementById("connectMessage");
+    message.textContent = "";
+    message.className = "connect-message";
+
+    document.getElementById("connectModal").classList.add("active");
+}
+
+// CLOSE CONNECT
+function closeConnect(){
+
+    document.getElementById("connectModal").classList.remove("active");
+
+    selectedDonor = null;
+}
+
+// CLICK OUTSIDE CONNECT
+function handleConnectOverlay(event){
+
+    if(event.target.id === "connectModal"){
+        closeConnect();
+    }
+}
+
+// SUBMIT BLOOD REQUEST
+document.getElementById("connectForm").addEventListener("submit",async function(event){
+
+    event.preventDefault();
+
+    if(!selectedDonor){
+        return;
+    }
+
+    const requesterName =
+        document.getElementById("requesterName").value.trim();
+
+    const requesterAddress =
+        document.getElementById("requesterAddress").value.trim();
+
+    const requesterPhone =
+        document.getElementById("requesterPhone").value.trim();
+
+    const additionalNote =
+        document.getElementById("additionalNote").value.trim();
+
+    const submitButton = document.getElementById("connectSubmit");
+    const message = document.getElementById("connectMessage");
+
+    message.textContent = "";
+    message.className = "connect-message";
+
+    if(requesterName.length < 2){
+        message.textContent = "Please enter your name.";
+        message.classList.add("error");
+        return;
+    }
+
+    if(requesterAddress.length < 5){
+        message.textContent = "Please enter your complete address.";
+        message.classList.add("error");
+        return;
+    }
+
+    if(requesterPhone.length < 8){
+        message.textContent = "Please enter a valid phone number.";
+        message.classList.add("error");
+        return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+
+    try{
+
+        const {data,error} = await supabaseClient.rpc(
+            "submit_blood_request",
+            {
+                p_donor_id:selectedDonor.donor_id,
+                p_requester_name:requesterName,
+                p_requester_address:requesterAddress,
+                p_requester_phone:requesterPhone,
+                p_additional_note:additionalNote || null
+            }
+        );
+
+        if(error) throw error;
+
+        message.textContent =
+            "✓ Your blood request has been submitted successfully! Request ID: " +
+            data[0].request_id;
+
+        message.classList.add("success");
+
+        submitButton.textContent = "Request Submitted";
+
+        // Prevent duplicate submission
+        document.getElementById("connectForm").reset();
+
+    }catch(error){
+
+        console.error("Blood request error:",error);
+
+        message.textContent =
+            "Request could not be submitted: " + error.message;
+
+        message.classList.add("error");
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Blood Request";
+    }
+});
+
+// ESC KEY CLOSES POPUPS
+document.addEventListener("keydown",function(event){
+
+    if(event.key === "Escape"){
+        closeConnect();
+        closeRecipient();
+    }
+});
 </script>
 
 </body>
