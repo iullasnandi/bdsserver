@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -44,6 +45,38 @@ select:disabled{background:#f4f4f4;cursor:not-allowed}
 .message{text-align:center;margin-top:16px;line-height:1.6;font-size:14px;overflow-wrap:anywhere}
 .form-link{text-align:center;margin-top:20px;color:#666;font-size:14px}
 .form-link button{border:0;background:none;color:#d71920;font-weight:bold;cursor:pointer;font-size:14px}
+
+/* FORGOT PASSWORD STYLES */
+.forgot-password-wrap{
+    text-align:right;
+    margin-top:13px;
+}
+.forgot-password-btn{
+    border:0;
+    background:transparent;
+    color:#d71920;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+    padding:5px 0;
+    transition:.2s;
+}
+.forgot-password-btn:hover{
+    color:#a90008;
+    text-decoration:underline;
+}
+.forgot-password-btn:disabled{
+    opacity:.6;
+    cursor:not-allowed;
+}
+#forgotPasswordMessage{
+    text-align:center;
+    font-size:13px;
+    line-height:1.6;
+    margin-top:10px;
+    overflow-wrap:anywhere;
+}
+
 .otp-box{max-width:420px;margin:0 auto;text-align:center}
 .otp-box p{color:#666;line-height:1.7;margin:12px 0 22px}
 .otp-input{text-align:center;font-size:25px;font-weight:800;letter-spacing:6px}
@@ -70,44 +103,7 @@ header{padding:0 5%}
 .form-card h1{font-size:25px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ecg path{stroke-dashoffset:0}}
-
-.forgot-password-wrap{
-    text-align:right;
-    margin-top:13px;
-}
-
-.forgot-password-btn{
-    border:0;
-    background:transparent;
-    color:#d71920;
-    font-size:14px;
-    font-weight:bold;
-    cursor:pointer;
-    padding:5px 0;
-    transition:.2s;
-}
-
-.forgot-password-btn:hover{
-    color:#a90008;
-    text-decoration:underline;
-}
-
-.forgot-password-btn:disabled{
-    opacity:.6;
-    cursor:not-allowed;
-}
-
-#forgotPasswordMessage{
-    text-align:center;
-    font-size:13px;
-    line-height:1.6;
-    margin-top:10px;
-    overflow-wrap:anywhere;
-}
-
-
 </style>
-    
 </head>
 
 <body>
@@ -260,14 +256,12 @@ placeholder="00000000" required>
 <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" required>
 </div>
 
-<button type="submit" class="submit-btn" id="loginButton">
-    Login to Account
-</button>
+<button type="submit" class="submit-btn" id="loginButton">Login to Account</button>
 
 <div class="forgot-password-wrap">
-    <button type="button" class="forgot-password-btn" id="forgotPasswordButton">
-        Forgot Password?
-    </button>
+<button type="button" class="forgot-password-btn" id="forgotPasswordButton">
+Forgot Password?
+</button>
 </div>
 
 <div class="message" id="loginMessage"></div>
@@ -398,6 +392,7 @@ function showForm(type) {
 
     document.getElementById("registerMessage").textContent = "";
     document.getElementById("loginMessage").textContent = "";
+    document.getElementById("forgotPasswordMessage").textContent = "";
 
     window.scrollTo({top:0, behavior:"smooth"});
 }
@@ -638,7 +633,6 @@ document.getElementById("registerForm").addEventListener("submit", async functio
         if (error) throw error;
 
         if (data.session) {
-            // If email confirmation is disabled, do not leave the user logged in.
             await supabaseClient.auth.signOut();
 
             resetRegistrationForm();
@@ -703,8 +697,6 @@ document.getElementById("otpForm").addEventListener("submit", async function(eve
 
         const verifiedEmail = pendingVerificationEmail;
 
-        // OTP verification creates a session. Sign out so the member
-        // cannot access the dashboard before admin approval.
         const {error: signOutError} = await supabaseClient.auth.signOut();
 
         if (signOutError) {
@@ -799,6 +791,64 @@ document.getElementById("backToRegisterButton").addEventListener("click", functi
     window.scrollTo({top:0, behavior:"smooth"});
 });
 
+// FORGOT PASSWORD
+
+document.getElementById("forgotPasswordButton").addEventListener("click", async function() {
+
+    const button = this;
+    const emailInput = document.getElementById("loginEmail");
+    const email = emailInput.value.trim().toLowerCase();
+    const message = document.getElementById("forgotPasswordMessage");
+
+    message.textContent = "";
+    message.style.color = "red";
+
+    if (!supabaseClient) {
+        message.textContent = "Supabase configuration is missing.";
+        return;
+    }
+
+    if (!email) {
+        message.textContent = "Please enter your registered email address first.";
+        emailInput.focus();
+        return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        message.textContent = "Please enter a valid email address.";
+        emailInput.focus();
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Sending Reset Link...";
+
+    try {
+
+        const {error} = await supabaseClient.auth.resetPasswordForEmail(email, {
+            redirectTo: window.location.origin + "/reset-password.html"
+        });
+
+        if (error) throw error;
+
+        message.style.color = "green";
+        message.textContent = "If an account exists with this email, a password reset link has been sent. Please check your inbox and spam folder.";
+
+    } catch (error) {
+
+        console.error("Password reset error:", error);
+
+        message.style.color = "red";
+        message.textContent = error.message || "Unable to send password reset link. Please try again.";
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Forgot Password?";
+
+    }
+});
+
 // LOGIN WITH ADMIN APPROVAL CHECK
 
 document.getElementById("loginForm").addEventListener("submit", async function(event) {
@@ -821,8 +871,6 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
     message.textContent = "";
 
     try {
-        // STEP 1: SIGN IN
-
         const {data, error} = await supabaseClient.auth.signInWithPassword({
             email: email,
             password: password
@@ -833,8 +881,6 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
         if (!data.session || !data.user) {
             throw new Error("Login session could not be created. Please try again.");
         }
-
-        // STEP 2: FETCH PROFILE AND APPROVAL STATUS
 
         const {data: profile, error: profileError} = await supabaseClient
             .from("profiles")
@@ -850,8 +896,6 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
             );
         }
 
-        // STEP 3: RESTRICTED ACCOUNT CHECK
-
         if (profile.is_restricted === true) {
             await supabaseClient.auth.signOut();
 
@@ -865,8 +909,6 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
 
             return;
         }
-
-        // STEP 4: APPROVAL STATUS CHECK
 
         const approvalStatus = profile.donor_approval_status;
 
@@ -910,8 +952,6 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
 
             return;
         }
-
-        // UNKNOWN OR EMPTY APPROVAL STATUS
 
         await supabaseClient.auth.signOut();
 
