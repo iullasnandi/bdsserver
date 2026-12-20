@@ -215,7 +215,7 @@ header{
     border-radius:14px;color:var(--red);line-height:1.8
 }
 
-/* RESTRICTED ACCOUNT SCREEN */
+/* RESTRICTED / APPROVAL SCREEN */
 .restriction-overlay{
     position:fixed;inset:0;background:rgba(24,25,35,.78);
     z-index:9999;display:none;align-items:center;justify-content:center;
@@ -444,14 +444,13 @@ footer{text-align:center;padding:27px 15px;color:#999;font-size:12px;margin-top:
     <span style="display:inline-block;margin-top:6px">Together, We Save Lives ❤️</span>
 </footer>
 
-<!-- RESTRICTED ACCOUNT POPUP -->
+<!-- ACCOUNT ACCESS POPUP -->
 <div class="restriction-overlay" id="restrictionOverlay">
     <div class="restriction-card">
-        <div class="restriction-icon">⛔</div>
-        <h2>Account Restricted</h2>
-        <p>
-            Your account has been restricted by the administrator.
-            Please contact the administrator for assistance.
+        <div class="restriction-icon">!</div>
+        <h2 id="accessDeniedTitle">Account Restricted</h2>
+        <p id="accessDeniedMessage">
+            Your account access is currently unavailable.
         </p>
         <div class="restriction-note" id="restrictionReasonText">
             Your access to the LifeDrop member dashboard is currently unavailable.
@@ -533,34 +532,89 @@ function getInitial(name){
 }
 
 // ==========================================
+// ACCOUNT ACCESS DENIED HANDLING
+// ==========================================
+
+async function showAccessDenied(title,message,note){
+
+    loading.classList.add("hidden");
+    dashboard.classList.add("hidden");
+    errorBox.classList.add("hidden");
+
+    document.getElementById("accessDeniedTitle").textContent = title;
+    document.getElementById("accessDeniedMessage").textContent = message;
+    document.getElementById("restrictionReasonText").textContent = note;
+
+    document.getElementById("restrictionOverlay").classList.add("active");
+
+    // End the authenticated session.
+    // The popup remains visible until the user clicks Back to Login.
+    try{
+        await supabaseClient.auth.signOut();
+    }catch(error){
+        console.error("Account sign-out error:",error);
+    }
+}
+
+// ==========================================
 // RESTRICTION HANDLING
 // ==========================================
 
 async function showRestrictedAccount(reason){
 
-    // Dashboard content will never be displayed for a restricted member.
-    loading.classList.add("hidden");
-    dashboard.classList.add("hidden");
-    errorBox.classList.add("hidden");
+    const note = reason && reason.trim()
+        ? "Administrator's note: " + reason
+        : "Your access to the LifeDrop member dashboard is currently unavailable.";
 
-    const reasonBox = document.getElementById("restrictionReasonText");
+    await showAccessDenied(
+        "Account Restricted",
+        "Your account has been restricted by the administrator. Please contact the administrator for assistance.",
+        note
+    );
+}
 
-    if(reason && reason.trim()){
-        reasonBox.textContent = "Administrator's note: " + reason;
-    }else{
-        reasonBox.textContent =
-            "Your access to the LifeDrop member dashboard is currently unavailable.";
+// ==========================================
+// DONOR APPROVAL HANDLING
+// ==========================================
+
+async function checkDonorApproval(profile){
+
+    const approvalStatus = String(
+        profile.donor_approval_status || ""
+    ).trim().toLowerCase();
+
+    if(approvalStatus === "approved"){
+        return true;
     }
 
-    document.getElementById("restrictionOverlay").classList.add("active");
+    if(approvalStatus === "pending"){
+        await showAccessDenied(
+            "Application Pending",
+            "Your donor application is awaiting administrator approval. You will be able to access your Donor Dashboard after approval.",
+            "Please wait for the LifeDrop administration team to review your application. You will receive an email after approval."
+        );
 
-    // End the member's authenticated session.
-    // Keep the restriction popup visible until they click Back to Login.
-    try{
-        await supabaseClient.auth.signOut();
-    }catch(error){
-        console.error("Restricted account sign-out error:",error);
+        return false;
     }
+
+    if(approvalStatus === "rejected"){
+        await showAccessDenied(
+            "Application Not Approved",
+            "Your donor application has not been approved. Please contact LifeDrop administration for further information.",
+            "Your access to the LifeDrop Donor Dashboard is currently unavailable."
+        );
+
+        return false;
+    }
+
+    // Unknown or missing approval status must never grant access.
+    await showAccessDenied(
+        "Approval Status Unavailable",
+        "We could not verify your donor application approval status. Please contact LifeDrop administration.",
+        "Dashboard access is blocked until your donor approval status can be verified."
+    );
+
+    return false;
 }
 
 // ==========================================
@@ -668,7 +722,7 @@ async function uploadProfilePhoto(file){
         await loadProfilePhoto(filePath);
 
         showPhotoMessage(
-            "✓ Your profile picture has been updated successfully.",
+            "Your profile picture has been updated successfully.",
             "success"
         );
 
@@ -681,7 +735,7 @@ async function uploadProfilePhoto(file){
 
         uploadPhotoButton.disabled = false;
         removePhotoButton.disabled = false;
-        uploadPhotoButton.textContent = "📷 Change Photo";
+        uploadPhotoButton.textContent = "Change Photo";
         photoInput.value = "";
     }
 }
@@ -761,17 +815,26 @@ function renderDonationStatus(value){
     if(currentWillingness){
         statusBox.classList.add("yes");
         statusBox.textContent =
-            "✅ Status: YES. Recipients can find you in donor searches.";
+            "Status: YES. Recipients can find you in donor searches.";
     }else{
         statusBox.classList.add("no");
         statusBox.textContent =
-            "ℹ️ Status: NO. You are hidden from recipient searches.";
+            "Status: NO. You are hidden from recipient searches.";
     }
 }
 
 async function updateDonationStatus(value){
 
-    if(!currentUser) return;
+    if(!currentUser || !currentProfile) return;
+
+    // Extra protection: only approved members can change this setting.
+    if(
+        String(currentProfile.donor_approval_status || "").toLowerCase()
+        !== "approved"
+    ){
+        return;
+    }
+
     if(value === currentWillingness) return;
 
     const yesButton = document.getElementById("yesButton");
@@ -854,12 +917,22 @@ async function loadDashboard(){
             return;
         }
 
-        // CHECK ADMIN RESTRICTION BEFORE DISPLAYING ANY PROFILE DATA.
+        // STEP 1: CHECK ADMIN RESTRICTION.
+        // Restricted accounts cannot access the dashboard.
         if(profile.is_restricted === true){
             await showRestrictedAccount(profile.restriction_reason);
             return;
         }
 
+        // STEP 2: CHECK DONOR APPROVAL.
+        // Only Approved members can access the dashboard.
+        const isApproved = await checkDonorApproval(profile);
+
+        if(!isApproved){
+            return;
+        }
+
+        // Only approved and unrestricted members reach this point.
         currentProfile = profile;
 
         const name = profile.full_name || "LifeDrop Member";
@@ -973,7 +1046,14 @@ async function logoutMember(){
 
 document.getElementById("logoutButton").addEventListener("click",logoutMember);
 
-document.getElementById("restrictedLogoutButton").addEventListener("click",function(){
+document.getElementById("restrictedLogoutButton").addEventListener("click",async function(){
+
+    try{
+        await supabaseClient.auth.signOut();
+    }catch(error){
+        console.error("Sign-out error:",error);
+    }
+
     window.location.replace("donor-login.html");
 });
 
