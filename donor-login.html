@@ -597,8 +597,8 @@ document.getElementById("registerForm").addEventListener("submit", async functio
             resetRegistrationForm();
 
             showNotice(
-                "Registration Successful!",
-                "Your donor account request has been submitted and is currently pending admin approval. You will receive an email once your account is approved.",
+                "Admin Approval Pending",
+                "Your donor account request has been submitted and is currently pending admin approval.",
                 "Continue",
                 function () {
                     showForm("login");
@@ -679,8 +679,8 @@ document.getElementById("otpForm").addEventListener("submit", async function(eve
         window.scrollTo({top:0, behavior:"smooth"});
 
         showNotice(
-            "Registration Successful!",
-            "Your email has been verified successfully. Your donor account request has been submitted and is currently pending admin approval. You will receive an email once your account is approved.",
+            "Admin Approval Pending",
+            "Your email has been verified successfully. Your donor account request has been submitted and is currently pending admin approval.",
             "Continue"
         );
 
