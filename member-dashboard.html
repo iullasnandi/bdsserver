@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,65 +9,690 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{min-height:100vh;background:#f8f8fb;color:#252535}
-header{height:72px;background:white;padding:0 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 15px #0000000c}
-.logo{color:#d71920;font-size:24px;font-weight:900}
-.logo span{color:#252535}
-.logout-btn{border:0;background:#d71920;color:white;padding:11px 20px;border-radius:8px;font-weight:bold;cursor:pointer}
-.logout-btn:hover{background:#a90008}
-.container{max-width:1100px;margin:35px auto;padding:0 20px}
-.welcome{background:linear-gradient(120deg,#d71920,#a90008);color:white;padding:35px;border-radius:17px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.welcome h1{font-size:29px;margin-bottom:10px}
-.welcome p{color:#ffe4e5;line-height:1.6}
-.blood-badge{background:white;color:#d71920;width:85px;height:85px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:900;box-shadow:0 5px 20px #00000020}
-.section-title{font-size:22px;margin:30px 0 18px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.stat-card{background:white;padding:23px;border-radius:13px;border:1px solid #eee;box-shadow:0 5px 20px #00000006}
-.stat-card .icon{font-size:26px;margin-bottom:12px}
-.stat-card h3{font-size:14px;color:#777;margin-bottom:8px}
-.stat-card strong{font-size:19px;color:#d71920;overflow-wrap:anywhere}
-.profile-card{background:white;padding:28px;border-radius:15px;border:1px solid #eee;box-shadow:0 5px 20px #00000006}
-.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.profile-item{padding-bottom:15px;border-bottom:1px solid #eee;min-width:0}
-.profile-item span{display:block;color:#888;font-size:13px;margin-bottom:8px}
-.profile-item strong{font-size:15px;overflow-wrap:anywhere}
-.status{display:inline-block;padding:7px 13px;border-radius:20px;background:#e5f8ec;color:#168444;font-size:13px;font-weight:bold}
-.notice{margin-top:25px;padding:20px;background:#fff4e5;border-left:4px solid #ed9b20;border-radius:8px;color:#795018;line-height:1.6}
+:root{
+    --red:#d71920;
+    --red-dark:#a90008;
+    --red-light:#fff0f1;
+    --dark:#20212b;
+    --muted:#777b89;
+    --border:#eeeef2;
+    --bg:#f6f7fb;
+    --green:#168444;
+    --shadow:0 8px 30px rgba(28,30,45,.055);
+}
 
-/* DONATION CHOICE */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'DM Sans',Arial,sans-serif;
+}
 
-.donation-card{background:white;padding:28px;border-radius:15px;border:1px solid #eee;box-shadow:0 5px 20px #00000006}
-.donation-card h2{font-size:22px;color:#d71920;margin-bottom:12px}
-.donation-card p{color:#666;line-height:1.7}
-.donation-buttons{display:flex;gap:15px;margin-top:22px}
-.donation-buttons button{flex:1;padding:15px;border:0;border-radius:9px;font-size:16px;font-weight:bold;cursor:pointer;transition:.2s}
-.yes-btn{background:#168444;color:white}
-.no-btn{background:#d71920;color:white}
-.donation-buttons button:hover{opacity:.85;transform:translateY(-2px)}
-.donation-buttons button:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.donation-buttons button.selected{outline:3px solid #252535;outline-offset:3px}
-.donation-status{margin-top:20px;padding:14px;border-radius:8px;font-weight:bold;line-height:1.6}
-.donation-status.yes{background:#e5f8ec;color:#168444}
-.donation-status.no{background:#fff0f0;color:#d71920}
-.donation-status.error{background:#fff4e5;color:#795018}
+body{
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--dark);
+}
 
-.loading{text-align:center;padding:100px 20px;color:#777;font-size:17px}
-.error{text-align:center;background:white;padding:35px;margin-top:30px;border-radius:12px;color:#d71920;line-height:1.7}
-.hidden{display:none}
-footer{text-align:center;padding:25px;color:#888;font-size:13px;margin-top:40px}
+button{
+    font-family:inherit;
+}
 
-@media(max-width:650px){
+.hidden{
+    display:none!important;
+}
+
+/* HEADER */
+
+header{
+    height:76px;
+    background:#fff;
+    padding:0 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:0 2px 18px rgba(0,0,0,.045);
+    position:sticky;
+    top:0;
+    z-index:20;
+}
+
+.logo{
+    font-family:'Outfit',sans-serif;
+    color:var(--red);
+    font-size:27px;
+    font-weight:800;
+    letter-spacing:-1px;
+}
+
+.logo span{
+    color:var(--dark);
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.header-member{
+    color:var(--muted);
+    font-size:13px;
+    font-weight:600;
+}
+
+.logout-btn{
+    border:0;
+    background:var(--red);
+    color:#fff;
+    padding:11px 19px;
+    border-radius:9px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.logout-btn:hover{
+    background:var(--red-dark);
+    transform:translateY(-1px);
+}
+
+/* MAIN */
+
+.container{
+    max-width:1160px;
+    margin:35px auto;
+    padding:0 22px;
+}
+
+/* WELCOME */
+
+.welcome{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(115deg,#d71920 0%,#b50912 58%,#87000a 100%);
+    color:white;
+    padding:35px 38px;
+    border-radius:22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+    box-shadow:0 12px 35px rgba(215,25,32,.18);
+}
+
+.welcome:before{
+    content:"";
+    position:absolute;
+    width:300px;
+    height:300px;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:50%;
+    right:80px;
+    top:-180px;
+}
+
+.welcome:after{
+    content:"";
+    position:absolute;
+    width:220px;
+    height:220px;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:50%;
+    right:-50px;
+    bottom:-150px;
+}
+
+.welcome-content{
+    position:relative;
+    z-index:1;
+}
+
+.welcome-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    background:rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.18);
+    padding:7px 12px;
+    border-radius:30px;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.7px;
+    text-transform:uppercase;
+    margin-bottom:16px;
+}
+
+.welcome h1{
+    font-family:'Outfit',sans-serif;
+    font-size:32px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.welcome p{
+    color:#ffe4e5;
+    line-height:1.7;
+    font-size:14px;
+}
+
+.verified{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin-top:17px;
+    background:rgba(255,255,255,.15);
+    padding:8px 13px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:700;
+}
+
+.welcome-blood{
+    position:relative;
+    z-index:1;
+    width:100px;
+    height:100px;
+    flex-shrink:0;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#fff;
+    color:var(--red);
+    font-family:'Outfit',sans-serif;
+    font-size:31px;
+    font-weight:800;
+    box-shadow:0 8px 25px rgba(0,0,0,.16);
+}
+
+/* SECTION */
+
+.section-heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin:32px 0 17px;
+}
+
+.section-heading h2{
+    font-family:'Outfit',sans-serif;
+    font-size:21px;
+    font-weight:700;
+}
+
+.section-heading p{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:4px;
+}
+
+/* PROFILE HERO */
+
+.profile-hero{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:25px;
+    display:flex;
+    align-items:center;
+    gap:23px;
+    box-shadow:var(--shadow);
+}
+
+.avatar-area{
+    position:relative;
+    flex-shrink:0;
+    width:112px;
+    height:112px;
+}
+
+.avatar-circle{
+    width:112px;
+    height:112px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#ffe1e3,#ffd0d3);
+    color:var(--red);
+    border:4px solid #fff;
+    box-shadow:0 0 0 2px #f2c4c7;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Outfit',sans-serif;
+    font-size:37px;
+    font-weight:800;
+    overflow:hidden;
+}
+
+.avatar-circle img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:none;
+}
+
+.avatar-edit{
+    position:absolute;
+    bottom:0;
+    right:0;
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    border:3px solid #fff;
+    background:var(--red);
+    color:white;
+    font-size:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    box-shadow:0 3px 10px rgba(0,0,0,.15);
+    transition:.2s;
+}
+
+.avatar-edit:hover{
+    background:var(--red-dark);
+    transform:scale(1.08);
+}
+
+.profile-intro{
+    flex:1;
+    min-width:0;
+}
+
+.profile-intro h2{
+    font-family:'Outfit',sans-serif;
+    font-size:23px;
+    margin-bottom:6px;
+    overflow-wrap:anywhere;
+}
+
+.profile-intro p{
+    color:var(--muted);
+    font-size:13px;
+    overflow-wrap:anywhere;
+}
+
+.member-label{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin-top:12px;
+    padding:6px 11px;
+    background:#e9f8ef;
+    color:#168444;
+    border-radius:30px;
+    font-size:11px;
+    font-weight:700;
+}
+
+.photo-actions{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    align-items:flex-end;
+}
+
+.photo-btn{
+    border:0;
+    padding:10px 15px;
+    border-radius:8px;
+    background:var(--red-light);
+    color:var(--red);
+    font-size:12px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.photo-btn:hover{
+    background:#ffe0e2;
+}
+
+.remove-photo-btn{
+    border:0;
+    background:transparent;
+    color:#999;
+    font-size:11px;
+    cursor:pointer;
+}
+
+.remove-photo-btn:hover{
+    color:var(--red);
+}
+
+.photo-hint{
+    font-size:11px;
+    color:#999;
+    margin-top:8px;
+}
+
+/* OVERVIEW */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:17px;
+}
+
+.stat-card{
+    background:#fff;
+    padding:22px;
+    border-radius:15px;
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+    transition:.2s;
+    min-width:0;
+}
+
+.stat-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 28px rgba(28,30,45,.08);
+}
+
+.stat-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:17px;
+}
+
+.stat-icon{
+    width:43px;
+    height:43px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:12px;
+    background:var(--red-light);
+    font-size:21px;
+}
+
+.stat-card h3{
+    font-size:12px;
+    color:var(--muted);
+    font-weight:600;
+    margin-bottom:7px;
+}
+
+.stat-card strong{
+    display:block;
+    font-family:'Outfit',sans-serif;
+    color:var(--dark);
+    font-size:20px;
+    overflow-wrap:anywhere;
+}
+
+/* DONATION */
+
+.donation-card{
+    background:#fff;
+    padding:26px;
+    border-radius:17px;
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+}
+
+.donation-top{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+}
+
+.donation-icon{
+    width:47px;
+    height:47px;
+    flex-shrink:0;
+    background:var(--red-light);
+    border-radius:13px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:23px;
+}
+
+.donation-info h3{
+    font-family:'Outfit',sans-serif;
+    font-size:18px;
+    margin-bottom:6px;
+}
+
+.donation-info p{
+    font-size:13px;
+    color:var(--muted);
+    line-height:1.7;
+}
+
+.donation-buttons{
+    display:flex;
+    gap:13px;
+    margin-top:23px;
+}
+
+.donation-buttons button{
+    flex:1;
+    padding:14px;
+    border:1px solid transparent;
+    border-radius:10px;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.yes-btn{
+    background:#168444;
+    color:#fff;
+}
+
+.no-btn{
+    background:#fff0f0;
+    color:var(--red);
+    border-color:#ffd5d7!important;
+}
+
+.donation-buttons button:hover{
+    transform:translateY(-2px);
+    opacity:.9;
+}
+
+.donation-buttons button:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+    transform:none;
+}
+
+.donation-buttons button.selected{
+    outline:3px solid #252535;
+    outline-offset:3px;
+}
+
+.donation-status{
+    margin-top:19px;
+    padding:13px 15px;
+    border-radius:9px;
+    font-size:13px;
+    font-weight:700;
+    line-height:1.6;
+}
+
+.donation-status.yes{
+    background:#e9f8ef;
+    color:#168444;
+}
+
+.donation-status.no{
+    background:#fff0f0;
+    color:var(--red);
+}
+
+.donation-status.error{
+    background:#fff4e5;
+    color:#795018;
+}
+
+/* PROFILE DETAILS */
+
+.profile-card{
+    background:#fff;
+    padding:27px;
+    border-radius:17px;
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+}
+
+.profile-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:0 35px;
+}
+
+.profile-item{
+    padding:17px 0;
+    border-bottom:1px solid #f0f0f3;
+    min-width:0;
+}
+
+.profile-item:first-child,
+.profile-item:nth-child(2){
+    padding-top:0;
+}
+
+.profile-item span{
+    display:block;
+    color:#9294a0;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+    margin-bottom:8px;
+}
+
+.profile-item strong{
+    font-size:14px;
+    font-weight:700;
+    overflow-wrap:anywhere;
+}
+
+/* NOTICE */
+
+.notice{
+    margin-top:27px;
+    padding:21px 23px;
+    background:#fff8e9;
+    border:1px solid #f8e8c5;
+    border-radius:13px;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    color:#795018;
+    line-height:1.7;
+    font-size:13px;
+}
+
+.notice-icon{
+    font-size:26px;
+    flex-shrink:0;
+}
+
+/* LOADING AND ERROR */
+
+.loading{
+    text-align:center;
+    padding:100px 20px;
+    color:var(--muted);
+    font-size:15px;
+}
+
+.loader{
+    width:35px;
+    height:35px;
+    border:3px solid #f4c6c8;
+    border-top-color:var(--red);
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+    margin:0 auto 15px;
+}
+
+@keyframes spin{
+    to{transform:rotate(360deg)}
+}
+
+.error{
+    text-align:center;
+    background:white;
+    padding:35px;
+    margin-top:30px;
+    border-radius:14px;
+    color:var(--red);
+    line-height:1.8;
+}
+
+.upload-message{
+    margin-top:12px;
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.6;
+}
+
+.upload-message.success{
+    color:var(--green);
+}
+
+.upload-message.error{
+    color:var(--red);
+    background:transparent;
+    padding:0;
+    margin:0;
+    text-align:left;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:27px 15px;
+    color:#999;
+    font-size:12px;
+    margin-top:45px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:750px){
     header{padding:0 5%}
-    .logo{font-size:21px}
-    .welcome{padding:25px}
-    .welcome h1{font-size:23px}
+    .header-member{display:none}
+    .container{margin:23px auto;padding:0 15px}
+    .welcome{padding:27px}
+    .welcome h1{font-size:26px}
+    .welcome-blood{width:78px;height:78px;font-size:25px}
     .stats{grid-template-columns:1fr}
     .profile-grid{grid-template-columns:1fr}
-    .container{margin:22px auto}
-    .profile-card,.donation-card{padding:20px}
+    .profile-item:nth-child(2){padding-top:17px}
+}
+
+@media(max-width:520px){
+    header{height:67px}
+    .logo{font-size:23px}
+    .logout-btn{padding:10px 13px;font-size:12px}
+    .welcome{padding:23px;gap:12px}
+    .welcome h1{font-size:22px}
+    .welcome p{font-size:12px}
+    .welcome-blood{width:65px;height:65px;font-size:21px}
+    .profile-hero{padding:20px;flex-wrap:wrap;gap:17px}
+    .avatar-area,.avatar-circle{width:88px;height:88px}
+    .avatar-circle{font-size:30px}
+    .profile-intro h2{font-size:19px}
+    .photo-actions{width:100%;align-items:flex-start;flex-direction:row;flex-wrap:wrap}
+    .section-heading h2{font-size:19px}
+    .donation-card,.profile-card{padding:20px}
     .donation-buttons{flex-direction:column}
+    .notice{align-items:flex-start}
 }
 </style>
 </head>
@@ -75,112 +701,298 @@ footer{text-align:center;padding:25px;color:#888;font-size:13px;margin-top:40px}
 
 <header>
     <div class="logo">🩸 Life<span>Drop</span></div>
-    <button class="logout-btn" id="logoutButton">Logout ↗</button>
+
+    <div class="header-right">
+        <span class="header-member">Member Dashboard</span>
+        <button class="logout-btn" id="logoutButton">Logout ↗</button>
+    </div>
 </header>
 
 <main class="container">
 
-    <div class="loading" id="loading">Loading your member dashboard...</div>
+    <div class="loading" id="loading">
+        <div class="loader"></div>
+        Loading your member dashboard...
+    </div>
+
+    <div class="error hidden" id="errorBox"></div>
 
     <div id="dashboard" class="hidden">
 
+        <!-- WELCOME BANNER -->
+
         <section class="welcome">
-            <div>
+            <div class="welcome-content">
+                <div class="welcome-tag">🩸 LifeDrop Member Area</div>
+
                 <h1>Welcome, <span id="welcomeName">Member</span>! ❤️</h1>
-                <p>Thank you for being a part of LifeDrop Blood Donation Bangladesh.</p>
-                <p style="margin-top:12px">
-                    Account Status: <span class="status">Verified Member</span>
+
+                <p>
+                    Every drop counts. Thank you for being a part of
+                    LifeDrop Blood Donation Bangladesh.
                 </p>
+
+                <div class="verified">✓ Verified Member</div>
             </div>
-            <div class="blood-badge" id="heroBlood">O+</div>
+
+            <div class="welcome-blood" id="heroBlood">O+</div>
         </section>
 
-        <h2 class="section-title">Your Overview</h2>
+        <!-- PROFILE PHOTO -->
+
+        <div class="section-heading">
+            <div>
+                <h2>Your Member Profile</h2>
+                <p>Manage your profile picture and personal identity.</p>
+            </div>
+        </div>
+
+        <section class="profile-hero">
+
+            <div class="avatar-area">
+                <div class="avatar-circle" id="avatarCircle">
+                    <span id="avatarInitial">M</span>
+                    <img id="avatarImage" alt="Your profile picture">
+                </div>
+
+                <button
+                    class="avatar-edit"
+                    id="avatarEditButton"
+                    type="button"
+                    title="Change profile picture"
+                >✎</button>
+            </div>
+
+            <div class="profile-intro">
+                <h2 id="profileDisplayName">LifeDrop Member</h2>
+                <p id="profileDisplayEmail">Loading email...</p>
+                <div class="member-label">✓ LifeDrop Verified Member</div>
+                <div class="photo-hint">Your profile picture is private to your member account.</div>
+                <div class="upload-message" id="photoMessage"></div>
+            </div>
+
+            <div class="photo-actions">
+                <button class="photo-btn" id="uploadPhotoButton" type="button">
+                    📷 Upload Photo
+                </button>
+
+                <button class="remove-photo-btn hidden" id="removePhotoButton" type="button">
+                    Remove photo
+                </button>
+            </div>
+
+            <input
+                type="file"
+                id="photoInput"
+                accept="image/jpeg,image/png,image/webp"
+                hidden
+            >
+
+        </section>
+
+        <!-- OVERVIEW -->
+
+        <div class="section-heading">
+            <div>
+                <h2>Your Overview</h2>
+                <p>Your important member information at a glance.</p>
+            </div>
+        </div>
 
         <section class="stats">
+
             <div class="stat-card">
-                <div class="icon">🩸</div>
+                <div class="stat-top">
+                    <div class="stat-icon">🩸</div>
+                </div>
                 <h3>Blood Group</h3>
                 <strong id="bloodGroup">—</strong>
             </div>
+
             <div class="stat-card">
-                <div class="icon">📞</div>
+                <div class="stat-top">
+                    <div class="stat-icon">📞</div>
+                </div>
                 <h3>Phone Number</h3>
                 <strong id="phone">—</strong>
             </div>
+
             <div class="stat-card">
-                <div class="icon">📍</div>
+                <div class="stat-top">
+                    <div class="stat-icon">📍</div>
+                </div>
                 <h3>Your District</h3>
                 <strong id="district">—</strong>
             </div>
+
         </section>
 
-        <!-- BLOOD DONATION WILLINGNESS -->
+        <!-- DONATION PREFERENCE -->
 
-        <h2 class="section-title">Blood Donation Preference</h2>
+        <div class="section-heading">
+            <div>
+                <h2>Donation Preference</h2>
+                <p>Control whether recipients can find you.</p>
+            </div>
+        </div>
 
         <section class="donation-card">
 
-            <h2>Are you willing to donate blood?</h2>
+            <div class="donation-top">
+                <div class="donation-icon">❤️</div>
 
-            <p>Choose Yes to appear in recipient searches. You can switch to No anytime.</p>
+                <div class="donation-info">
+                    <h3>Are you willing to donate blood?</h3>
+                    <p>
+                        Choose Yes to appear in recipient searches.
+                        You can change your preference anytime.
+                    </p>
+                </div>
+            </div>
 
             <div class="donation-buttons">
-                <button class="yes-btn" id="yesButton">❤️ Yes, I'm willing</button>
-                <button class="no-btn" id="noButton">No, not now</button>
+                <button class="yes-btn" id="yesButton" type="button">
+                    ❤️ Yes, I'm willing
+                </button>
+
+                <button class="no-btn" id="noButton" type="button">
+                    No, not now
+                </button>
             </div>
 
             <div id="donationStatus" class="donation-status hidden"></div>
 
         </section>
 
-        <h2 class="section-title">My Profile</h2>
+        <!-- PERSONAL INFORMATION -->
+
+        <div class="section-heading">
+            <div>
+                <h2>Personal Information</h2>
+                <p>Your registered information on LifeDrop.</p>
+            </div>
+        </div>
 
         <section class="profile-card">
+
             <div class="profile-grid">
-                <div class="profile-item"><span>Full Name</span><strong id="fullName">—</strong></div>
-                <div class="profile-item"><span>Email Address</span><strong id="email">—</strong></div>
-                <div class="profile-item"><span>Date of Birth</span><strong id="dob">—</strong></div>
-                <div class="profile-item"><span>Gender</span><strong id="gender">—</strong></div>
-                <div class="profile-item"><span>Blood Group</span><strong id="profileBlood">—</strong></div>
-                <div class="profile-item"><span>Phone Number</span><strong id="profilePhone">—</strong></div>
-                <div class="profile-item"><span>Division</span><strong id="division">—</strong></div>
-                <div class="profile-item"><span>District</span><strong id="profileDistrict">—</strong></div>
-                <div class="profile-item"><span>Upazila</span><strong id="upazila">—</strong></div>
-                <div class="profile-item"><span>Member Since</span><strong id="createdAt">—</strong></div>
+
+                <div class="profile-item">
+                    <span>Full Name</span>
+                    <strong id="fullName">—</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>Email Address</span>
+                    <strong id="email">—</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>Date of Birth</span>
+                    <strong id="dob">—</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>Gender</span>
+                    <strong id="gender">—</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>Blood Group</span>
+                    <strong id="profileBlood">—</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>Phone Number</span>
+                    <strong id="profilePhone">—</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>Division</span>
+                    <strong id="division">—</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>District</span>
+                    <strong id="profileDistrict">—</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>Upazila</span>
+                    <strong id="upazila">—</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>Member Since</span>
+                    <strong id="createdAt">—</strong>
+                </div>
+
             </div>
+
         </section>
 
+        <!-- NOTICE -->
+
         <div class="notice">
-            ❤️ <strong>Thank you for joining LifeDrop!</strong><br>
-            Your willingness to donate blood can help save someone's life.
+            <div class="notice-icon">💝</div>
+            <div>
+                <strong>Thank you for joining LifeDrop!</strong><br>
+                Your willingness to donate blood can help save someone's life.
+                Be someone's reason to smile.
+            </div>
         </div>
 
     </div>
-
-    <div class="error hidden" id="errorBox"></div>
-
 </main>
 
-<footer>© 2026 LifeDrop - Blood Donation Bangladesh</footer>
+<footer>
+    © 2026 LifeDrop - Blood Donation Bangladesh
+    <br>
+    <span style="display:inline-block;margin-top:6px">
+        Together, We Save Lives ❤️
+    </span>
+</footer>
 
 <script>
-
+// ==========================================
 // SUPABASE CONFIGURATION
+// ==========================================
 
 const SUPABASE_URL = "https://oqtmruxcdbfrdlunifbx.supabase.co";
 const SUPABASE_KEY = "sb_publishable_aytK7cOW0X4r0AHNa7NK8Q_LkBlPW3e";
 
-const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
 
+const PHOTO_BUCKET = "profile-photos";
+const MAX_PHOTO_SIZE = 5 * 1024 * 1024;
+
+// ==========================================
 // HTML ELEMENTS
+// ==========================================
 
 const loading = document.getElementById("loading");
 const dashboard = document.getElementById("dashboard");
 const errorBox = document.getElementById("errorBox");
 
+const photoInput = document.getElementById("photoInput");
+const avatarImage = document.getElementById("avatarImage");
+const avatarInitial = document.getElementById("avatarInitial");
+const avatarCircle = document.getElementById("avatarCircle");
+const photoMessage = document.getElementById("photoMessage");
+const uploadPhotoButton = document.getElementById("uploadPhotoButton");
+const removePhotoButton = document.getElementById("removePhotoButton");
+
 let currentUser = null;
+let currentProfile = null;
 let currentWillingness = false;
+let currentAvatarPath = null;
+
+// ==========================================
+// HELPER FUNCTIONS
+// ==========================================
 
 function showError(message){
     loading.classList.add("hidden");
@@ -191,16 +1003,253 @@ function showError(message){
 
 function formatDate(value){
     if(!value) return "Not provided";
+
     const date = new Date(value + "T00:00:00");
-    return date.toLocaleDateString("en-GB",{day:"2-digit",month:"long",year:"numeric"});
+
+    return date.toLocaleDateString("en-GB",{
+        day:"2-digit",
+        month:"long",
+        year:"numeric"
+    });
 }
 
 function formatDateTime(value){
     if(!value) return "Not available";
-    return new Date(value).toLocaleDateString("en-GB",{day:"2-digit",month:"long",year:"numeric"});
+
+    return new Date(value).toLocaleDateString("en-GB",{
+        day:"2-digit",
+        month:"long",
+        year:"numeric"
+    });
 }
 
+function showPhotoMessage(message,type=""){
+    photoMessage.textContent = message;
+    photoMessage.className = "upload-message";
+
+    if(type){
+        photoMessage.classList.add(type);
+    }
+}
+
+function getInitial(name){
+    if(!name) return "M";
+    return name.trim().charAt(0).toUpperCase();
+}
+
+// ==========================================
+// PROFILE PHOTO DISPLAY
+// ==========================================
+
+function showAvatarFallback(){
+    avatarImage.removeAttribute("src");
+    avatarImage.style.display = "none";
+    avatarInitial.style.display = "block";
+
+    removePhotoButton.classList.add("hidden");
+}
+
+async function loadProfilePhoto(path){
+    currentAvatarPath = path || null;
+
+    if(!path){
+        showAvatarFallback();
+        return;
+    }
+
+    try{
+        const {data,error} = await supabaseClient.storage
+            .from(PHOTO_BUCKET)
+            .createSignedUrl(path,3600);
+
+        if(error) throw error;
+
+        avatarImage.onload = function(){
+            avatarImage.style.display = "block";
+            avatarInitial.style.display = "none";
+        };
+
+        avatarImage.onerror = function(){
+            showAvatarFallback();
+        };
+
+        avatarImage.src = data.signedUrl;
+
+        removePhotoButton.classList.remove("hidden");
+
+    }catch(error){
+        console.error("Profile photo loading error:",error);
+        showAvatarFallback();
+        showPhotoMessage("Could not load your profile photo.","error");
+    }
+}
+
+// ==========================================
+// UPLOAD PROFILE PHOTO
+// ==========================================
+
+async function uploadProfilePhoto(file){
+
+    if(!currentUser) return;
+
+    if(!file) return;
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    if(!allowedTypes.includes(file.type)){
+        showPhotoMessage(
+            "Please select a JPG, PNG or WEBP image.",
+            "error"
+        );
+        return;
+    }
+
+    if(file.size > MAX_PHOTO_SIZE){
+        showPhotoMessage(
+            "Image size must be 5 MB or smaller.",
+            "error"
+        );
+        return;
+    }
+
+    uploadPhotoButton.disabled = true;
+    removePhotoButton.disabled = true;
+    uploadPhotoButton.textContent = "Uploading...";
+
+    showPhotoMessage("Uploading your profile picture...");
+
+    try{
+
+        const extension = file.type === "image/png"
+            ? "png"
+            : file.type === "image/webp"
+            ? "webp"
+            : "jpg";
+
+        const filePath = currentUser.id + "/avatar." + extension;
+
+        // Upload image to private storage bucket
+        const {error:uploadError} = await supabaseClient.storage
+            .from(PHOTO_BUCKET)
+            .upload(filePath,file,{
+                upsert:true,
+                contentType:file.type,
+                cacheControl:"3600"
+            });
+
+        if(uploadError) throw uploadError;
+
+        // Save image path in member profile
+        const {error:updateError} = await supabaseClient
+            .from("profiles")
+            .update({
+                avatar_path:filePath
+            })
+            .eq("id",currentUser.id);
+
+        if(updateError) throw updateError;
+
+        currentProfile.avatar_path = filePath;
+
+        await loadProfilePhoto(filePath);
+
+        showPhotoMessage(
+            "✓ Your profile picture has been updated successfully.",
+            "success"
+        );
+
+    }catch(error){
+
+        console.error("Photo upload error:",error);
+
+        showPhotoMessage(
+            "Upload failed: " + error.message,
+            "error"
+        );
+
+    }finally{
+
+        uploadPhotoButton.disabled = false;
+        removePhotoButton.disabled = false;
+        uploadPhotoButton.textContent = "📷 Change Photo";
+
+        photoInput.value = "";
+    }
+}
+
+// ==========================================
+// REMOVE PROFILE PHOTO
+// ==========================================
+
+async function removeProfilePhoto(){
+
+    if(!currentUser || !currentAvatarPath) return;
+
+    const confirmed = confirm(
+        "Are you sure you want to remove your profile picture?"
+    );
+
+    if(!confirmed) return;
+
+    removePhotoButton.disabled = true;
+    uploadPhotoButton.disabled = true;
+
+    showPhotoMessage("Removing your profile picture...");
+
+    try{
+
+        const oldPath = currentAvatarPath;
+
+        const {error:updateError} = await supabaseClient
+            .from("profiles")
+            .update({
+                avatar_path:null
+            })
+            .eq("id",currentUser.id);
+
+        if(updateError) throw updateError;
+
+        const {error:deleteError} = await supabaseClient.storage
+            .from(PHOTO_BUCKET)
+            .remove([oldPath]);
+
+        if(deleteError){
+            console.error("Photo storage cleanup error:",deleteError);
+        }
+
+        currentProfile.avatar_path = null;
+        currentAvatarPath = null;
+
+        showAvatarFallback();
+
+        showPhotoMessage(
+            "Your profile picture has been removed.",
+            "success"
+        );
+
+    }catch(error){
+
+        console.error("Photo removal error:",error);
+
+        showPhotoMessage(
+            "Could not remove photo: " + error.message,
+            "error"
+        );
+
+    }finally{
+
+        removePhotoButton.disabled = false;
+        uploadPhotoButton.disabled = false;
+    }
+}
+
+// ==========================================
 // DONATION STATUS DISPLAY
+// ==========================================
 
 function renderDonationStatus(value){
 
@@ -210,21 +1259,30 @@ function renderDonationStatus(value){
     const yesButton = document.getElementById("yesButton");
     const noButton = document.getElementById("noButton");
 
-    yesButton.classList.toggle("selected", currentWillingness);
-    noButton.classList.toggle("selected", !currentWillingness);
+    yesButton.classList.toggle("selected",currentWillingness);
+    noButton.classList.toggle("selected",!currentWillingness);
 
     statusBox.classList.remove("hidden","yes","no","error");
 
     if(currentWillingness){
+
         statusBox.classList.add("yes");
-        statusBox.textContent = "✅ Status: YES. Recipients can find you.";
+
+        statusBox.textContent =
+            "✅ Status: YES. Recipients can find you in donor searches.";
+
     }else{
+
         statusBox.classList.add("no");
-        statusBox.textContent = "ℹ️ Status: NO. You are hidden from recipient search.";
+
+        statusBox.textContent =
+            "ℹ️ Status: NO. You are hidden from recipient searches.";
     }
 }
 
+// ==========================================
 // UPDATE DONATION STATUS
+// ==========================================
 
 async function updateDonationStatus(value){
 
@@ -234,9 +1292,7 @@ async function updateDonationStatus(value){
     const noButton = document.getElementById("noButton");
     const statusBox = document.getElementById("donationStatus");
 
-    if(value === currentWillingness){
-        return;
-    }
+    if(value === currentWillingness) return;
 
     yesButton.disabled = true;
     noButton.disabled = true;
@@ -248,7 +1304,9 @@ async function updateDonationStatus(value){
 
         const {data,error} = await supabaseClient
             .from("profiles")
-            .update({is_willing_to_donate: value})
+            .update({
+                is_willing_to_donate:value
+            })
             .eq("id",currentUser.id)
             .select("is_willing_to_donate")
             .single();
@@ -264,23 +1322,29 @@ async function updateDonationStatus(value){
         statusBox.classList.remove("yes","no");
         statusBox.classList.add("error");
         statusBox.classList.remove("hidden");
-        statusBox.textContent = "Could not update: " + error.message;
+
+        statusBox.textContent =
+            "Could not update: " + error.message;
 
     }finally{
 
         yesButton.disabled = false;
         noButton.disabled = false;
-
     }
 }
 
+// ==========================================
 // LOAD MEMBER PROFILE
+// ==========================================
 
 async function loadDashboard(){
 
     try{
 
-        const {data:{session},error:sessionError} = await supabaseClient.auth.getSession();
+        const {
+            data:{session},
+            error:sessionError
+        } = await supabaseClient.auth.getSession();
 
         if(sessionError) throw sessionError;
 
@@ -300,37 +1364,79 @@ async function loadDashboard(){
         if(profileError){
 
             if(profileError.code === "PGRST116"){
-                showError("Your member profile was not found. Please contact the LifeDrop administrator.");
+
+                showError(
+                    "Your member profile was not found. Please contact the LifeDrop administrator."
+                );
+
             }else{
-                showError("Could not load your profile: " + profileError.message);
+
+                showError(
+                    "Could not load your profile: " + profileError.message
+                );
             }
 
             return;
         }
 
-        // DISPLAY PROFILE INFORMATION
+        currentProfile = profile;
 
         const name = profile.full_name || "LifeDrop Member";
+        const email = currentUser.email || "Not available";
 
+        // MEMBER IDENTITY
         document.getElementById("welcomeName").textContent = name;
+        document.getElementById("profileDisplayName").textContent = name;
+        document.getElementById("profileDisplayEmail").textContent = email;
+
+        // AVATAR
+        avatarInitial.textContent = getInitial(name);
+        await loadProfilePhoto(profile.avatar_path);
+
+        // OVERVIEW
         document.getElementById("fullName").textContent = name;
-        document.getElementById("email").textContent = currentUser.email || "Not available";
-        document.getElementById("dob").textContent = formatDate(profile.date_of_birth);
-        document.getElementById("gender").textContent = profile.gender || "Not provided";
-        document.getElementById("bloodGroup").textContent = profile.blood_group || "—";
-        document.getElementById("profileBlood").textContent = profile.blood_group || "—";
-        document.getElementById("heroBlood").textContent = profile.blood_group || "—";
-        document.getElementById("phone").textContent = profile.phone || "Not provided";
-        document.getElementById("profilePhone").textContent = profile.phone || "Not provided";
-        document.getElementById("division").textContent = profile.division || "Not provided";
-        document.getElementById("district").textContent = profile.district || "Not provided";
-        document.getElementById("profileDistrict").textContent = profile.district || "Not provided";
-        document.getElementById("upazila").textContent = profile.upazila || "Not provided";
-        document.getElementById("createdAt").textContent = formatDateTime(profile.created_at);
+        document.getElementById("email").textContent = email;
 
-        // LOAD SAVED DONATION PREFERENCE
+        document.getElementById("dob").textContent =
+            formatDate(profile.date_of_birth);
 
-        renderDonationStatus(profile.is_willing_to_donate === true);
+        document.getElementById("gender").textContent =
+            profile.gender || "Not provided";
+
+        document.getElementById("bloodGroup").textContent =
+            profile.blood_group || "—";
+
+        document.getElementById("profileBlood").textContent =
+            profile.blood_group || "—";
+
+        document.getElementById("heroBlood").textContent =
+            profile.blood_group || "—";
+
+        document.getElementById("phone").textContent =
+            profile.phone || "Not provided";
+
+        document.getElementById("profilePhone").textContent =
+            profile.phone || "Not provided";
+
+        document.getElementById("division").textContent =
+            profile.division || "Not provided";
+
+        document.getElementById("district").textContent =
+            profile.district || "Not provided";
+
+        document.getElementById("profileDistrict").textContent =
+            profile.district || "Not provided";
+
+        document.getElementById("upazila").textContent =
+            profile.upazila || "Not provided";
+
+        document.getElementById("createdAt").textContent =
+            formatDateTime(profile.created_at);
+
+        // DONATION PREFERENCE
+        renderDonationStatus(
+            profile.is_willing_to_donate === true
+        );
 
         loading.classList.add("hidden");
         dashboard.classList.remove("hidden");
@@ -338,12 +1444,42 @@ async function loadDashboard(){
     }catch(error){
 
         console.error(error);
-        showError(error.message || "Something went wrong while loading your dashboard.");
 
+        showError(
+            error.message ||
+            "Something went wrong while loading your dashboard."
+        );
     }
 }
 
-// YES / NO BUTTON EVENTS
+// ==========================================
+// PROFILE PHOTO EVENTS
+// ==========================================
+
+uploadPhotoButton.addEventListener("click",function(){
+    photoInput.click();
+});
+
+document.getElementById("avatarEditButton").addEventListener("click",function(){
+    photoInput.click();
+});
+
+photoInput.addEventListener("change",function(){
+
+    const file = this.files && this.files[0];
+
+    if(file){
+        uploadProfilePhoto(file);
+    }
+});
+
+removePhotoButton.addEventListener("click",function(){
+    removeProfilePhoto();
+});
+
+// ==========================================
+// DONATION BUTTON EVENTS
+// ==========================================
 
 document.getElementById("yesButton").addEventListener("click",function(){
     updateDonationStatus(true);
@@ -353,7 +1489,9 @@ document.getElementById("noButton").addEventListener("click",function(){
     updateDonationStatus(false);
 });
 
+// ==========================================
 // LOGOUT
+// ==========================================
 
 document.getElementById("logoutButton").addEventListener("click",async function(){
 
@@ -376,12 +1514,12 @@ document.getElementById("logoutButton").addEventListener("click",async function(
 
         button.disabled = false;
         button.textContent = "Logout ↗";
-
     }
-
 });
 
+// ==========================================
 // START DASHBOARD
+// ==========================================
 
 loadDashboard();
 
