@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#b3121f">
 <meta name="description" content="LifeDrop connects voluntary blood donors with people in need across Bangladesh.">
 <title>LifeDrop - Blood Donation Bangladesh</title>
 <link rel="icon" type="image/png" href="./bds-server.png">
@@ -46,7 +47,7 @@ body{
 }
 img,svg{max-width:100%;}
 button,input,select,textarea{font:inherit;color:inherit;}
-button{cursor:pointer;}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;}
 a{color:inherit;}
 :focus-visible{outline:2px solid var(--crimson);outline-offset:3px;}
 
@@ -60,7 +61,7 @@ svg.i{
 /* HEADER */
 header{
     position:sticky;top:0;z-index:20;
-    background:rgba(255,255,255,.82);
+    background:rgba(255,255,255,.88);
     backdrop-filter:blur(14px) saturate(1.4);
     -webkit-backdrop-filter:blur(14px) saturate(1.4);
     border-bottom:1px solid var(--line);
@@ -94,8 +95,9 @@ nav a:hover{color:var(--crimson);}
     display:inline-flex;align-items:center;justify-content:center;gap:9px;
     padding:14px 24px;border:0;border-radius:11px;
     font-size:14.5px;font-weight:700;text-decoration:none;
-    transition:background .22s,box-shadow .22s,color .22s;
+    transition:background .22s,box-shadow .22s,color .22s,transform .15s;
 }
+.btn:active{transform:scale(.98);}
 .btn svg.i{width:17px;height:17px;}
 .btn-primary{background:var(--crimson);color:#fff;}
 .btn-primary:hover{background:var(--crimson-deep);box-shadow:0 14px 28px -14px rgba(179,18,31,.75);}
@@ -139,13 +141,14 @@ nav a:hover{color:var(--crimson);}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
 .hero-note{margin-top:28px;color:var(--muted);font-size:13.5px;}
 
-/* HERO BACKGROUND ANIMATION (desktop: full background) */
+/* HERO LIVE ANIMATION (desktop: full background) */
 .hero-bg{
     position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.7;
     -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 30%,#000 100%);
     mask-image:linear-gradient(to bottom,transparent 0%,#000 30%,#000 100%);
 }
 .hero-bg svg{width:100%;height:100%;display:block;}
+.hero-caption{display:none;}
 
 .rv-glow{transform-box:fill-box;transform-origin:center;animation:rvGlow 3s ease-in-out infinite;}
 .rv-glow.b{animation-delay:1.5s;}
@@ -291,6 +294,9 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
 .footer-links a:hover,.footer-links button:hover{color:#fff;}
 .footer-bottom{padding-top:24px;color:#6f7585;font-size:13px;}
 
+/* MOBILE BOTTOM ACTION BAR (hidden on desktop) */
+.mobile-bar{display:none;}
+
 /* MODALS */
 .recipient-overlay,.connect-overlay{
     position:fixed;inset:0;display:none;
@@ -431,7 +437,7 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
     .cta h2{font-size:46px;max-width:560px;}
 }
 
-/* RESPONSIVE: TABLET & MOBILE */
+/* RESPONSIVE: TABLET */
 @media(max-width:960px){
     .hero{padding:56px 0 64px;}
     .hero-grid{text-align:center;}
@@ -445,77 +451,125 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
     .cta-wrap{padding:72px 0;}
 }
 
+/* RESPONSIVE: MOBILE */
 @media(max-width:640px){
-    body{font-size:14.5px;}
+    body{font-size:15px;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));}
 
-    /* Layout base */
+    /* Header: logo only, actions moved to bottom bar */
     .wrap{padding:0 18px;}
-    .header-inner{height:62px;}
-    .logo{font-size:19px;}
-    .logo-mark{width:30px;height:30px;}
-    nav{gap:10px;}
-    nav a{display:none;}
-    nav .btn-sm{padding:9px 14px;font-size:13px;}
+    .header-inner{height:58px;}
+    .logo{font-size:18px;gap:8px;}
+    .logo-mark{width:28px;height:28px;border-radius:9px;}
+    .logo-mark svg{width:14px;height:14px;}
+    nav .btn-sm{display:none;}
 
-    /* Hero: text first, animation as a band below */
-    .hero{padding:32px 0 0;}
-    .hero-grid{gap:0;}
-    .pill{font-size:12px;padding:6px 12px 6px 10px;margin-bottom:18px;max-width:100%;text-align:left;line-height:1.35;}
-    .hero h1{font-size:40px;letter-spacing:-1.4px;line-height:1.08;margin-bottom:16px;}
-    .hero-copy{font-size:15px;line-height:1.7;margin-bottom:24px;}
+    /* Hero: text first, live animation panel below */
+    .hero{padding:28px 0 36px;background:radial-gradient(420px 300px at 100% 0%,#fbe6e8 0%,transparent 70%),#fff;}
+    .hero-grid{gap:28px;text-align:left;}
+    .hero-text{margin:0;}
+    .pill{font-size:12px;padding:6px 12px 6px 10px;margin-bottom:16px;line-height:1.35;}
+    .hero h1{font-size:40px;letter-spacing:-1.5px;line-height:1.06;margin-bottom:14px;}
+    .hero-copy{font-size:15px;line-height:1.65;margin:0 0 22px;max-width:none;}
     .hero-actions{flex-direction:column;gap:10px;width:100%;}
-    .hero-actions .btn{width:100%;padding:14px 18px;}
-    .hero-note{margin-top:18px;font-size:13px;}
+    .hero-actions .btn{width:100%;min-height:50px;padding:14px 18px;font-size:15px;}
+    .hero-note{display:none;}
 
-    /* Animation sits below text as a normal block, never overlapping */
     .hero-bg{
-        position:relative;inset:auto;
-        opacity:1;
-        margin:30px -18px 0;
+        position:relative;inset:auto;z-index:0;
+        order:3;
+        height:auto;opacity:1;
+        border-radius:20px;overflow:hidden;
+        background:#fff;
+        box-shadow:var(--ring),var(--lift);
         -webkit-mask-image:none;mask-image:none;
-        background:linear-gradient(180deg,#fff 0%,rgba(251,230,232,.35) 100%);
-        border-top:1px solid var(--line-soft);
+        aspect-ratio:16/10;
     }
-    .hero-bg svg{height:auto;width:100%;aspect-ratio:1200/520;}
+    .hero-bg svg{width:100%;height:100%;}
+    .hero-caption{
+        display:flex;align-items:center;gap:8px;
+        margin-top:10px;font-size:12.5px;color:var(--muted);font-weight:600;
+    }
+    .hero-caption .live-dot{
+        width:8px;height:8px;border-radius:50%;background:var(--crimson);
+        box-shadow:0 0 0 0 rgba(179,18,31,.5);animation:livePulse 1.8s ease-out infinite;
+    }
+    @keyframes livePulse{
+        0%{box-shadow:0 0 0 0 rgba(179,18,31,.5)}
+        70%{box-shadow:0 0 0 8px rgba(179,18,31,0)}
+        100%{box-shadow:0 0 0 0 rgba(179,18,31,0)}
+    }
 
-    /* Stats */
+    /* Stats: compact tiles */
     .stats{padding:0 0 4px;}
-    .stats-row{border-radius:14px;}
+    .stats-row{grid-template-columns:repeat(3,1fr);border-radius:16px;}
     .stat{padding:16px 8px;text-align:center;}
-    .stat strong{font-size:16px;letter-spacing:-.5px;margin-bottom:2px;}
-    .stat span{display:block;font-size:11.5px;line-height:1.4;}
+    .stat strong{font-size:15px;letter-spacing:-.4px;margin-bottom:2px;}
+    .stat span{display:block;font-size:11.5px;line-height:1.35;color:var(--muted);}
 
     /* Sections */
-    .section{padding-top:56px;}
-    .section-head{margin-bottom:26px;}
-    .section-head h2{font-size:26px;letter-spacing:-.9px;}
-    .section-head p{font-size:15px;}
+    .section{padding-top:48px;}
+    .section-head{margin-bottom:24px;}
+    .section-head h2{font-size:25px;letter-spacing:-.8px;line-height:1.2;}
+    .section-head p{font-size:14.5px;}
+
+    /* How it works: stacked, tab-like panels */
     .steps{gap:14px;}
-    .step-panel{padding:24px 18px 26px;border-radius:16px;}
-    .step-panel h3{font-size:18px;margin-bottom:18px;}
-    .step-list{gap:18px;}
-    .step-list li{padding-left:44px;}
+    .step-panel{padding:22px 18px 24px;border-radius:16px;}
+    .step-panel h3{font-size:17px;margin-bottom:16px;}
+    .step-list{gap:16px;}
+    .step-list li{padding-left:42px;}
     .step-list li::before{width:28px;height:28px;font-size:13px;}
-    .info-card{padding:22px 20px 24px;}
-    .info-icon{margin-bottom:16px;}
-    .info-card h3{font-size:17px;}
+    .step-list strong{font-size:14.5px;}
+    .step-list span{font-size:13.5px;}
+
+    /* Info cards: horizontal rows */
+    .cards{gap:12px;}
+    .info-card{
+        display:grid;grid-template-columns:44px 1fr;column-gap:14px;
+        padding:18px;border-radius:16px;
+    }
+    .info-icon{width:44px;height:44px;margin:0;grid-row:span 2;border-radius:13px;}
+    .info-card h3{font-size:16px;margin:2px 0 4px;}
+    .info-card p{font-size:13.5px;line-height:1.6;}
 
     /* CTA */
-    .cta-wrap{padding:56px 0;}
-    .cta{padding:40px 24px;border-radius:20px;}
-    .cta h2{font-size:26px;letter-spacing:-.8px;}
-    .cta p{font-size:15px;margin-bottom:22px;}
-    .cta .btn{width:100%;}
+    .cta-wrap{padding:44px 0 8px;}
+    .cta{padding:30px 22px;border-radius:20px;}
+    .cta h2{font-size:24px;letter-spacing:-.7px;margin-bottom:10px;}
+    .cta p{font-size:14.5px;margin-bottom:18px;}
+    .cta .btn{width:100%;min-height:50px;}
 
     /* Footer */
-    footer{padding:40px 0 28px;}
-    .footer-top{flex-direction:column;gap:22px;padding-bottom:26px;}
-    .footer-links{gap:18px 22px;}
+    footer{padding:36px 0 96px;}
+    .footer-top{flex-direction:column;gap:20px;padding-bottom:22px;}
+    .footer-links{gap:14px 22px;}
     .footer-bottom{font-size:12px;}
 
-    /* Modal form fields */
+    /* Bottom action bar */
+    .mobile-bar{
+        display:flex;gap:10px;
+        position:fixed;left:0;right:0;bottom:0;z-index:30;
+        padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
+        background:rgba(255,255,255,.96);
+        backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+        border-top:1px solid var(--line);
+        box-shadow:0 -10px 30px -18px rgba(18,20,26,.25);
+    }
+    .mobile-bar .btn{flex:1;min-height:50px;padding:12px 10px;font-size:14px;border-radius:12px;}
+    .mobile-bar .btn-ghost{background:var(--bg);box-shadow:none;}
+
+    /* Modal form */
     .recipient-modal,.connect-modal{padding:24px 18px;}
     .recipient-heading h2,.connect-heading h2{font-size:19px;}
+    .recipient-fields{grid-template-columns:1fr;}
+}
+
+/* SMALL PHONES */
+@media(max-width:380px){
+    .hero h1{font-size:35px;}
+    .stat strong{font-size:14px;}
+    .stat span{font-size:10.5px;}
+    .mobile-bar .btn{font-size:13px;padding:12px 6px;}
 }
 
 @media(max-width:600px){
@@ -529,7 +583,6 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
         content:"";display:block;width:38px;height:4px;
         margin:-8px auto 16px;border-radius:4px;background:var(--line);
     }
-    .recipient-fields{grid-template-columns:1fr;}
     .recipient-field select,.connect-field input,.connect-field textarea{font-size:16px;}
     .recipient-card{align-items:flex-start;}
     .connect-btn{padding:9px 13px;font-size:12.5px;}
@@ -590,7 +643,7 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
 
     <!-- HERO LIVE ANIMATION: donor → blood bag → tube → patient + monitor -->
     <div class="hero-bg" aria-hidden="true">
-    <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
             <linearGradient id="skinG" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stop-color="#f6d2b6"/>
@@ -613,50 +666,41 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
             <clipPath id="bagClip"><rect x="440" y="150" width="60" height="112" rx="16"/></clipPath>
         </defs>
 
-        <!-- Floor -->
         <line x1="0" y1="470" x2="1200" y2="470" stroke="#e8eaee" stroke-width="2"/>
 
-        <!-- Glows -->
         <circle class="rv-glow" cx="470" cy="210" r="130" fill="url(#glowG2)"/>
         <circle class="rv-glow b" cx="1120" cy="300" r="150" fill="url(#glowG2)"/>
 
-        <!-- DONOR: chair + legs -->
         <rect x="150" y="372" width="130" height="14" rx="6" fill="#9aa1ae"/>
         <rect x="168" y="386" width="22" height="84" rx="6" fill="#343a46"/>
         <rect x="240" y="386" width="22" height="84" rx="6" fill="#343a46"/>
         <rect x="160" y="470" width="40" height="6" rx="3" fill="#5a616e"/>
         <rect x="232" y="470" width="40" height="6" rx="3" fill="#5a616e"/>
 
-        <!-- DONOR: torso (breathing) -->
         <g class="rv-breath">
             <path d="M168 372 C162 302 178 246 214 236 C250 246 264 302 260 372 Z" fill="#434957"/>
             <path d="M190 262 C200 270 228 270 240 262" fill="none" stroke="#5a6170" stroke-width="2" stroke-linecap="round"/>
         </g>
 
-        <!-- DONOR: neck + head + hair -->
         <rect x="203" y="206" width="20" height="26" rx="6" fill="url(#skinG)"/>
         <circle cx="214" cy="184" r="30" fill="url(#skinG)"/>
         <path d="M184 180 C182 150 246 146 246 180 C238 164 200 160 184 180 Z" fill="#1d2028"/>
         <circle cx="224" cy="186" r="2" fill="#4a2c20"/>
 
-        <!-- DONOR: arm (sleeve + forearm + hand) -->
         <path d="M250 252 L290 318" stroke="#434957" stroke-width="24" stroke-linecap="round"/>
         <path d="M292 320 L340 304" stroke="#e8b08a" stroke-width="14" stroke-linecap="round"/>
         <ellipse cx="352" cy="298" rx="14" ry="9" transform="rotate(-18 352 298)" fill="#e8b08a"/>
         <rect x="280" y="306" width="18" height="10" rx="3" fill="#ffffff" transform="rotate(-30 289 311)"/>
         <circle cx="326" cy="304" r="3" fill="#b3121f"/>
 
-        <!-- TUBE 1: donor -> bag -->
         <path id="tubeIn" d="M344 302 C390 300 420 262 446 250" fill="none" stroke="#e9aeb4" stroke-width="4" stroke-linecap="round"/>
         <path class="rv-flow" d="M344 302 C390 300 420 262 446 250" fill="none" stroke="#ff8a93" stroke-width="2" stroke-linecap="round"/>
 
-        <!-- BLOOD BAG STAND -->
         <line x1="440" y1="110" x2="500" y2="110" stroke="#b9bcc6" stroke-width="4" stroke-linecap="round"/>
         <line x1="470" y1="110" x2="470" y2="150" stroke="#b9bcc6" stroke-width="3"/>
         <line x1="512" y1="100" x2="512" y2="466" stroke="#b9bcc6" stroke-width="5" stroke-linecap="round"/>
         <rect x="490" y="464" width="60" height="8" rx="4" fill="#b9bcc6"/>
 
-        <!-- Bag: glass outline + blood level -->
         <rect x="440" y="150" width="60" height="112" rx="16" fill="#ffffff" fill-opacity=".35" stroke="#e6b3b8" stroke-width="2"/>
         <g clip-path="url(#bagClip)">
             <rect class="rv-level" x="440" y="150" width="60" height="112" fill="url(#bagG2)"/>
@@ -664,50 +708,40 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
         <rect x="446" y="158" width="6" height="96" rx="3" fill="#ffffff" fill-opacity=".35"/>
         <rect x="490" y="150" width="8" height="112" rx="4" fill="#ffffff" fill-opacity=".15"/>
 
-        <!-- Drip chamber -->
         <rect x="466" y="264" width="8" height="22" rx="3" fill="#f5f6f8" stroke="#cfd3db" stroke-width="1.5"/>
         <circle class="rv-drip" cx="470" cy="278" r="3.5" fill="#d3202e"/>
         <circle class="rv-drip b" cx="470" cy="278" r="3.5" fill="#d3202e"/>
 
-        <!-- TUBE 2: bag -> patient -->
         <path id="tubeOut" d="M470 288 C470 330 500 332 540 332 C640 332 700 340 790 338" fill="none" stroke="#e9aeb4" stroke-width="4" stroke-linecap="round"/>
         <path class="rv-flow" d="M470 288 C470 330 500 332 540 332 C640 332 700 340 790 338" fill="none" stroke="#ff8a93" stroke-width="2" stroke-linecap="round"/>
 
-        <!-- Blood cells moving: donor -> bag -->
         <circle r="5" fill="url(#cellG)"><animateMotion dur="3.6s" repeatCount="indefinite" begin="0s"><mpath href="#tubeIn"/></animateMotion></circle>
         <circle r="5" fill="url(#cellG)"><animateMotion dur="3.6s" repeatCount="indefinite" begin="1.2s"><mpath href="#tubeIn"/></animateMotion></circle>
         <circle r="5" fill="url(#cellG)"><animateMotion dur="3.6s" repeatCount="indefinite" begin="2.4s"><mpath href="#tubeIn"/></animateMotion></circle>
 
-        <!-- Blood cells moving: bag -> patient -->
         <circle r="5" fill="url(#cellG)"><animateMotion dur="4.8s" repeatCount="indefinite" begin="0s"><mpath href="#tubeOut"/></animateMotion></circle>
         <circle r="5" fill="url(#cellG)"><animateMotion dur="4.8s" repeatCount="indefinite" begin="1.6s"><mpath href="#tubeOut"/></animateMotion></circle>
         <circle r="5" fill="url(#cellG)"><animateMotion dur="4.8s" repeatCount="indefinite" begin="3.2s"><mpath href="#tubeOut"/></animateMotion></circle>
 
-        <!-- PATIENT: bed -->
         <rect x="740" y="340" width="420" height="34" rx="12" fill="#e8ecf2"/>
         <rect x="730" y="372" width="440" height="16" rx="6" fill="#b9c0cc"/>
         <rect x="750" y="388" width="10" height="82" rx="4" fill="#9aa1ae"/>
         <rect x="1150" y="388" width="10" height="82" rx="4" fill="#9aa1ae"/>
 
-        <!-- PATIENT: pillow -->
         <rect x="1118" y="300" width="56" height="34" rx="14" fill="#ffffff"/>
 
-        <!-- PATIENT: blanket (breathing) -->
         <g class="rv-breath">
             <rect x="852" y="316" width="258" height="26" rx="12" fill="#cfe0f0"/>
         </g>
 
-        <!-- PATIENT: head + hair -->
         <circle cx="1142" cy="290" r="24" fill="url(#skinG)"/>
         <path d="M1118 284 C1118 258 1164 256 1166 284 C1158 272 1130 270 1118 284 Z" fill="#3a2a22"/>
 
-        <!-- PATIENT: arm + hand + cannula -->
         <path d="M852 330 L802 338" stroke="#e8b08a" stroke-width="15" stroke-linecap="round"/>
         <ellipse cx="792" cy="339" rx="12" ry="8" fill="#e8b08a"/>
         <rect x="812" y="330" width="14" height="10" rx="3" fill="#ffffff"/>
         <circle cx="800" cy="338" r="2.5" fill="#b3121f"/>
 
-        <!-- HEART MONITOR -->
         <rect x="900" y="56" width="256" height="126" rx="14" fill="#0f1117" fill-opacity=".92"/>
         <rect x="900" y="56" width="256" height="126" rx="14" fill="none" stroke="#2a2f3a" stroke-width="2"/>
         <text x="916" y="82" fill="#8f95a4" font-size="11" font-family="Manrope,Arial,sans-serif" font-weight="700">HR · BPM</text>
@@ -717,11 +751,11 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
               fill="none" stroke="#ff5a66" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         <rect x="1024" y="176" width="12" height="30" rx="3" fill="#6b7280"/>
 
-        <!-- Floating sparks -->
         <circle class="rv-spark" cx="300" cy="430" r="3.5" fill="#ff6b75"/>
         <circle class="rv-spark b" cx="640" cy="410" r="3" fill="#ff6b75"/>
         <circle class="rv-spark c" cx="1080" cy="420" r="3.5" fill="#ff6b75"/>
     </svg>
+    <div class="hero-caption"></div>
     </div>
 
 </section>
@@ -820,6 +854,12 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
         <div class="footer-bottom">&copy; 2026 LifeDrop. All rights reserved.</div>
     </div>
 </footer>
+
+<!-- MOBILE BOTTOM ACTION BAR -->
+<div class="mobile-bar">
+    <button class="btn btn-primary" onclick="goToDonor()">Become a donor</button>
+    <button class="btn btn-ghost" onclick="openRecipient()">I need blood</button>
+</div>
 
 <!-- BLOOD RECIPIENT SEARCH POPUP -->
 <div class="recipient-overlay" id="recipientModal" onclick="handleRecipientOverlay(event)">
