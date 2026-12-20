@@ -1605,10 +1605,10 @@ forgotPasswordModal.addEventListener("click", function(event) {
 
 });
 
+
 // SEND PASSWORD RESET REQUEST
 
 forgotPasswordForm.addEventListener("submit", async function(event) {
-
     event.preventDefault();
 
     const email = forgotPasswordEmail.value.trim().toLowerCase();
@@ -1617,30 +1617,15 @@ forgotPasswordForm.addEventListener("submit", async function(event) {
     forgotPasswordMessage.style.color = "red";
 
     if (!supabaseClient) {
-
         forgotPasswordMessage.textContent =
             "Unable to connect to the server. Please try again later.";
-
         return;
     }
 
-    if (!email) {
-
-        forgotPasswordMessage.textContent =
-            "Please enter your email address.";
-
-        forgotPasswordEmail.focus();
-
-        return;
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         forgotPasswordMessage.textContent =
             "Please enter a valid email address.";
-
         forgotPasswordEmail.focus();
-
         return;
     }
 
@@ -1648,40 +1633,39 @@ forgotPasswordForm.addEventListener("submit", async function(event) {
     confirmForgotPassword.textContent = "Please Wait...";
 
     try {
-
-        const {error} =
-            await supabaseClient.auth.resetPasswordForEmail(email, {
-
+        const { error } = await supabaseClient.auth.resetPasswordForEmail(
+            email,
+            {
                 redirectTo:
                     window.location.origin + "/reset-password.html"
+            }
+        );
 
-            });
+        if (error) throw error;
 
-        if (error) {
-            throw error;
-        }
-
-        forgotPasswordMessage.style.color = "#16803d";
-
-        forgotPasswordMessage.textContent =
-            "If an account exists with this email address, a password reset link has been sent. Please check your inbox and spam folder.";
-
-        confirmForgotPassword.textContent = "Request Submitted";
-
-    } catch (error) {
-
-        console.error("Password reset error:", error);
-
-        forgotPasswordMessage.style.color = "red";
-
-        forgotPasswordMessage.textContent =
-            "Unable to process your request right now. Please try again later.";
+        forgotPasswordModal.classList.add("hidden");
+        forgotPasswordForm.reset();
 
         confirmForgotPassword.disabled = false;
         confirmForgotPassword.textContent = "Confirm";
 
-    }
+        showNotice(
+            "Password Reset Request",
+            "If a LifeDrop donor account exists with this email address, a password reset link has been sent. Please check your inbox and spam folder.",
+            "Continue"
+        );
 
+    } catch (error) {
+        console.error("Password reset error:", error);
+
+        confirmForgotPassword.disabled = false;
+        confirmForgotPassword.textContent = "Confirm";
+
+        showNotice(
+            "Request Failed",
+            "We could not process your password reset request right now. Please try again later."
+        );
+    }
 });
 
 // LOGIN WITH ADMIN APPROVAL CHECK
