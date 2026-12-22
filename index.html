@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,9 +25,7 @@
     --faint:#a4a9b5;
     --bg:#f5f6f8;
     --line:#e8eaee;
-    --line-soft:#f1f2f5;
     --green:#117a54;
-    --green-bg:#e8f5ee;
     --ring:0 0 0 1px rgba(18,20,26,.07);
     --lift:0 1px 2px rgba(18,20,26,.04),0 14px 32px -18px rgba(18,20,26,.16);
     --font-body:'Manrope','Segoe UI',Arial,sans-serif;
@@ -67,10 +64,7 @@ header{
     -webkit-backdrop-filter:blur(14px) saturate(1.4);
     border-bottom:1px solid var(--line);
 }
-.header-inner{
-    height:72px;display:flex;align-items:center;
-    justify-content:space-between;gap:20px;
-}
+.header-inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;}
 .logo{
     display:inline-flex;align-items:center;gap:10px;
     font-family:var(--font-display);font-size:21px;
@@ -85,10 +79,7 @@ header{
 }
 .logo-mark svg{width:16px;height:16px;fill:currentColor;stroke:none;}
 nav{display:flex;align-items:center;gap:28px;}
-nav a{
-    text-decoration:none;color:var(--ink-2);
-    font-size:14px;font-weight:600;transition:color .2s;
-}
+nav a{text-decoration:none;color:var(--ink-2);font-size:14px;font-weight:600;transition:color .2s;}
 nav a:hover{color:var(--crimson);}
 
 /* BUTTONS */
@@ -114,10 +105,7 @@ nav a:hover{color:var(--crimson);}
     background:radial-gradient(620px 460px at 82% 44%,#fbe6e8 0%,transparent 70%),#fff;
 }
 .hero .wrap{position:relative;z-index:1;}
-.hero-grid{
-    display:grid;grid-template-columns:1fr;
-    align-items:center;gap:48px;
-}
+.hero-grid{display:grid;grid-template-columns:1fr;align-items:center;gap:48px;}
 .hero-text{max-width:620px;}
 .pill{
     display:inline-flex;align-items:center;gap:9px;
@@ -125,20 +113,14 @@ nav a:hover{color:var(--crimson);}
     border-radius:999px;background:#fff;box-shadow:var(--ring);
     color:var(--ink-2);font-size:13px;font-weight:600;
 }
-.pill-dot{
-    width:8px;height:8px;border-radius:50%;
-    background:var(--crimson);box-shadow:0 0 0 4px rgba(179,18,31,.14);
-}
+.pill-dot{width:8px;height:8px;border-radius:50%;background:var(--crimson);box-shadow:0 0 0 4px rgba(179,18,31,.14);}
 .hero h1{
     font-family:var(--font-display);
     font-size:clamp(40px,5.4vw,68px);
     font-weight:600;line-height:1.05;
     letter-spacing:-2.4px;margin-bottom:22px;
 }
-.hero-copy{
-    max-width:480px;color:var(--ink-2);
-    font-size:17px;line-height:1.75;margin-bottom:34px;
-}
+.hero-copy{max-width:480px;color:var(--ink-2);font-size:17px;line-height:1.75;margin-bottom:34px;}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
 .hero-note{margin-top:28px;color:var(--muted);font-size:13.5px;}
 
@@ -149,7 +131,6 @@ nav a:hover{color:var(--crimson);}
     mask-image:linear-gradient(to bottom,transparent 0%,#000 30%,#000 100%);
 }
 .hero-bg svg{width:100%;height:100%;display:block;}
-.hero-caption{display:none;}
 
 .rv-glow{transform-box:fill-box;transform-origin:center;animation:rvGlow 3s ease-in-out infinite;}
 .rv-glow.b{animation-delay:1.5s;}
@@ -224,10 +205,7 @@ nav a:hover{color:var(--crimson);}
     margin-bottom:22px;border-radius:14px;
     background:var(--crimson-soft);color:var(--crimson);
 }
-.info-card h3{
-    font-family:var(--font-display);font-size:18px;
-    font-weight:600;letter-spacing:-.5px;margin-bottom:10px;
-}
+.info-card h3{font-family:var(--font-display);font-size:18px;font-weight:600;letter-spacing:-.5px;margin-bottom:10px;}
 .info-card p{color:var(--muted);font-size:14.5px;line-height:1.75;}
 
 /* HOW IT WORKS */
@@ -236,18 +214,14 @@ nav a:hover{color:var(--crimson);}
     padding:34px 34px 36px;border-radius:20px;
     background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);
 }
-.step-panel h3{
-    font-family:var(--font-display);font-size:20px;
-    font-weight:600;letter-spacing:-.6px;margin-bottom:24px;
-}
+.step-panel h3{font-family:var(--font-display);font-size:20px;font-weight:600;letter-spacing:-.6px;margin-bottom:24px;}
 .step-list{list-style:none;counter-reset:step;display:grid;gap:22px;}
 .step-list li{counter-increment:step;position:relative;padding-left:48px;}
 .step-list li::before{
     content:counter(step);position:absolute;left:0;top:1px;
     width:32px;height:32px;display:grid;place-items:center;
     border-radius:50%;background:#fff;box-shadow:var(--ring);
-    color:var(--crimson);font-family:var(--font-display);
-    font-size:14px;font-weight:600;
+    color:var(--crimson);font-family:var(--font-display);font-size:14px;font-weight:600;
 }
 .step-list strong{display:block;font-size:15px;font-weight:700;margin-bottom:3px;}
 .step-list span{display:block;color:var(--muted);font-size:14px;line-height:1.7;}
@@ -295,93 +269,72 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
 .footer-links a:hover,.footer-links button:hover{color:#fff;}
 .footer-bottom{padding-top:24px;color:#6f7585;font-size:13px;}
 
-/* MOBILE BAR DISABLED */
-.mobile-bar{display:none !important;}
-
 /* MODALS */
-.recipient-overlay,.connect-overlay{
+.modal-overlay{
     position:fixed;inset:0;display:none;
     align-items:center;justify-content:center;padding:16px;
     background:rgba(10,12,18,.55);backdrop-filter:blur(4px);
-    -webkit-backdrop-filter:blur(4px);overflow-y:auto;
+    -webkit-backdrop-filter:blur(4px);overflow-y:auto;z-index:999;
 }
-.recipient-overlay{z-index:999;}
-.connect-overlay{z-index:1100;}
-.recipient-overlay.active,.connect-overlay.active{display:flex;}
-.recipient-modal,.connect-modal{
-    width:100%;max-height:92vh;overflow-y:auto;padding:30px;
+.modal-overlay.active{display:flex;}
+.modal{
+    width:100%;max-width:560px;max-height:92vh;overflow-y:auto;padding:30px;
     border-radius:22px;background:#fff;
     box-shadow:var(--ring),0 40px 90px -24px rgba(18,20,26,.45);
     animation:modalIn .24s ease;
 }
-.recipient-modal{max-width:560px;}
-.connect-modal{max-width:480px;}
-@keyframes modalIn{
-    from{opacity:0;transform:translateY(12px) scale(.985);}
-    to{opacity:1;transform:none;}
-}
-@keyframes sheet{
-    from{opacity:0;transform:translateY(36px);}
-    to{opacity:1;transform:none;}
-}
-.recipient-heading,.connect-heading{
-    display:flex;justify-content:space-between;align-items:center;
-    gap:12px;margin-bottom:8px;
-}
-.recipient-heading h2,.connect-heading h2{
-    font-family:var(--font-display);font-size:21px;
-    font-weight:600;letter-spacing:-.7px;
-}
-.recipient-close{
+.modal.narrow{max-width:480px;}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.985);}to{opacity:1;transform:none;}}
+@keyframes sheet{from{opacity:0;transform:translateY(36px);}to{opacity:1;transform:none;}}
+.modal-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;}
+.modal-heading h2{font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:-.7px;}
+.modal-close{
     width:34px;height:34px;display:grid;place-items:center;
     border:0;border-radius:50%;background:var(--bg);
     color:var(--ink-2);transition:background .2s;flex-shrink:0;
 }
-.recipient-close:hover{background:var(--line);}
-.recipient-close svg.i{width:16px;height:16px;}
-.recipient-description,.connect-description{
-    color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:22px;
-}
-.recipient-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-.recipient-field label,.connect-field label{
-    display:block;margin-bottom:8px;font-size:13px;font-weight:700;
-}
-.recipient-field select,.connect-field input,.connect-field textarea{
+.modal-close:hover{background:var(--line);}
+.modal-close svg.i{width:16px;height:16px;}
+.modal-desc{color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:22px;}
+
+.field label{display:block;margin-bottom:8px;font-size:13px;font-weight:700;}
+.field select,.field input,.field textarea{
     width:100%;padding:0 14px;border:0;border-radius:11px;
     background:#fff;box-shadow:inset 0 0 0 1px #dfe2e8;
     font-size:14px;outline:none;transition:box-shadow .2s;
 }
-.recipient-field select,.connect-field input{height:48px;}
-.connect-field textarea{min-height:96px;padding:13px 14px;resize:vertical;}
-.recipient-field select:hover,.connect-field input:hover,.connect-field textarea:hover{box-shadow:inset 0 0 0 1px #cdd1d9;}
-.recipient-field select:focus,.connect-field input:focus,.connect-field textarea:focus{
+.field select,.field input{height:48px;}
+.field textarea{min-height:96px;padding:13px 14px;resize:vertical;}
+.field select:hover,.field input:hover,.field textarea:hover{box-shadow:inset 0 0 0 1px #cdd1d9;}
+.field select:focus,.field input:focus,.field textarea:focus{
     box-shadow:inset 0 0 0 1.5px var(--crimson),0 0 0 4px rgba(179,18,31,.1);
 }
-.recipient-field select:disabled{background:var(--bg);color:var(--faint);}
-.recipient-search,.connect-submit{
+.field select:disabled{background:var(--bg);color:var(--faint);}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.field{margin-bottom:16px;}
+
+.primary-wide{
     width:100%;height:50px;margin-top:22px;border:0;
     border-radius:12px;background:var(--ink);color:#fff;
     font-size:14.5px;font-weight:700;transition:background .25s,box-shadow .25s;
 }
-.connect-submit{margin-top:6px;}
-.recipient-search:hover:not(:disabled),.connect-submit:hover:not(:disabled){
-    background:var(--crimson);box-shadow:0 14px 28px -14px rgba(179,18,31,.75);
-}
-.recipient-search:disabled,.connect-submit:disabled{opacity:.6;cursor:not-allowed;}
-.recipient-status{margin-top:16px;color:var(--muted);font-size:13px;line-height:1.6;}
-.recipient-results{margin-top:14px;display:grid;gap:10px;}
-.recipient-empty{
+.primary-wide:hover:not(:disabled){background:var(--crimson);box-shadow:0 14px 28px -14px rgba(179,18,31,.75);}
+.primary-wide:disabled{opacity:.6;cursor:not-allowed;}
+
+.status{margin-top:16px;color:var(--muted);font-size:13px;line-height:1.6;}
+.results{margin-top:14px;display:grid;gap:10px;}
+.empty{
     padding:26px 20px;border-radius:14px;background:var(--bg);
     color:var(--muted);text-align:center;font-size:14px;line-height:1.7;
 }
 
 /* DONOR CARD */
-.recipient-card{
+.donor-card{
     display:flex;justify-content:space-between;align-items:center;gap:12px;
     padding:14px;border-radius:14px;background:#fff;
     box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s;
 }
-.recipient-card:hover{box-shadow:inset 0 0 0 1px var(--crimson-line);}
+.donor-card:hover{box-shadow:inset 0 0 0 1px var(--crimson-line);}
 .donor-info{display:flex;align-items:center;gap:13px;min-width:0;flex:1;}
 .donor-avatar{
     width:46px;height:46px;min-width:46px;border-radius:50%;
@@ -390,12 +343,11 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
 }
 .donor-avatar-fallback{
     display:flex;align-items:center;justify-content:center;
-    color:var(--crimson);font-family:var(--font-display);
-    font-size:18px;font-weight:600;
+    color:var(--crimson);font-family:var(--font-display);font-size:18px;font-weight:600;
 }
 .donor-text{min-width:0;}
-.recipient-card h3{font-size:14.5px;font-weight:700;margin-bottom:2px;overflow-wrap:anywhere;}
-.recipient-card p{color:var(--muted);font-size:12.5px;line-height:1.5;}
+.donor-card h3{font-size:14.5px;font-weight:700;margin-bottom:2px;overflow-wrap:anywhere;}
+.donor-card p{color:var(--muted);font-size:12.5px;line-height:1.5;}
 .connect-btn{
     padding:10px 16px;border:0;border-radius:10px;
     background:var(--crimson-soft);color:var(--crimson);
@@ -405,17 +357,16 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
 .connect-btn:hover{background:var(--crimson);color:#fff;}
 
 /* CONNECT FORM */
-.connect-donor{
+.donor-summary{
     display:flex;align-items:center;gap:10px;padding:14px 16px;
     margin-bottom:20px;border-radius:14px;background:var(--bg);
     box-shadow:inset 0 0 0 1px var(--line);
 }
-.connect-donor strong{font-size:14.5px;font-weight:700;}
-.connect-donor span{display:block;margin-top:2px;color:var(--muted);font-size:12.5px;}
-.connect-field{margin-bottom:16px;}
-.connect-message{margin-top:14px;font-size:13px;line-height:1.7;}
-.connect-message.error{color:#a50f1b;}
-.connect-message.success{color:var(--green);}
+.donor-summary strong{font-size:14.5px;font-weight:700;}
+.donor-summary span{display:block;margin-top:2px;color:var(--muted);font-size:12.5px;}
+.form-message{margin-top:14px;font-size:13px;line-height:1.7;}
+.form-message.error{color:#a50f1b;}
+.form-message.success{color:var(--green);}
 
 /* LARGE SCREENS */
 @media(min-width:1500px){
@@ -454,434 +405,130 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
 
 /* MOBILE */
 @media(max-width:640px){
-
-    body{
-        font-size:14px;
-        padding-bottom:0;
-    }
-
+    body{font-size:14px;}
     html{scroll-padding-top:68px;}
+    .wrap{padding-left:18px;padding-right:18px;}
 
-    .wrap{
-        padding-left:18px;
-        padding-right:18px;
-    }
-
-    /* HEADER */
     .header-inner{height:60px;}
     nav{gap:0;}
-    nav a{display:none;}
-    nav .btn-sm{display:none;}
+    nav a,nav .btn-sm{display:none;}
+    .logo{font-size:19px;letter-spacing:-.5px;}
 
-    .logo{
-        font-size:19px;
-        letter-spacing:-.5px;
-    }
-
-    /* HERO */
     .hero{
         padding:34px 0 30px;
-        background:
-            radial-gradient(340px 240px at 100% 0%,#fbe6e8 0%,transparent 75%),
-            #fff;
+        background:radial-gradient(340px 240px at 100% 0%,#fbe6e8 0%,transparent 75%),#fff;
     }
-
-    .hero-grid{
-        display:block;
-        text-align:left;
-    }
-
+    .hero-grid{display:block;text-align:left;}
     .hero-text{max-width:none;}
-
-    .pill{
-        margin-bottom:20px;
-        font-size:11.5px;
-        padding:7px 11px;
-    }
-
-    .hero h1{
-        font-size:clamp(40px,11vw,48px);
-        line-height:1.08;
-        letter-spacing:-1.8px;
-        margin-bottom:15px;
-    }
-
-    .hero-copy{
-        font-size:14.5px;
-        line-height:1.75;
-        margin-bottom:24px;
-        max-width:420px;
-        color:#535967;
-    }
-
-    .hero-actions{
-        display:grid;
-        grid-template-columns:1fr;
-        gap:11px;
-    }
-
-    .hero-actions .btn{
-        width:100%;
-        min-height:52px;
-        border-radius:13px;
-        font-size:14px;
-    }
-
+    .pill{margin-bottom:20px;font-size:11.5px;padding:7px 11px;}
+    .hero h1{font-size:clamp(40px,11vw,48px);line-height:1.08;letter-spacing:-1.8px;margin-bottom:15px;}
+    .hero-copy{font-size:14.5px;line-height:1.75;margin-bottom:24px;max-width:420px;color:#535967;}
+    .hero-actions{display:grid;grid-template-columns:1fr;gap:11px;}
+    .hero-actions .btn{width:100%;min-height:52px;border-radius:13px;font-size:14px;}
     .hero-note{display:none;}
 
-    /* MOBILE LIVE ANIMATION
-       Animation appears directly below the hero buttons.
-       Full SVG composition remains visible. */
+    /* On mobile the animation sits below the buttons instead of behind the text */
     .hero-bg{
-        position:relative;
-        inset:auto;
-        z-index:0;
-        width:100%;
-        height:auto;
-        aspect-ratio:1200 / 520;
-        margin-top:26px;
-        border-radius:16px;
-        overflow:hidden;
-        opacity:1;
-        background:#fff;
-        box-shadow:
-            0 1px 3px rgba(18,20,26,.06),
-            0 12px 25px -18px rgba(18,20,26,.20);
-        -webkit-mask-image:none;
-        mask-image:none;
+        position:relative;inset:auto;z-index:0;width:100%;height:auto;
+        aspect-ratio:1200 / 520;margin-top:26px;border-radius:16px;overflow:hidden;
+        opacity:1;background:#fff;
+        box-shadow:0 1px 3px rgba(18,20,26,.06),0 12px 25px -18px rgba(18,20,26,.20);
+        -webkit-mask-image:none;mask-image:none;
     }
 
-    .hero-bg svg{
-        width:100%;
-        height:100%;
-        display:block;
-    }
-
-    .hero-caption{display:none;}
-
-    /* STATS */
     .stats{padding:0 0 8px;}
-
     .stats-row{
-        grid-template-columns:repeat(3,minmax(0,1fr));
-        border-radius:15px;
-        overflow:hidden;
-        box-shadow:
-            0 1px 3px rgba(18,20,26,.06),
-            0 10px 25px -18px rgba(18,20,26,.2);
+        grid-template-columns:repeat(3,minmax(0,1fr));border-radius:15px;overflow:hidden;
+        box-shadow:0 1px 3px rgba(18,20,26,.06),0 10px 25px -18px rgba(18,20,26,.2);
     }
+    .stat{padding:17px 5px;min-width:0;text-align:center;}
+    .stat strong{font-size:clamp(12px,3.4vw,15px);letter-spacing:-.4px;white-space:nowrap;}
+    .stat span{display:block;font-size:10.5px;line-height:1.4;}
 
-    .stat{
-        padding:17px 5px;
-        min-width:0;
-        text-align:center;
-    }
-
-    .stat strong{
-        font-size:clamp(12px,3.4vw,15px);
-        letter-spacing:-.4px;
-        white-space:nowrap;
-    }
-
-    .stat span{
-        display:block;
-        font-size:10.5px;
-        line-height:1.4;
-    }
-
-    /* SECTIONS */
     .section{padding-top:56px;}
     .section-head{margin-bottom:25px;}
+    .section-head h2{font-size:25px;line-height:1.25;letter-spacing:-.85px;margin-bottom:11px;}
+    .section-head p{font-size:13.5px;line-height:1.75;}
 
-    .section-head h2{
-        font-size:25px;
-        line-height:1.25;
-        letter-spacing:-.85px;
-        margin-bottom:11px;
-    }
-
-    .section-head p{
-        font-size:13.5px;
-        line-height:1.75;
-    }
-
-    /* HOW IT WORKS */
-    .steps{
-        grid-template-columns:1fr;
-        gap:13px;
-    }
-
-    .step-panel{
-        padding:23px 19px;
-        border-radius:17px;
-    }
-
-    .step-panel h3{
-        font-size:17px;
-        margin-bottom:20px;
-    }
-
+    .steps{grid-template-columns:1fr;gap:13px;}
+    .step-panel{padding:23px 19px;border-radius:17px;}
+    .step-panel h3{font-size:17px;margin-bottom:20px;}
     .step-list{gap:19px;}
-
     .step-list li{padding-left:43px;}
-
-    .step-list li::before{
-        width:29px;
-        height:29px;
-        font-size:12px;
-    }
-
+    .step-list li::before{width:29px;height:29px;font-size:12px;}
     .step-list strong{font-size:13.5px;}
+    .step-list span{font-size:12.5px;line-height:1.7;}
 
-    .step-list span{
-        font-size:12.5px;
-        line-height:1.7;
-    }
+    .cards{grid-template-columns:1fr;gap:12px;}
+    .info-card{display:grid;grid-template-columns:43px minmax(0,1fr);column-gap:14px;padding:18px;border-radius:16px;}
+    .info-icon{width:43px;height:43px;grid-row:1 / span 2;margin:0;border-radius:12px;}
+    .info-card h3{font-size:15px;margin:1px 0 5px;}
+    .info-card p{font-size:12.5px;line-height:1.65;}
 
-    /* INFO CARDS */
-    .cards{
-        grid-template-columns:1fr;
-        gap:12px;
-    }
-
-    .info-card{
-        display:grid;
-        grid-template-columns:43px minmax(0,1fr);
-        column-gap:14px;
-        padding:18px;
-        border-radius:16px;
-    }
-
-    .info-icon{
-        width:43px;
-        height:43px;
-        grid-row:1 / span 2;
-        margin:0;
-        border-radius:12px;
-    }
-
-    .info-card h3{
-        font-size:15px;
-        margin:1px 0 5px;
-    }
-
-    .info-card p{
-        font-size:12.5px;
-        line-height:1.65;
-    }
-
-    /* CTA */
     .cta-wrap{padding:52px 0 12px;}
+    .cta{padding:30px 22px;border-radius:19px;}
+    .cta h2{font-size:25px;line-height:1.25;letter-spacing:-.8px;}
+    .cta p{font-size:13.5px;line-height:1.7;}
+    .cta .btn{width:100%;min-height:51px;border-radius:12px;}
 
-    .cta{
-        padding:30px 22px;
-        border-radius:19px;
-    }
-
-    .cta h2{
-        font-size:25px;
-        line-height:1.25;
-        letter-spacing:-.8px;
-    }
-
-    .cta p{
-        font-size:13.5px;
-        line-height:1.7;
-    }
-
-    .cta .btn{
-        width:100%;
-        min-height:51px;
-        border-radius:12px;
-    }
-
-    /* FOOTER */
     footer{padding:37px 0 30px;}
-
-    .footer-top{
-        display:flex;
-        flex-direction:column;
-        gap:25px;
-        padding-bottom:24px;
-    }
-
-    .footer-brand p{
-        max-width:290px;
-        font-size:12.5px;
-    }
-
-    .footer-links{
-        display:grid;
-        grid-template-columns:1fr 1fr;
-        gap:17px 12px;
-    }
-
-    .footer-links a,
-    .footer-links button{
-        text-align:left;
-        font-size:12.5px;
-    }
-
+    .footer-top{flex-direction:column;gap:25px;padding-bottom:24px;}
+    .footer-brand p{max-width:290px;font-size:12.5px;}
+    .footer-links{display:grid;grid-template-columns:1fr 1fr;gap:17px 12px;}
+    .footer-links a,.footer-links button{text-align:left;font-size:12.5px;}
     .footer-bottom{font-size:11.5px;}
 
-    /* BOTTOM BAR REMOVED */
-    .mobile-bar{display:none !important;}
-
-    /* DONOR SEARCH MODAL */
-    .recipient-overlay,
-    .connect-overlay{
-        align-items:flex-end;
-        padding:0;
+    /* Modals become bottom sheets */
+    .modal-overlay{align-items:flex-end;padding:0;}
+    .modal,.modal.narrow{
+        max-width:none;max-height:91dvh;padding:23px 19px calc(24px + env(safe-area-inset-bottom,0px));
+        border-radius:23px 23px 0 0;animation:sheet .25s ease;
     }
-
-    .recipient-modal,
-    .connect-modal{
-        width:100%;
-        max-width:none;
-        max-height:91dvh;
-        overflow-y:auto;
-        padding:23px 19px calc(24px + env(safe-area-inset-bottom,0px));
-        border-radius:23px 23px 0 0;
-        animation:sheet .25s ease;
+    .modal::before{
+        content:"";display:block;width:38px;height:4px;
+        margin:-8px auto 18px;border-radius:10px;background:#dfe2e8;
     }
-
-    .recipient-modal::before,
-    .connect-modal::before{
-        content:"";
-        display:block;
-        width:38px;
-        height:4px;
-        margin:-8px auto 18px;
-        border-radius:10px;
-        background:#dfe2e8;
-    }
-
-    .recipient-heading h2,
-    .connect-heading h2{font-size:19px;}
-
-    .recipient-description,
-    .connect-description{
-        font-size:12.5px;
-        line-height:1.7;
-    }
-
-    .recipient-fields{
-        grid-template-columns:1fr;
-        gap:13px;
-    }
-
-    .recipient-field label,
-    .connect-field label{
-        font-size:12.5px;
-        margin-bottom:7px;
-    }
-
-    .recipient-field select,
-    .connect-field input,
-    .connect-field textarea{
-        font-size:16px;
-        border-radius:11px;
-    }
-
-    .recipient-field select,
-    .connect-field input{height:49px;}
-
-    .recipient-search,
-    .connect-submit{
-        height:51px;
-        border-radius:12px;
-        font-size:13.5px;
-    }
-
-    .recipient-status{font-size:12px;}
-
-    /* DONOR RESULTS */
-    .recipient-results{gap:9px;}
-
-    .recipient-card{
-        padding:12px;
-        gap:9px;
-        border-radius:13px;
-    }
-
+    .modal-heading h2{font-size:19px;}
+    .modal-desc{font-size:12.5px;line-height:1.7;}
+    .grid-2{grid-template-columns:1fr;gap:13px;}
+    .field label{font-size:12.5px;margin-bottom:7px;}
+    .field select,.field input,.field textarea{font-size:16px;border-radius:11px;}
+    .field select,.field input{height:49px;}
+    .primary-wide{height:51px;border-radius:12px;font-size:13.5px;}
+    .status{font-size:12px;}
+    .results{gap:9px;}
+    .donor-card{padding:12px;gap:9px;border-radius:13px;}
     .donor-info{gap:10px;}
-
-    .donor-avatar{
-        width:42px;
-        height:42px;
-        min-width:42px;
-    }
-
-    .recipient-card h3{font-size:12.5px;}
-    .recipient-card p{font-size:10.5px;}
-
-    .connect-btn{
-        padding:9px 11px;
-        font-size:11.5px;
-        border-radius:9px;
-    }
-
-    .recipient-empty{
-        padding:21px 15px;
-        font-size:12.5px;
-    }
-
-    /* CONNECT FORM */
-    .connect-donor{
-        padding:13px;
-        border-radius:12px;
-    }
-
-    .connect-field{margin-bottom:14px;}
-
-    .connect-field textarea{min-height:90px;}
+    .donor-avatar{width:42px;height:42px;min-width:42px;}
+    .donor-card h3{font-size:12.5px;}
+    .donor-card p{font-size:10.5px;}
+    .connect-btn{padding:9px 11px;font-size:11.5px;border-radius:9px;}
+    .empty{padding:21px 15px;font-size:12.5px;}
+    .donor-summary{padding:13px;border-radius:12px;}
 }
 
-/* VERY SMALL PHONES */
 @media(max-width:380px){
-
-    .wrap{
-        padding-left:15px;
-        padding-right:15px;
-    }
-
+    .wrap{padding-left:15px;padding-right:15px;}
     .hero h1{font-size:37px;}
-
-    .hero-bg{
-        margin-top:22px;
-        border-radius:14px;
-    }
-
+    .hero-bg{margin-top:22px;border-radius:14px;}
     .stat{padding:15px 3px;}
-
     .stat strong{font-size:12px;}
-
     .stat span{font-size:9.5px;}
 }
 
-/* REDUCED MOTION */
 @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
-    *,*::before,*::after{
-        animation:none!important;
-        transition:none!important;
-    }
+    *,*::before,*::after{animation:none!important;transition:none!important;}
 }
 </style>
 </head>
 
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-        <symbol id="ic-drop" viewBox="0 0 24 24"><path d="M12 2.6s6.6 6.8 6.6 11.6a6.6 6.6 0 0 1-13.2 0C5.4 9.4 12 2.6 12 2.6z"/></symbol>
-    </defs>
-</svg>
-
 <header>
     <div class="wrap header-inner">
         <a href="index.html" class="logo">
-            <span class="logo-mark"><svg viewBox="0 0 24 24"><use href="#ic-drop"/></svg></span>LifeDrop
+            <span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2.6s6.6 6.8 6.6 11.6a6.6 6.6 0 0 1-13.2 0C5.4 9.4 12 2.6 12 2.6z"/></svg></span>LifeDrop
         </a>
         <nav>
             <a href="index.html">Home</a>
@@ -895,7 +542,6 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
 <main>
 
 <section class="hero">
-
     <div class="wrap hero-grid">
         <div class="hero-text">
             <div class="pill"><span class="pill-dot"></span>Blood donation network across Bangladesh</div>
@@ -915,7 +561,6 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
         </div>
     </div>
 
-    <!-- HERO LIVE ANIMATION -->
     <div class="hero-bg" aria-hidden="true">
     <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -1029,9 +674,7 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
         <circle class="rv-spark b" cx="640" cy="410" r="3" fill="#ff6b75"/>
         <circle class="rv-spark c" cx="1080" cy="420" r="3.5" fill="#ff6b75"/>
     </svg>
-    <div class="hero-caption"></div>
     </div>
-
 </section>
 
 <section class="stats">
@@ -1114,7 +757,7 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
         <div class="footer-top">
             <div class="footer-brand">
                 <a href="index.html" class="logo" style="color:#fff">
-                    <span class="logo-mark"><svg viewBox="0 0 24 24"><use href="#ic-drop"/></svg></span>LifeDrop
+                    <span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2.6s6.6 6.8 6.6 11.6a6.6 6.6 0 0 1-13.2 0C5.4 9.4 12 2.6 12 2.6z"/></svg></span>LifeDrop
                 </a>
                 <p>Blood donation in Bangladesh. Donate blood, save lives and spread love.</p>
             </div>
@@ -1129,88 +772,85 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
     </div>
 </footer>
 
-<!-- BLOOD RECIPIENT SEARCH POPUP -->
-<div class="recipient-overlay" id="recipientModal" onclick="handleRecipientOverlay(event)">
-    <div class="recipient-modal">
-        <div class="recipient-heading">
-            <h2>Find blood donors</h2>
-            <button class="recipient-close" onclick="closeRecipient()" aria-label="Close">
+<!-- FIND DONORS MODAL -->
+<div class="modal-overlay" id="recipientModal">
+    <div class="modal" role="dialog" aria-labelledby="recipientTitle">
+        <div class="modal-heading">
+            <h2 id="recipientTitle">Find blood donors</h2>
+            <button class="modal-close" data-close="recipientModal" aria-label="Close">
                 <svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
             </button>
         </div>
-        <p class="recipient-description">Choose the blood group you need and your location to see willing donors in your area.</p>
+        <p class="modal-desc">Choose the blood group you need and your location to see willing donors in your area.</p>
 
-        <div class="recipient-fields">
-            <div class="recipient-field">
+        <div class="grid-2">
+            <div class="field">
                 <label for="recipientBlood">Blood group</label>
                 <select id="recipientBlood">
                     <option value="">Select blood group</option>
-                    <option value="A+">A+</option>
-                    <option value="A-">A-</option>
-                    <option value="B+">B+</option>
-                    <option value="B-">B-</option>
-                    <option value="AB+">AB+</option>
-                    <option value="AB-">AB-</option>
-                    <option value="O+">O+</option>
-                    <option value="O-">O-</option>
+                    <option>A+</option><option>A-</option>
+                    <option>B+</option><option>B-</option>
+                    <option>AB+</option><option>AB-</option>
+                    <option>O+</option><option>O-</option>
                 </select>
             </div>
-            <div class="recipient-field">
+            <div class="field">
                 <label for="recipientDivision">Division</label>
-                <select id="recipientDivision" disabled><option value="">Loading divisions...</option></select>
+                <select id="recipientDivision"></select>
             </div>
-            <div class="recipient-field">
+            <div class="field">
                 <label for="recipientDistrict">District</label>
                 <select id="recipientDistrict" disabled><option value="">Select division first</option></select>
             </div>
-            <div class="recipient-field">
+            <div class="field">
                 <label for="recipientUpazila">Upazila</label>
                 <select id="recipientUpazila" disabled><option value="">Select district first</option></select>
             </div>
         </div>
 
-        <button class="recipient-search" id="recipientSearchButton" onclick="searchDonors()">Search donors</button>
-        <div class="recipient-status" id="recipientStatus" aria-live="polite"></div>
-        <div class="recipient-results" id="recipientResults"></div>
+        <button class="primary-wide" id="recipientSearchButton" type="button">Search donors</button>
+        <div class="status" id="recipientStatus" aria-live="polite"></div>
+        <div class="results" id="recipientResults"></div>
     </div>
 </div>
 
-<!-- CONNECT REQUEST POPUP -->
-<div class="connect-overlay" id="connectModal" onclick="handleConnectOverlay(event)">
-    <div class="connect-modal">
-        <div class="connect-heading">
-            <h2>Connect with donor</h2>
-            <button class="recipient-close" onclick="closeConnect()" type="button" aria-label="Close">
+<!-- CONNECT / REQUEST MODAL -->
+<div class="modal-overlay" id="connectModal">
+    <div class="modal narrow" role="dialog" aria-labelledby="connectTitle">
+        <div class="modal-heading">
+            <h2 id="connectTitle">Connect with donor</h2>
+            <button class="modal-close" data-close="connectModal" aria-label="Close">
                 <svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
             </button>
         </div>
-        <p class="connect-description">Share your contact details and we will send your blood request to this donor.</p>
-        <div class="connect-donor">
+        <p class="modal-desc">Share your contact details and we will send your blood request to this donor.</p>
+
+        <div class="donor-summary">
             <div>
                 <strong id="connectDonorName">Donor</strong>
-                <span id="connectDonorBlood">Blood group</span>
+                <span id="connectDonorInfo"></span>
             </div>
         </div>
 
-        <form id="connectForm">
-            <div class="connect-field">
+        <form id="connectForm" novalidate>
+            <div class="field">
                 <label for="requesterName">Your name</label>
-                <input type="text" id="requesterName" placeholder="Enter your full name" minlength="2" maxlength="100" autocomplete="name" required>
+                <input type="text" id="requesterName" placeholder="Enter your full name" maxlength="100" autocomplete="name">
             </div>
-            <div class="connect-field">
+            <div class="field">
                 <label for="requesterAddress">Your address</label>
-                <input type="text" id="requesterAddress" placeholder="Where do you need the blood?" minlength="5" maxlength="500" autocomplete="street-address" required>
+                <input type="text" id="requesterAddress" placeholder="Where do you need the blood?" maxlength="500" autocomplete="street-address">
             </div>
-            <div class="connect-field">
+            <div class="field">
                 <label for="requesterPhone">Phone number</label>
-                <input type="tel" id="requesterPhone" placeholder="01XXXXXXXXX" minlength="8" maxlength="20" autocomplete="tel" required>
+                <input type="tel" id="requesterPhone" placeholder="01XXXXXXXXX" maxlength="20" autocomplete="tel">
             </div>
-            <div class="connect-field">
+            <div class="field">
                 <label for="additionalNote">Note for the donor (optional)</label>
-                <textarea id="additionalNote" placeholder="Anything the donor should know, like the hospital or when you need blood" maxlength="1000"></textarea>
+                <textarea id="additionalNote" maxlength="1000" placeholder="Anything the donor should know, like the hospital or when you need blood"></textarea>
             </div>
-            <button class="connect-submit" id="connectSubmit" type="submit">Send blood request</button>
-            <div class="connect-message" id="connectMessage" aria-live="polite"></div>
+            <button class="primary-wide" id="connectSubmit" type="submit">Send blood request</button>
+            <div class="form-message" id="connectMessage" aria-live="polite"></div>
         </form>
     </div>
 </div>
@@ -1222,260 +862,149 @@ footer{background:#0f1117;color:#fff;padding:52px 0 36px;}
 
 const SUPABASE_URL = "https://oqtmruxcdbfrdlunifbx.supabase.co";
 const SUPABASE_KEY = "sb_publishable_aytK7cOW0X4r0AHNa7NK8Q_LkBlPW3e";
-
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
-
 const BD_API = "https://bdapis.com/api/v1.2";
+const DIVISIONS = ["Barishal","Chattogram","Dhaka","Khulna","Mymensingh","Rajshahi","Rangpur","Sylhet"];
 
-const divisionSelect = document.getElementById("recipientDivision");
-const districtSelect = document.getElementById("recipientDistrict");
-const upazilaSelect = document.getElementById("recipientUpazila");
+const $ = id => document.getElementById(id);
 
-const recipientStatus = document.getElementById("recipientStatus");
-const recipientResults = document.getElementById("recipientResults");
-const recipientSearchButton = document.getElementById("recipientSearchButton");
+const divisionSelect = $("recipientDivision");
+const districtSelect = $("recipientDistrict");
+const upazilaSelect  = $("recipientUpazila");
+const bloodSelect    = $("recipientBlood");
+const recipientStatus = $("recipientStatus");
+const recipientResults = $("recipientResults");
+const searchButton   = $("recipientSearchButton");
 
-let divisionsData = [];
+const connectForm   = $("connectForm");
+const connectSubmit = $("connectSubmit");
+const connectMessage = $("connectMessage");
+
+let supabaseClient = null;
 let selectedDistricts = [];
-let locationsLoaded = false;
-let locationsLoading = false;
 let selectedDonor = null;
 
+/* ---------- Supabase init (guarded) ---------- */
+function initSupabase(){
+    if(window.supabase && window.supabase.createClient){
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+        return true;
+    }
+    return false;
+}
+
+/* ---------- Helpers ---------- */
 function goToDonor(){
     window.location.href = "donor-login.html";
 }
 
-function setOptions(select,placeholder,values){
+function fillSelect(select, placeholder, values){
     select.innerHTML = "";
-
-    const firstOption = document.createElement("option");
-    firstOption.value = "";
-    firstOption.textContent = placeholder;
-    select.appendChild(firstOption);
-
-    values.forEach(value => {
-        const option = document.createElement("option");
-        option.value = value;
-        option.textContent = value;
-        select.appendChild(option);
+    const first = document.createElement("option");
+    first.value = "";
+    first.textContent = placeholder;
+    select.appendChild(first);
+    values.forEach(v => {
+        const o = document.createElement("option");
+        o.value = v;
+        o.textContent = v;
+        select.appendChild(o);
     });
 }
 
-async function loadDonorLocations(){
-
-    if(locationsLoaded || locationsLoading) return;
-
-    locationsLoading = true;
-    recipientStatus.textContent = "Loading divisions...";
-
-    try{
-
-        const divisions = [
-            "Barishal",
-            "Chattogram",
-            "Dhaka",
-            "Khulna",
-            "Mymensingh",
-            "Rajshahi",
-            "Rangpur",
-            "Sylhet"
-        ];
-
-        setOptions(
-            divisionSelect,
-            "Select division",
-            divisions
-        );
-
-        divisionSelect.disabled = false;
-
-        setOptions(
-            districtSelect,
-            "Select division first",
-            []
-        );
-
-        districtSelect.disabled = true;
-
-        setOptions(
-            upazilaSelect,
-            "Select district first",
-            []
-        );
-
-        upazilaSelect.disabled = true;
-
-        locationsLoaded = true;
-
-        recipientStatus.textContent =
-            "Choose a blood group and your location.";
-
-    }catch(error){
-
-        console.error("Division loading error:",error);
-
-        recipientStatus.textContent =
-            "Unable to load divisions. Please refresh the page.";
-
-    }finally{
-        locationsLoading = false;
-    }
+function resetResults(){
+    recipientResults.innerHTML = "";
+    recipientStatus.textContent = "";
 }
 
-function openRecipient(){
-    document.getElementById("recipientModal").classList.add("active");
+function openModal(id){
+    $(id).classList.add("active");
     document.body.style.overflow = "hidden";
-    loadDonorLocations();
 }
 
-function closeRecipient(){
-    document.getElementById("recipientModal").classList.remove("active");
+function closeModal(id){
+    $(id).classList.remove("active");
     document.body.style.overflow = "";
 }
 
-function handleRecipientOverlay(event){
-    if(event.target.id === "recipientModal"){
-        closeRecipient();
+function showMessage(el, text, type){
+    el.textContent = text;
+    el.className = "form-message" + (type ? " " + type : "");
+}
+
+/* ---------- Find donors modal ---------- */
+function openRecipient(){
+    openModal("recipientModal");
+    if(!divisionSelect.options.length || divisionSelect.options.length === 0){
+        fillSelect(divisionSelect, "Select division", DIVISIONS);
+    }
+    if(!supabaseClient){
+        recipientStatus.textContent = "Service is temporarily unavailable. Please refresh the page.";
+        searchButton.disabled = true;
     }
 }
 
-/* LOAD DISTRICTS */
-divisionSelect.addEventListener("change",async function(){
-
-    const selectedDivision = this.value;
-
-    setOptions(districtSelect,"Loading districts...",[]);
+divisionSelect.addEventListener("change", async function(){
+    const division = this.value;
+    resetResults();
+    fillSelect(districtSelect, "Select division first", []);
     districtSelect.disabled = true;
-
-    setOptions(upazilaSelect,"Select district first",[]);
+    fillSelect(upazilaSelect, "Select district first", []);
     upazilaSelect.disabled = true;
 
-    recipientResults.innerHTML = "";
-    recipientStatus.textContent = "";
-
-    if(!selectedDivision){
-        setOptions(districtSelect,"Select division first",[]);
-        return;
-    }
+    if(!division) return;
 
     recipientStatus.textContent = "Loading districts...";
-
     try{
+        const res = await fetch(BD_API + "/division/" + encodeURIComponent(division.toLowerCase()));
+        if(!res.ok) throw new Error("District API error: " + res.status);
+        const json = await res.json();
+        if(!json.data || !Array.isArray(json.data)) throw new Error("Invalid district data");
 
-        const response = await fetch(
-            BD_API + "/division/" + encodeURIComponent(selectedDivision.toLowerCase())
-        );
+        selectedDistricts = json.data;
+        const districts = selectedDistricts.map(d => d.district).filter(Boolean).sort();
+        if(!districts.length) throw new Error("No districts found");
 
-        if(!response.ok){
-            throw new Error("District API error: " + response.status);
-        }
-
-        const result = await response.json();
-
-        if(!result.data || !Array.isArray(result.data)){
-            throw new Error("Invalid district data.");
-        }
-
-        selectedDistricts = result.data;
-
-        const districts = selectedDistricts
-            .map(item => item.district)
-            .filter(Boolean)
-            .sort();
-
-        if(districts.length === 0){
-            throw new Error("No districts found.");
-        }
-
-        setOptions(districtSelect,"Select district",districts);
+        fillSelect(districtSelect, "Select district", districts);
         districtSelect.disabled = false;
-
-        recipientStatus.textContent =
-            "Now choose your district and upazila.";
-
-    }catch(error){
-
-        console.error("District loading error:",error);
-
-        setOptions(districtSelect,"Could not load districts",[]);
-        districtSelect.disabled = true;
-
-        recipientStatus.textContent =
-            "We could not load the districts. Please try again.";
+        recipientStatus.textContent = "Now choose your district and upazila.";
+    }catch(err){
+        console.error("District loading error:", err);
+        fillSelect(districtSelect, "Could not load districts", []);
+        recipientStatus.textContent = "We could not load the districts. Please try again.";
     }
 });
 
-/* LOAD UPAZILAS */
-districtSelect.addEventListener("change",function(){
-
-    const selectedDistrict = this.value;
-
-    setOptions(upazilaSelect,"Select upazila",[]);
+districtSelect.addEventListener("change", function(){
+    resetResults();
+    fillSelect(upazilaSelect, "Select upazila", []);
     upazilaSelect.disabled = true;
+    if(!this.value) return;
 
-    recipientResults.innerHTML = "";
-    recipientStatus.textContent = "";
+    const district = selectedDistricts.find(d => d.district === this.value);
+    const list = district && Array.isArray(district.upazilla) ? district.upazilla : [];
+    const unique = [...new Set(list)].filter(n => n && n !== "Other").sort();
+    unique.push("Other");
 
-    if(!selectedDistrict){
-        setOptions(upazilaSelect,"Select district first",[]);
-        return;
-    }
-
-    const district = selectedDistricts.find(
-        item => item.district === selectedDistrict
-    );
-
-    const upazilas = district && Array.isArray(district.upazilla)
-        ? district.upazilla
-        : [];
-
-    const uniqueUpazilas = [
-        ...new Set(upazilas)
-    ].filter(name => name && name !== "Other").sort();
-
-    uniqueUpazilas.push("Other");
-
-    setOptions(
-        upazilaSelect,
-        "Select upazila",
-        uniqueUpazilas
-    );
-
+    fillSelect(upazilaSelect, "Select upazila", unique);
     upazilaSelect.disabled = false;
 
-    if(upazilas.length === 0){
-        recipientStatus.textContent =
-            "No upazila data found for this district. You can select Other.";
+    if(!list.length){
+        recipientStatus.textContent = "No upazila data found for this district. You can select Other.";
     }
-
 });
 
-document.getElementById("recipientBlood").addEventListener("change",clearResults);
-upazilaSelect.addEventListener("change",clearResults);
-
-function clearResults(){
-    recipientResults.innerHTML = "";
-    recipientStatus.textContent = "";
-}
+bloodSelect.addEventListener("change", resetResults);
+upazilaSelect.addEventListener("change", resetResults);
 
 function getDonorPhotoUrl(path){
-
-    if(!path) return null;
-
-    const {data} = supabaseClient.storage
-        .from("profile-photos")
-        .getPublicUrl(path);
-
+    if(!path || !supabaseClient) return null;
+    const { data } = supabaseClient.storage.from("profile-photos").getPublicUrl(path);
     return data.publicUrl;
 }
 
 function createDonorCard(donor){
-
     const card = document.createElement("div");
-    card.className = "recipient-card";
+    card.className = "donor-card";
 
     const info = document.createElement("div");
     info.className = "donor-info";
@@ -1483,25 +1012,22 @@ function createDonorCard(donor){
     const initial = (donor.full_name || "D").trim().charAt(0).toUpperCase();
     let avatar;
 
-    if(donor.avatar_path){
+    const makeFallback = () => {
+        const f = document.createElement("div");
+        f.className = "donor-avatar donor-avatar-fallback";
+        f.textContent = initial;
+        return f;
+    };
 
+    const photoUrl = getDonorPhotoUrl(donor.avatar_path);
+    if(photoUrl){
         avatar = document.createElement("img");
         avatar.className = "donor-avatar";
         avatar.alt = "";
-        avatar.src = getDonorPhotoUrl(donor.avatar_path);
-
-        avatar.onerror = function(){
-            const fallback = document.createElement("div");
-            fallback.className = "donor-avatar donor-avatar-fallback";
-            fallback.textContent = initial;
-            avatar.replaceWith(fallback);
-        };
-
+        avatar.src = photoUrl;
+        avatar.onerror = () => avatar.replaceWith(makeFallback());
     }else{
-
-        avatar = document.createElement("div");
-        avatar.className = "donor-avatar donor-avatar-fallback";
-        avatar.textContent = initial;
+        avatar = makeFallback();
     }
 
     const textBox = document.createElement("div");
@@ -1510,232 +1036,173 @@ function createDonorCard(donor){
     const name = document.createElement("h3");
     name.textContent = donor.full_name || "Donor";
 
-    const location = document.createElement("p");
-    location.textContent = [
-        donor.division,
-        donor.district,
-        donor.upazila
-    ].filter(Boolean).join(", ");
+    const loc = document.createElement("p");
+    loc.textContent = [donor.division, donor.district, donor.upazila].filter(Boolean).join(", ");
 
-    textBox.appendChild(name);
-    textBox.appendChild(location);
+    textBox.append(name, loc);
+    info.append(avatar, textBox);
 
-    info.appendChild(avatar);
-    info.appendChild(textBox);
+    const btn = document.createElement("button");
+    btn.className = "connect-btn";
+    btn.type = "button";
+    btn.textContent = "Connect";
+    btn.addEventListener("click", () => openConnect(donor));
 
-    const connectButton = document.createElement("button");
-    connectButton.className = "connect-btn";
-    connectButton.type = "button";
-    connectButton.textContent = "Connect";
-
-    connectButton.addEventListener("click",function(){
-        openConnect(donor);
-    });
-
-    card.appendChild(info);
-    card.appendChild(connectButton);
-
+    card.append(info, btn);
     return card;
 }
 
-/* SEARCH DONORS */
-async function searchDonors(){
+searchButton.addEventListener("click", searchDonors);
 
-    const bloodGroup = document.getElementById("recipientBlood").value;
+async function searchDonors(){
+    const blood = bloodSelect.value;
     const division = divisionSelect.value;
     const district = districtSelect.value;
     const upazila = upazilaSelect.value;
 
     recipientResults.innerHTML = "";
 
-    if(!bloodGroup || !division || !district || !upazila){
-        recipientStatus.textContent =
-            "Please choose a blood group, division, district and upazila.";
+    if(!blood || !division || !district || !upazila){
+        recipientStatus.textContent = "Please choose a blood group, division, district and upazila.";
+        return;
+    }
+    if(!supabaseClient){
+        recipientStatus.textContent = "Service is temporarily unavailable. Please refresh the page.";
         return;
     }
 
-    recipientSearchButton.disabled = true;
-    recipientSearchButton.textContent = "Searching...";
+    searchButton.disabled = true;
+    searchButton.textContent = "Searching...";
     recipientStatus.textContent = "Looking for willing donors...";
 
     try{
-
-        const {data,error} = await supabaseClient.rpc(
-            "search_available_donors",
-            {
-                p_blood_group:bloodGroup,
-                p_division:division,
-                p_district:district,
-                p_upazila:upazila
-            }
-        );
-
+        const { data, error } = await supabaseClient.rpc("search_available_donors", {
+            p_blood_group: blood,
+            p_division: division,
+            p_district: district,
+            p_upazila: upazila
+        });
         if(error) throw error;
 
-        if(!data || data.length === 0){
-
+        if(!data || !data.length){
             recipientStatus.textContent = "";
-
             const empty = document.createElement("div");
-            empty.className = "recipient-empty";
-            empty.textContent =
-                "We could not find a willing donor for this blood group in your area yet. Try a nearby upazila or district.";
-
+            empty.className = "empty";
+            empty.textContent = "We could not find a willing donor for this blood group in your area yet. Try a nearby upazila or district.";
             recipientResults.appendChild(empty);
             return;
         }
 
-        recipientStatus.textContent =
-            data.length === 1 ? "1 donor found." : data.length + " donors found.";
-
-        data.forEach(donor => {
-            recipientResults.appendChild(createDonorCard(donor));
-        });
-
-    }catch(error){
-
-        console.error("Donor search error:",error);
-
-        recipientStatus.textContent =
-            "Something went wrong while searching. Please try again in a moment.";
-
+        recipientStatus.textContent = data.length === 1 ? "1 donor found." : data.length + " donors found.";
+        data.forEach(d => recipientResults.appendChild(createDonorCard(d)));
+    }catch(err){
+        console.error("Donor search error:", err);
+        recipientStatus.textContent = "Something went wrong while searching. Please try again in a moment.";
     }finally{
-
-        recipientSearchButton.disabled = false;
-        recipientSearchButton.textContent = "Search donors";
+        searchButton.disabled = false;
+        searchButton.textContent = "Search donors";
     }
 }
 
-/* OPEN CONNECT FORM */
+/* ---------- Connect modal ---------- */
 function openConnect(donor){
-
     selectedDonor = donor;
+    $("connectDonorName").textContent = donor.full_name || "Donor";
+    $("connectDonorInfo").textContent = [donor.blood_group, donor.district, donor.upazila].filter(Boolean).join(", ");
 
-    document.getElementById("connectDonorName").textContent =
-        donor.full_name || "Donor";
+    connectForm.reset();
+    connectSubmit.disabled = false;
+    connectSubmit.textContent = "Send blood request";
+    showMessage(connectMessage, "", "");
 
-    document.getElementById("connectDonorBlood").textContent =
-        [donor.blood_group,donor.district,donor.upazila].filter(Boolean).join(", ");
-
-    document.getElementById("connectForm").reset();
-
-    const submitButton = document.getElementById("connectSubmit");
-    submitButton.disabled = false;
-    submitButton.textContent = "Send blood request";
-
-    const message = document.getElementById("connectMessage");
-    message.textContent = "";
-    message.className = "connect-message";
-
-    document.getElementById("connectModal").classList.add("active");
+    closeModal("recipientModal");
+    openModal("connectModal");
 }
 
-function closeConnect(){
-    document.getElementById("connectModal").classList.remove("active");
-    selectedDonor = null;
+function isValidBDPhone(raw){
+    const cleaned = raw.replace(/[\s-]/g, "");
+    return /^(\+?88)?01[3-9]\d{8}$/.test(cleaned);
 }
 
-function handleConnectOverlay(event){
-    if(event.target.id === "connectModal"){
-        closeConnect();
-    }
-}
-
-/* SUBMIT BLOOD REQUEST */
-document.getElementById("connectForm").addEventListener("submit",async function(event){
-
-    event.preventDefault();
-
+connectForm.addEventListener("submit", async function(e){
+    e.preventDefault();
     if(!selectedDonor) return;
 
-    const requesterName =
-        document.getElementById("requesterName").value.trim();
+    const name = $("requesterName").value.trim();
+    const address = $("requesterAddress").value.trim();
+    const phone = $("requesterPhone").value.trim();
+    const note = $("additionalNote").value.trim();
 
-    const requesterAddress =
-        document.getElementById("requesterAddress").value.trim();
-
-    const requesterPhone =
-        document.getElementById("requesterPhone").value.trim();
-
-    const additionalNote =
-        document.getElementById("additionalNote").value.trim();
-
-    const submitButton = document.getElementById("connectSubmit");
-    const message = document.getElementById("connectMessage");
-
-    message.textContent = "";
-    message.className = "connect-message";
-
-    if(requesterName.length < 2){
-        message.textContent = "Please enter your name.";
-        message.classList.add("error");
-        return;
+    if(name.length < 2){
+        return showMessage(connectMessage, "Please enter your name.", "error");
+    }
+    if(address.length < 5){
+        return showMessage(connectMessage, "Please enter your complete address.", "error");
+    }
+    if(!isValidBDPhone(phone)){
+        return showMessage(connectMessage, "Please enter a valid Bangladeshi phone number (e.g. 01XXXXXXXXX).", "error");
+    }
+    if(!supabaseClient){
+        return showMessage(connectMessage, "Service is temporarily unavailable. Please refresh the page.", "error");
     }
 
-    if(requesterAddress.length < 5){
-        message.textContent = "Please enter your complete address.";
-        message.classList.add("error");
-        return;
-    }
-
-    if(requesterPhone.length < 8){
-        message.textContent = "Please enter a valid phone number.";
-        message.classList.add("error");
-        return;
-    }
-
-    submitButton.disabled = true;
-    submitButton.textContent = "Sending...";
+    connectSubmit.disabled = true;
+    connectSubmit.textContent = "Sending...";
 
     try{
-
-        const {data,error} = await supabaseClient.rpc(
-            "submit_blood_request",
-            {
-                p_donor_id:selectedDonor.donor_id,
-                p_requester_name:requesterName,
-                p_requester_address:requesterAddress,
-                p_requester_phone:requesterPhone,
-                p_additional_note:additionalNote || null
-            }
-        );
-
+        const { data, error } = await supabaseClient.rpc("submit_blood_request", {
+            p_donor_id: selectedDonor.donor_id,
+            p_requester_name: name,
+            p_requester_address: address,
+            p_requester_phone: phone.replace(/[\s-]/g, ""),
+            p_additional_note: note || null
+        });
         if(error) throw error;
-
         if(!data || !data.length || !data[0].request_id){
             throw new Error("The request was submitted, but no request ID was returned.");
         }
 
-        message.textContent =
-            "Your blood request has been sent. Your request ID is " +
-            data[0].request_id + ".";
-
-        message.classList.add("success");
-
-        submitButton.textContent = "Request sent";
-        document.getElementById("connectForm").reset();
-
-    }catch(error){
-
-        console.error("Blood request error:",error);
-
-        message.textContent =
-            "We could not send your request. " + error.message;
-
-        message.classList.add("error");
-
-        submitButton.disabled = false;
-        submitButton.textContent = "Send blood request";
+        showMessage(connectMessage,
+            "Your blood request has been sent. Your request ID is " + data[0].request_id + ".",
+            "success");
+        connectForm.reset();
+        connectSubmit.textContent = "Request sent";
+        // Keep disabled so the same request can't be sent twice
+    }catch(err){
+        console.error("Blood request error:", err);
+        showMessage(connectMessage, "We could not send your request. " + err.message, "error");
+        connectSubmit.disabled = false;
+        connectSubmit.textContent = "Send blood request";
     }
 });
 
-/* ESC KEY */
-document.addEventListener("keydown",function(event){
-    if(event.key === "Escape"){
-        closeConnect();
-        closeRecipient();
+/* ---------- Generic close handlers ---------- */
+document.querySelectorAll("[data-close]").forEach(btn => {
+    btn.addEventListener("click", () => closeModal(btn.dataset.close));
+});
+
+document.querySelectorAll(".modal-overlay").forEach(overlay => {
+    overlay.addEventListener("click", e => {
+        if(e.target === overlay) closeModal(overlay.id);
+    });
+});
+
+document.addEventListener("keydown", e => {
+    if(e.key === "Escape"){
+        closeModal("connectModal");
+        closeModal("recipientModal");
     }
 });
+
+/* ---------- Boot ---------- */
+window.addEventListener("load", () => {
+    initSupabase();
+    fillSelect(divisionSelect, "Select division", DIVISIONS);
+});
+
+// Expose for inline onclick handlers in the markup
+window.goToDonor = goToDonor;
+window.openRecipient = openRecipient;
 </script>
 
 </body>
